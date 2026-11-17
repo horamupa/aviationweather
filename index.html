@@ -3,26 +3,234 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aviation Weather</title>
-  <meta name="description" content="Aviation Weather for iPhone and iPad: METAR, TAF, route hazards and model winds for general aviation pilots.">
-  <link rel="stylesheet" href="css/style.css">
+  <title>Aviation Weather: METAR, TAF and route weather for pilots</title>
+  <meta name="description" content="Aviation Weather for iPhone: METAR and TAF decoded, SIGMET and PIREP on your route, runway crosswind, and forecast maps for icing, turbulence, wind and storms 48 hours ahead.">
+  <meta name="theme-color" content="#1d6fc0">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Aviation Weather for iPhone">
+  <meta property="og:description" content="METAR, TAF, SIGMET and PIREP for both ends of your flight, decoded.">
+  <meta property="og:url" content="https://aviationweather.pro/">
+  <meta property="og:image" content="https://aviationweather.pro/img/route.webp">
+  <link rel="icon" href="img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612+Mono:wght@400;700&family=Barlow:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
-  <header class="top">
-    <a class="brand" href="./">Aviation Weather</a>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="./"><img src="img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#pro">Free and Pro</a>
+        <a href="#questions">Questions</a>
+        <a href="support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="#download">Get the app</a>
+    </div>
   </header>
-  <main class="doc">
-    <h1>Aviation Weather</h1>
-    <p>METAR, TAF, route hazards and model winds for general aviation pilots, on iPhone and iPad.</p>
-    <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
-    <ul>
-      <li><a href="terms.html">Terms of Use</a></li>
-      <li><a href="privacy.html">Privacy Policy</a></li>
-      <li><a href="support.html">Support</a></li>
-    </ul>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1>Weather for both ends of your flight.</h1>
+          <p class="lede">METAR, TAF, SIGMET and PIREP for your departure, destination and the line between them, decoded on one screen. Forecast maps show icing, turbulence, wind and storms up to 48 hours ahead.</p>
+          <div class="cta-row">
+            <a class="btn btn-sign" href="#download"><svg aria-hidden="true" viewBox="0 0 17 20" width="15" height="18"><path fill="currentColor" d="M14.2 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5 1.3 0 1.7-.8 3.3-.8 1.5 0 1.9.8 3.3.8 1.4 0 2.2-1.2 3-2.5 1-1.4 1.4-2.8 1.4-2.8s-2.4-1-2.4-4.1zM11.7 3c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>Coming soon to the App Store</a>
+            <a class="btn btn-ghost" href="#metar">Read a METAR</a>
+          </div>
+          <p class="facts">Free METAR and TAF. No account. For iPhone, iOS 18 or later.</p>
+        </div>
+        <div class="hero-phones" aria-hidden="true">
+          <div class="phone phone-back"><img src="img/layers.webp" alt="" width="330" height="717"></div>
+          <div class="phone phone-front"><img src="img/route.webp" alt="" width="330" height="717" fetchpriority="high"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="metar" id="metar" aria-labelledby="metar-title">
+      <div class="wrap">
+        <h2 id="metar-title">A METAR, read the way you would say it</h2>
+        <p class="section-lede">The app decodes every group of the report. Tap one to see what it says.</p>
+
+        <div class="decoder">
+          <div class="decoder-head">
+            <span class="station">Santa Barbara Municipal</span>
+            <span class="cat cat-mvfr" title="Marginal VFR: ceiling 1,000 to 3,000 ft">MVFR</span>
+          </div>
+          <div class="raw" role="tablist" aria-label="METAR groups">
+            <button role="tab" data-say="Station <b>KSBA</b>, Santa Barbara Municipal Airport, California.">KSBA</button>
+            <button role="tab" data-say="Observed on the <b>17th at 15:53 UTC</b>, 07:53 local time.">171553Z</button>
+            <button role="tab" data-say="Wind from <b>270°</b> at <b>12 knots</b>, gusting to <b>18 knots</b>.">27012G18KT</button>
+            <button role="tab" data-say="Visibility <b>6 statute miles</b>.">6SM</button>
+            <button role="tab" data-say="<b>Mist</b> is reducing visibility.">BR</button>
+            <button role="tab" data-say="<b>Broken</b> clouds at <b>1,800 ft</b>. This is the ceiling, and it makes the field <b>marginal VFR</b>.">BKN018</button>
+            <button role="tab" data-say="<b>Overcast</b> at <b>3,500 ft</b>.">OVC035</button>
+            <button role="tab" data-say="Temperature <b>14 °C</b>, dew point <b>10 °C</b>. A spread of 4 degrees: watch for fog as it cools.">14/10</button>
+            <button role="tab" data-say="Altimeter <b>29.94 inHg</b>, 1014 hPa.">A2994</button>
+          </div>
+          <p class="say" role="tabpanel" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="features" aria-label="Features">
+      <div class="wrap">
+        <article class="feature">
+          <div class="feature-copy">
+            <h2>Every report decoded into tiles</h2>
+            <p>Wind, visibility, clouds, temperature, QNH and density altitude, each in its own tile. The raw METAR stays one tap away, with the previous reports under it. TAF periods read the same way.</p>
+            <ul class="ticks">
+              <li>Flight category for every airport on your route</li>
+              <li>Nearest airports from where you are</li>
+              <li>Sunrise, sunset and civil dusk in local time and UTC</li>
+            </ul>
+          </div>
+          <div class="phone"><img src="img/airport.webp" alt="Airport screen for KSMO: wind calm, 10 statute miles, clear below 12,000 ft, QNH 29.96, with the raw METAR below" width="330" height="717" loading="lazy"></div>
+        </article>
+
+        <article class="feature feature-flip">
+          <div class="feature-copy">
+            <h2>Crosswind against your own limits</h2>
+            <p>Pick the runway and the app shows headwind and crosswind for it, with gusts. It checks them against the limits you set for your aircraft and against the runway condition code.</p>
+            <ul class="ticks">
+              <li>Magnetic variation applied for you</li>
+              <li>Takeoff and landing limits kept apart</li>
+              <li>Runway length, surface and lighting</li>
+            </ul>
+          </div>
+          <div class="phone"><img src="img/runway.webp" alt="Runway wind for runway 03: headwind and crosswind within a 20 knot limit" width="330" height="717" loading="lazy"></div>
+        </article>
+
+        <div class="trio">
+          <figure>
+            <div class="phone"><img src="img/layers.webp" alt="Map layers menu: radar, satellite, ceiling and visibility, wind, icing, turbulence, thunderstorms, clouds" width="330" height="717" loading="lazy"></div>
+            <figcaption><b>Pilot weather on the map.</b> Radar, satellite, SIGMET and PIREP, plus forecast layers for icing, turbulence and storms.</figcaption>
+          </figure>
+          <figure>
+            <div class="phone"><img src="img/map.webp" alt="Winds aloft at FL300 along the route from KSMO to KSBA, with a timeline" width="330" height="717" loading="lazy"></div>
+            <figcaption><b>Winds aloft at your level.</b> Pick a flight level and slide through the hours to see the wind along your line.</figcaption>
+          </figure>
+          <figure>
+            <div class="phone"><img src="img/e6b.webp" alt="Tools: logbook, weight and balance, true airspeed, wind correction, fuel, density altitude" width="330" height="717" loading="lazy"></div>
+            <figcaption><b>E6B, logbook, weight and balance.</b> The flight computer you used to carry in a flight bag, free.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="pro" id="pro" aria-labelledby="pro-title">
+      <div class="wrap">
+        <h2 id="pro-title">What is free stays free</h2>
+        <p class="section-lede">Everything that answers “what is it doing at the field and on my route right now” is free, and so is everything about safety. Pro adds the forecast.</p>
+        <div class="plans">
+          <div class="plan">
+            <h3>Free</h3>
+            <p class="price">$0</p>
+            <ul class="ticks">
+              <li>METAR and TAF, decoded, worldwide</li>
+              <li>SIGMET, G-AIRMET and PIREP on your route and the map</li>
+              <li>Departure, destination and alternates in one view</li>
+              <li>Runway wind, crosswind limits and RWYCC</li>
+              <li>Radar and satellite on the map</li>
+              <li>E6B, weight and balance, logbook</li>
+            </ul>
+          </div>
+          <div class="plan plan-pro">
+            <video class="clip" src="img/layers.mp4" poster="img/layers-poster.jpg" autoplay muted loop playsinline aria-label="Forecast layers for wind and clouds playing through the hours"></video>
+            <h3>Pro</h3>
+            <p class="price">$29.99 a year <span>after a 7-day free trial, or $4.99 a month</span></p>
+            <ul class="ticks">
+              <li><b>Icing, wind and turbulence</b> at your altitude</li>
+              <li><b>Clouds from 12 models</b>, ECMWF to HRRR</li>
+              <li><b>Headwind and flight time</b> at your cruise level</li>
+              <li><b>Hour-by-hour forecast</b> at any point on the map</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="questions" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <h2 id="faq-title">Questions pilots ask first</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Is this an official weather briefing?</summary>
+            <p>No. Aviation Weather is a reference tool. Get an official briefing before you fly; the pilot in command decides whether to go.</p>
+          </details>
+          <details>
+            <summary>Where does the weather come from?</summary>
+            <p>Reports, forecasts, SIGMET, G-AIRMET and PIREP come from the NOAA Aviation Weather Center. Forecast layers come from weather models such as GFS, ECMWF and HRRR. Satellite images come from NASA, EUMETSAT and DWD.</p>
+          </details>
+          <details>
+            <summary>Does it work outside the United States?</summary>
+            <p>METAR, TAF and international SIGMET cover airports worldwide, and the forecast maps cover the globe. G-AIRMET exists only for the US, and most PIREPs come from US pilots.</p>
+          </details>
+          <details>
+            <summary>Do I need an account?</summary>
+            <p>No. Your aircraft, routes and logbook stay on your iPhone. The app sends anonymous usage statistics and crash reports, nothing with your name or location. The <a href="privacy.html">privacy policy</a> lists every detail.</p>
+          </details>
+          <details>
+            <summary>What do I get with Pro?</summary>
+            <p>The forecast: map layers for icing, wind, turbulence, storms and clouds through the next 48 hours, a forecast by the hour at any point, and the wind and flight time along your route. METAR, TAF, hazards and the tools stay free.</p>
+          </details>
+          <details>
+            <summary>Does it run on iPad?</summary>
+            <p>Not yet. Aviation Weather is built for iPhone with iOS 18 or later.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="download" id="download" aria-labelledby="download-title">
+      <div class="wrap download-row">
+        <img src="img/icon.webp" alt="" width="96" height="96">
+        <div>
+          <h2 id="download-title">Check the weather before you check the oil.</h2>
+          <p>Aviation Weather is coming to the App Store for iPhone. METAR and TAF are free.</p>
+        </div>
+        <a class="btn btn-sign" href="support.html">Write to us</a>
+      </div>
+    </section>
   </main>
-  <footer>
-    <p><a href="terms.html">Terms of Use</a> · <a href="privacy.html">Privacy Policy</a> · <a href="support.html">Support</a> · © 2026</p>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Legal">
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather</p>
+    </div>
   </footer>
+
+  <script>
+    // METAR decoder: one group selected at a time, the sentence below says it in words.
+    const tabs = [...document.querySelectorAll(".raw button")];
+    const say = document.querySelector(".say");
+    function select(tab) {
+      tabs.forEach(t => t.setAttribute("aria-selected", t === tab));
+      say.innerHTML = tab.dataset.say;
+    }
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => select(tab));
+      tab.addEventListener("keydown", e => {
+        const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (!step) return;
+        const next = tabs[(i + step + tabs.length) % tabs.length];
+        next.focus();
+        select(next);
+      });
+    });
+    select(tabs[2]);
+  </script>
 </body>
 </html>
