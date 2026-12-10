@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crosswind Calculator With Gusts and Airport Runways</title>
+  <meta name="description" content="Crosswind and headwind for any runway, gusts included, checked against your limit. Pick an airport to compare its runways in the wind of the last METAR.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/crosswind-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Crosswind calculator">
+  <meta property="og:description" content="Crosswind and headwind for any runway, gusts included, or for every runway of an airport in the wind of the last METAR.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/crosswind-calculator.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/runway.webp">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612+Mono:wght@400;700&family=Barlow:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <script type="module" src="/tools/crosswind-calculator.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Crosswind calculator",
+    "url": "https://aviationweather.pro/tools/crosswind-calculator.html",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/winds-aloft.html">Winds aloft</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="tool-head">
+      <div class="wrap">
+        <h1>Crosswind calculator</h1>
+        <p class="lede">Crosswind and headwind on your runway, gusts included. Pick an airport and it compares every runway in the wind of the last METAR.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="tool">
+        <div class="inputs">
+          <div>
+            <label for="runway">Runway or heading</label>
+            <input id="runway" type="text" value="27" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false">
+          </div>
+          <div>
+            <label for="from">Wind from, °</label>
+            <input id="from" type="number" inputmode="numeric" min="0" max="360" value="320">
+          </div>
+          <div>
+            <label for="speed">Speed, kt</label>
+            <input id="speed" type="number" inputmode="numeric" min="0" max="150" value="12">
+          </div>
+          <div>
+            <label for="gust">Gust, kt</label>
+            <input id="gust" type="number" inputmode="numeric" min="0" max="150" value="18">
+          </div>
+          <div>
+            <label for="limit">Your limit, kt</label>
+            <input id="limit" type="number" inputmode="numeric" min="0" max="60" placeholder="15">
+          </div>
+        </div>
+
+        <p class="problem" id="problem" role="status"></p>
+        <div class="result" id="result">
+          <svg viewBox="-120 -120 240 240" width="240" height="240" aria-hidden="true">
+            <circle r="112"/>
+            <rect class="strip" x="-21" y="-78" width="42" height="156" rx="2"/>
+            <path class="centerline" d="M0 -70V36"/>
+            <text id="number" y="66" text-anchor="middle">27</text>
+            <g id="wind">
+              <path class="legs" id="legs" d="M79.7 -66.8H0V0"/>
+              <path class="arrow-line" id="arrow" d="M79.7 -66.8L9.6 -8" marker-end="url(#tip)"/>
+            </g>
+            <defs><marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
+          </svg>
+          <div class="numbers" aria-live="polite">
+            <div>
+              <h2>Crosswind</h2>
+              <p class="big" id="cross">9.2 kt</p>
+              <p id="cross-note">from the right, gusts 13.8</p>
+            </div>
+            <div>
+              <h2 id="head-label">Headwind</h2>
+              <p class="big" id="head">7.7 kt</p>
+              <p id="head-note">on the nose, gusts 11.5</p>
+            </div>
+            <p id="verdict">Add your crosswind limit to check the number against it.</p>
+            <p id="caution"></p>
+            <noscript><p>The calculator needs JavaScript. The table below works without it.</p></noscript>
+          </div>
+        </div>
+
+        <form class="find" id="search" autocomplete="off">
+          <div>
+            <label for="airport">Compare the runways at an airport</label>
+            <input id="airport" type="text" placeholder="KAPA, Centennial, Denver" autocapitalize="characters" spellcheck="false">
+          </div>
+          <button class="btn btn-ghost" id="near" type="button">Nearest to me</button>
+          <div class="matches" id="matches" aria-live="polite"></div>
+        </form>
+
+        <div id="field" hidden>
+          <div class="field">
+            <h2 id="field-name"></h2>
+            <p id="source" role="status"></p>
+          </div>
+          <p class="source-text" id="metar"></p>
+          <fieldset class="north">
+            <legend>The wind direction is</legend>
+            <label><input type="radio" name="north" id="true" checked>True, from a METAR or TAF</label>
+            <label><input type="radio" name="north" id="magnetic">Magnetic, from the ATIS or tower</label>
+            <span id="variation"></span>
+          </fieldset>
+          <div class="scroll">
+            <table class="winds runways" id="runways" aria-labelledby="field-name" hidden>
+              <thead>
+                <tr>
+                  <th scope="col">Runway</th>
+                  <th scope="col">Along, kt</th>
+                  <th scope="col">Crosswind, kt</th>
+                  <th scope="col" class="gust">In gusts, kt</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="prose">
+        <section>
+          <h2>How to calculate the crosswind component</h2>
+          <p>Take the angle between the wind and the runway. The crosswind is the wind speed times the sine of that angle, and the headwind is the speed times the cosine.</p>
+          <p>Say you land on runway 27 and the wind is 320° at 12 kt. The angle is 320 − 270 = 50°. The crosswind is 12 × sin 50° = 9.2 kt from the right, and the headwind is 12 × cos 50° = 7.7 kt. An angle over 90° makes the cosine negative. That is a tailwind.</p>
+          <p>In the cockpit, use a clock face. Read the angle as minutes: 15° is a quarter of an hour, so a quarter of the wind is across. At 30° it is half, at 45° three quarters, and from 60° on count all of it. Up to 30° the clock is right to within a knot or so. Past that it reads high, which is the side to be wrong on.</p>
+        </section>
+
+        <section>
+          <h2>Crosswind component chart</h2>
+          <p>Find the angle between the wind and the runway on the left and the wind speed on top. The number is the crosswind in knots, rounded up.</p>
+          <div class="scroll">
+            <table class="codes chart">
+              <thead><tr><th scope="col">Angle</th><th scope="col">5 kt</th><th scope="col">10 kt</th><th scope="col">15 kt</th><th scope="col">20 kt</th><th scope="col">25 kt</th><th scope="col">30 kt</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">10°</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+                <tr><th scope="row">20°</th><td>2</td><td>4</td><td>6</td><td>7</td><td>9</td><td>11</td></tr>
+                <tr><th scope="row">30°</th><td>3</td><td>5</td><td>8</td><td>10</td><td>13</td><td>15</td></tr>
+                <tr><th scope="row">40°</th><td>4</td><td>7</td><td>10</td><td>13</td><td>17</td><td>20</td></tr>
+                <tr><th scope="row">50°</th><td>4</td><td>8</td><td>12</td><td>16</td><td>20</td><td>23</td></tr>
+                <tr><th scope="row">60°</th><td>5</td><td>9</td><td>13</td><td>18</td><td>22</td><td>26</td></tr>
+                <tr><th scope="row">70°</th><td>5</td><td>10</td><td>15</td><td>19</td><td>24</td><td>29</td></tr>
+                <tr><th scope="row">80°</th><td>5</td><td>10</td><td>15</td><td>20</td><td>25</td><td>30</td></tr>
+                <tr><th scope="row">90°</th><td>5</td><td>10</td><td>15</td><td>20</td><td>25</td><td>30</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <h2>METAR wind is true, runway numbers are magnetic</h2>
+          <p>The direction in a METAR or a TAF is measured from true north. The ATIS and the tower give it from magnetic north, and so does the number painted on the runway. Put a METAR wind against a runway number and your angle is off by the magnetic variation. That is about 15° in Seattle. With 20 kt straight down the runway, 15° is 5 kt of crosswind that is not there.</p>
+          <p>If you pick an airport above, the calculator handles this. It uses the true heading of each runway and the variation at the field. If you only type a runway number, use the wind from the ATIS or the tower.</p>
+        </section>
+
+        <section>
+          <h2>Plan for the gust, then compare with your limit</h2>
+          <p>A report of 32012G18KT gives you 9 kt across runway 27 most of the time and 14 kt in the gusts. The gust is the one that arrives in the flare, so the calculator checks the gust against your limit whenever there is one. It remembers the limit in this browser.</p>
+          <p>The demonstrated crosswind in the handbook, 15 kt for a Cessna 172S, is what a test pilot showed during certification. For most light airplanes it is not a limitation. Your own number after a few months without crosswind practice can be a lot lower, and that is the one to type in.</p>
+        </section>
+
+        <section class="in-app">
+          <div>
+            <h2>The same check in the app, with your aircraft</h2>
+            <p>Aviation Weather for iPhone reads the METAR and the TAF, turns the wind onto the runway you pick and compares it with the limits you set for your aircraft. Takeoff and landing have their own limits, and a wet or icy runway lowers them by its condition code. For the wind at altitude, see the <a href="/tools/winds-aloft.html">winds aloft forecast</a>.</p>
+            <a class="btn btn-sign" href="https://apps.apple.com/app/id6832997655">Download on the App Store</a>
+          </div>
+          <div class="phone"><img src="/img/runway.webp" alt="Runway wind in the Aviation Weather app: headwind and crosswind on runway 03 within a 20 knot limit" width="330" height="717" loading="lazy"></div>
+        </section>
+      </div>
+    </div>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <h2 id="faq-title">Crosswind questions</h2>
+        <div class="faq-list">
+          <details>
+            <summary>How much crosswind is too much?</summary>
+            <p>There is no single number in the US rules for private flying. Start with the demonstrated crosswind in your handbook, then lower it for your recent practice, the runway width and the gusts. Student pilots use the limit their instructor sets.</p>
+          </details>
+          <details>
+            <summary>What does it do with a variable wind?</summary>
+            <p>Leave the direction empty for VRB. The calculator then shows the worst case, with the full speed across the runway or behind you.</p>
+          </details>
+          <details>
+            <summary>Where does the airport wind come from?</summary>
+            <p>From the last METAR the National Weather Service publishes for that airport. It has US stations and some in Canada. The METAR and its age are under the airport name, so you can see a gust or a shifting wind for yourself. Elsewhere the page knows the runways and you type the wind. The National Weather Service does not endorse this page.</p>
+          </details>
+          <details>
+            <summary>Which runway does it put first?</summary>
+            <p>The one with the most headwind, then the least crosswind. It looks at the wind only. Length, surface, obstacles, traffic pattern, closures and the tower's choice are up to you.</p>
+          </details>
+          <details>
+            <summary>Why is the result a tenth higher than on another calculator?</summary>
+            <p>Crosswind and tailwind round up to the next tenth and headwind rounds down, so the number is never in your favor. The app rounds crosswind the same way.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

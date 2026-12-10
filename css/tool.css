@@ -65,6 +65,41 @@
 .in-app > div:first-child { max-width: 38em; }
 .in-app .btn { margin-top: 24px; color: var(--ink); }
 
+/* Crosswind calculator */
+.inputs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.problem { color: var(--muted); font-size: 17px; }
+.problem:not(:empty) { margin-top: 20px; }
+.result { margin-top: 28px; display: grid; grid-template-columns: 240px 1fr; gap: 48px; align-items: center; }
+.result[hidden] { display: none; }
+.result circle { fill: var(--night); }
+.result .strip { fill: #33475f; }
+.result .centerline { stroke: var(--text); stroke-width: 2; stroke-dasharray: 10 8; }
+.result text { font: 700 19px/1 var(--display); fill: var(--text); }
+.result .legs { fill: none; stroke: var(--sign); stroke-width: 2; stroke-dasharray: 3 5; }
+.result .arrow-line { stroke: var(--sign); stroke-width: 6; }
+.result marker path { fill: var(--sign); }
+.numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 32px; }
+.numbers h2 { font-size: 19px; font-weight: 600; letter-spacing: 0; }
+.numbers p { color: var(--muted); font-size: 18px; }
+.numbers .big { margin: 4px 0; font-size: clamp(38px, 5vw, 60px); font-weight: 700; line-height: 1; letter-spacing: -0.02em; color: var(--text); font-variant-numeric: tabular-nums; }
+.numbers > p, .numbers > noscript { grid-column: 1 / -1; }
+.numbers > p:empty { display: none; }
+.numbers .over { color: var(--sign); font-weight: 600; }
+.result + .find { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+.source-text { margin-top: 10px; font-family: var(--mono); font-size: 15px; color: #c3d0de; overflow-wrap: anywhere; }
+.source-text:empty { display: none; }
+.north { margin: 16px 0 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; font-size: 16px; color: var(--muted); }
+.north legend { padding: 0; }
+.tool .north label { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 0; font-size: 16px; color: var(--text); cursor: pointer; }
+.tool .north input { width: 20px; min-height: 20px; margin: 0; accent-color: var(--sign); }
+.winds.runways { min-height: 0; }
+.runways .gust { display: none; }
+.runways.with-gust .gust { display: table-cell; }
+.runways button { min-width: 52px; min-height: 40px; margin: 2px 8px 2px 0; padding: 0 10px; font-size: 18px; font-weight: 600; background: var(--night); border: 1px solid #4a6078; border-radius: 8px; }
+.runways tbody th { white-space: normal; }
+.runways [aria-pressed="true"] { background: var(--sign); border-color: var(--sign); color: var(--ink); }
+.chart td, .chart th { font-variant-numeric: tabular-nums; }
+
 @media (max-width: 700px) {
   .tool-head { padding: 32px 0 96px; }
   .tool { padding: 20px 16px 24px; }
@@ -81,4 +116,13 @@
   .course p { grid-column: 1 / -1; }
   .in-app { grid-template-columns: 1fr; }
   .in-app .phone { width: 220px; }
+  .inputs { grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .inputs > div { grid-column: span 2; }
+  .inputs > div:nth-child(-n+2) { grid-column: span 3; }
+  .tool .inputs label { font-size: 14px; }
+  .result { grid-template-columns: 1fr; gap: 16px; }
+  .result svg { order: 1; width: 200px; height: 200px; margin-inline: auto; }
+  .numbers { gap: 14px 16px; }
+  .numbers p { font-size: 16px; }
+  .runways button { margin-right: 4px; }
 }

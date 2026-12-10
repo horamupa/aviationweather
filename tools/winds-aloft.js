@@ -1,5 +1,7 @@
 // Winds aloft over one airport, read from the app's GFS wind tiles. Tile format: README of the ga-tiles repository.
 
+import { airport, airportBox } from "./airports.js";
+
 const TILES = "https://ga-tiles.aviationweather.pro/wind/v1/";
 const LEVELS_HPA = [900, 850, 800, 750, 700, 600, 500, 400, 300];
 const ALTITUDES_FT = [30000, 27000, 24000, 21000, 18000, 15000, 12000, 9000, 6000, 3000];
@@ -139,31 +141,10 @@ export async function column(run, frame, lat, lon) {
 // MARK: Page
 
 const $ = id => document.getElementById(id);
-const airport = ([codes, name, city, lat, lon, elevation]) => ({ codes: codes.split(" "), name, city, lat, lon, elevation });
 const state = {
   airport: airport(["KDEN DEN", "Denver International Airport", "Denver", 39.86, -104.674, 5434]),
   manifest: null, frame: null, air: null,
 };
-let airports;
-
-const loadAirports = () => airports ??= get("/data/airports.json").then(r => r.json()).then(rows => rows.map(airport))
-  .catch(error => { airports = undefined; throw error; });
-
-function search(list, text) {
-  const query = text.trim().toUpperCase();
-  if (!query) return [];
-  const rank = a => a.codes.includes(query) ? 0
-    : a.codes.some(code => code.startsWith(query)) ? 1
-    : a.city.toUpperCase().startsWith(query) ? 2
-    : a.name.toUpperCase().includes(query) ? 3 : 4;
-  return list.map(a => [rank(a), a]).filter(([r]) => r < 4).sort((a, b) => a[0] - b[0]).slice(0, 8).map(([, a]) => a);
-}
-
-function nearest(list, lat, lon) {
-  const distance = a => Math.hypot(a.lat - lat, ((a.lon - lon + 540) % 360 - 180) * Math.cos(lat * RAD));
-  return list.reduce((best, a) => distance(a) < distance(best) ? a : best);
-}
-
 const feet = ft => Math.round(ft).toLocaleString("en-US");
 const degrees = deg => String(Math.round(deg) % 360 || 360).padStart(3, "0") + "°";
 const celsius = t => { const c = Math.round(t); return `${c > 0 ? "+" : c < 0 ? "−" : ""}${Math.abs(c)}`; };
@@ -270,46 +251,10 @@ async function load() {
   }
 }
 
-function choose(field) {
-  state.airport = field;
-  $("airport").value = "";
-  $("matches").replaceChildren();
-  history.replaceState(null, "", `?airport=${field.codes[0]}`);
-  load();
-}
-
 async function start() {
-  const input = $("airport"), matches = $("matches");
-  input.onfocus = () => loadAirports().catch(() => {});
-  input.oninput = async () => {
-    const text = input.value;
-    const list = await loadAirports().catch(() => []);
-    if (text !== input.value) return;
-    const found = search(list, text);
-    matches.replaceChildren(...found.map(field => {
-      const button = cell("button", field.codes[0]);
-      button.type = "button";
-      button.append(cell("span", [field.name, field.city].filter(Boolean).join(", ")));
-      button.onclick = () => choose(field);
-      return button;
-    }));
-    if (text.trim() && !found.length) matches.append(cell("p", "No airport found. Try its code, name or city."));
-  };
-  $("search").onsubmit = event => { event.preventDefault(); matches.querySelector("button")?.click(); };
-  input.onkeydown = event => { if (event.key === "Escape") matches.replaceChildren(); };
-  document.addEventListener("click", event => { if (!$("search").contains(event.target)) matches.replaceChildren(); });
-  $("near").onclick = () => navigator.geolocation.getCurrentPosition(
-    async ({ coords }) => {
-      try { choose(nearest(await loadAirports(), coords.latitude, coords.longitude)); }
-      catch { $("status").textContent = "The airport list did not load. Try again."; }
-    },
-    () => { $("status").textContent = "The browser did not give a location. Type an airport instead."; }
-  );
   $("course").oninput = $("tas").oninput = () => state.air && renderTable();
-
-  const code = new URLSearchParams(location.search).get("airport")?.toUpperCase();
-  if (code) state.airport = (await loadAirports().catch(() => [])).find(a => a.codes.includes(code)) ?? state.airport;
-  load();
+  const pick = field => { state.airport = field; load(); };
+  pick(await airportBox(pick, text => { $("status").textContent = text; }) ?? state.airport);
 }
 
 if (typeof document !== "undefined") start();

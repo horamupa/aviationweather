@@ -184,8 +184,9 @@ p { margin: 0; }
 .copy { grid-column: 1 / -1; }
 
 /* Narrow screens */
+/* Narrower than this the links wrap onto two lines. */
+@media (max-width: 1000px) { .nav nav { display: none; } }
 @media (max-width: 900px) {
-  .nav nav { display: none; }
   .hero-grid { grid-template-columns: 1fr; padding-top: 48px; gap: 8px; }
   .hero-copy { padding-bottom: 24px; }
   .hero-phones { height: 440px; }
