@@ -63,25 +63,24 @@ export function ranked(runways, wind) {
 }
 
 /// Wind of a raw METAR in knots; `from` is `null` for VRB, `sector` is [250, 310] for 250V310. `null` when the report has no wind.
+/// Only the groups right after the time count: a trend has its own wind, and CIG 008V013 in the remarks is a cloud base.
 export function metarWind(raw) {
-  const [, from, speed, gust, unit] = raw.match(/\b(VRB|\d{3})(\d{2,3})(?:G(\d{2,3}))?(KT|MPS)\b/) ?? [];
+  const [, from, speed, gust, unit, start, end] =
+    raw.match(/\d{6}Z (?:[A-Z]{3,4} )*(VRB|\d{3})(\d{2,3})(?:G(\d{2,3}))?(KT|MPS)(?: (\d{3})V(\d{3}))?(?= |$)/) ?? [];
   if (!speed) return null;
   const knots = text => Math.round(text * (unit === "MPS" ? 1.943844 : 1));
-  const sector = raw.match(/\b(\d{3})V(\d{3})\b/);
   return {
     from: from === "VRB" ? null : Number(from), speed: knots(speed), gust: gust ? knots(gust) : null,
-    sector: sector && from !== "VRB" ? [Number(sector[1]), Number(sector[2])] : null,
+    sector: start && from !== "VRB" ? [Number(start), Number(end)] : null,
   };
 }
 
-/// The last METAR of a station from the National Weather Service; `undefined` without one.
-/// Only the raw text counts: the service's own wind fields drop gusts, and its five-minute records between the METARs have no text.
+/// The last METAR of a station with a wind in it, from tools/site-api of the app's repository; `undefined` without one.
 async function lastMETAR(station) {
-  const response = await fetch(`https://api.weather.gov/stations/${station}/observations?limit=30`);
+  const response = await fetch(`https://api.aviationweather.pro/metar/${station}`);
   if (!response.ok) return undefined;
-  const reports = (await response.json()).features.map(({ properties }) => ({ raw: properties.rawMessage, time: new Date(properties.timestamp) }));
-  const report = reports.find(({ raw }) => raw && metarWind(raw));
-  return report && { ...report, wind: metarWind(report.raw) };
+  const reports = (await response.json()).map(({ rawOb, obsTime }) => ({ raw: rawOb, time: new Date(obsTime * 1000), wind: metarWind(rawOb) }));
+  return reports.find(({ wind }) => wind);
 }
 
 // MARK: Page
@@ -89,10 +88,11 @@ async function lastMETAR(station) {
 const $ = id => document.getElementById(id);
 const WIND = ["from", "speed", "gust"];
 const MINUTE = 60000;
-const OLD_MINUTES = 90;
+/// The same limit as in the app: an hourly report is late by then.
+const OLD_MINUTES = 75;
 
 /// `report` is the last METAR of `field`; `isLive` while the form holds its wind, `sector` while it holds its direction.
-let field, report, isLive = false, sector = null, checkedAt = 0;
+let field, report, isLive = false, sector = null, isChecked = false;
 
 const knots = value => value.toFixed(1);
 const isCalm = cross => crosswindShown(cross) === 0;
@@ -134,7 +134,7 @@ function render() {
   for (const id of ["speed", "gust", "limit"]) $(id).ariaInvalid = String(!$(id).validity.valid);
   $("problem").textContent = !target ? "Type a runway such as 27 or 17L, or a heading such as 268."
     : direction() === undefined ? "The wind direction is 0 to 360, or VRB."
-    : !wind ? (field?.station && !checkedAt ? "" : "Type the wind speed in knots.")
+    : !wind ? (field?.station && !isChecked ? "" : "Type the wind speed in knots.")
     : !$("limit").validity.valid ? "The limit is 0 to 60 kt." : "";
   $("north").hidden = !field;
   $("north").disabled = isLive;
@@ -221,7 +221,7 @@ function renderAirport(wind, limit) {
   $("source").textContent = isLive ? `METAR of ${report.time.toISOString().slice(11, 16)}Z, ${age()} min ago.${isOld() ? " That is old: check the ATIS." : ""}`
     : report ? "Wind typed by you."
     : !field.station ? "No METAR for this airport. Type the wind from the ATIS or AWOS."
-    : checkedAt ? `No live METAR for ${field.codes[0]} here. Type the wind yourself.` : "Loading the last METAR…";
+    : isChecked ? `No live METAR for ${field.codes[0]} here. Type the wind yourself.` : "Loading the last METAR…";
   $("use-metar").hidden = isLive || !report;
   $("metar").textContent = report?.raw ?? "";
 }
@@ -241,7 +241,7 @@ async function refresh() {
   const airport = field;
   const latest = await lastMETAR(airport.station).catch(() => undefined);
   if (field !== airport) return;
-  checkedAt = Date.now();
+  isChecked = true;
   const isUntouched = !report && WIND.every(id => $(id).value === "");
   report = latest ?? report;
   if (latest && (isLive || isUntouched)) useMETAR();
@@ -254,7 +254,7 @@ async function pick(airport) {
   report = undefined;
   isLive = false;
   sector = null;
-  checkedAt = 0;
+  isChecked = false;
   WIND.forEach(id => { $(id).value = ""; });
   $("magnetic").checked = true;
   $("runway").value = field.runways[0]?.ident ?? "";
@@ -279,10 +279,11 @@ function leaveAirport() {
   $("runway").focus();
 }
 
-/// Once a minute and on coming back to the tab: the age of the METAR, and a new one every five minutes.
+/// Once a minute and on coming back to the tab: the age of the METAR, and a new one if it is out.
 function tick() {
-  if (document.hidden || !field?.station || !checkedAt) return;
-  if (Date.now() - checkedAt > 5 * MINUTE) refresh(); else render();
+  if (document.hidden || !field?.station || !isChecked) return;
+  render();
+  refresh();
 }
 
 async function start() {
