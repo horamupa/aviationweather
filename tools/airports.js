@@ -33,12 +33,17 @@ function nearest(list, lat, lon) {
   return list.reduce((best, a) => distance(a) < distance(best) ? a : best);
 }
 
-/// Wires the #search form. `onPick` gets the airport, `say` a problem to show.
-/// Returns the airport of the address, `undefined` without one.
-export async function airportBox(onPick, say) {
-  const input = $("airport"), matches = $("matches");
+/// Wires the #search form; `onPick` gets the airport. Returns the airport of the address, `undefined` without one.
+export async function airportBox(onPick) {
+  const input = $("airport"), matches = $("matches"), near = $("near");
+  const say = text => {
+    const line = document.createElement("p");
+    line.textContent = text;
+    matches.replaceChildren(line);
+  };
   const choose = field => {
     input.value = "";
+    input.blur();
     matches.replaceChildren();
     history.replaceState(null, "", `?airport=${field.codes[0]}`);
     onPick(field);
@@ -46,9 +51,15 @@ export async function airportBox(onPick, say) {
   input.onfocus = () => loadAirports().catch(() => {});
   input.oninput = async () => {
     const text = input.value;
+    const loading = setTimeout(() => text.trim() && text === input.value && say("Loading the airports…"), 300);
     const list = await loadAirports().catch(() => null);
+    clearTimeout(loading);
     if (text !== input.value) return;
     const found = search(list ?? [], text);
+    if (text.trim() && !found.length) {
+      say(list ? "No airport found. Try its code, name or city." : "The airport list did not load. Try again.");
+      return;
+    }
     matches.replaceChildren(...found.map(field => {
       const button = document.createElement("button"), name = document.createElement("span");
       button.type = "button";
@@ -57,21 +68,31 @@ export async function airportBox(onPick, say) {
       button.onclick = () => choose(field);
       return button;
     }));
-    if (!text.trim() || found.length) return;
-    const none = document.createElement("p");
-    none.textContent = list ? "No airport found. Try its code, name or city." : "The airport list did not load. Try again.";
-    matches.append(none);
   };
   $("search").onsubmit = event => { event.preventDefault(); matches.querySelector("button")?.click(); };
-  input.onkeydown = event => { if (event.key === "Escape") matches.replaceChildren(); };
+  $("search").onkeydown = event => {
+    if (event.key === "Escape") { matches.replaceChildren(); input.focus(); }
+    const step = { ArrowDown: 1, ArrowUp: -1 }[event.key], stops = [input, ...matches.querySelectorAll("button")];
+    if (!step || stops.length === 1 || !stops.includes(event.target)) return;
+    event.preventDefault();
+    stops.at((stops.indexOf(event.target) + step) % stops.length).focus();
+  };
   document.addEventListener("click", event => { if (!$("search").contains(event.target)) matches.replaceChildren(); });
-  $("near").onclick = () => navigator.geolocation.getCurrentPosition(
-    async ({ coords }) => {
-      try { choose(nearest(await loadAirports(), coords.latitude, coords.longitude)); }
-      catch { say("The airport list did not load. Try again."); }
-    },
-    () => say("The browser did not give a location. Type an airport instead.")
-  );
+  near.onclick = () => {
+    const label = near.textContent, done = () => { near.textContent = label; near.disabled = false; };
+    near.textContent = "Locating…";
+    near.disabled = true;
+    matches.replaceChildren();
+    navigator.geolocation.getCurrentPosition(
+      async ({ coords }) => {
+        try { choose(nearest(await loadAirports(), coords.latitude, coords.longitude)); }
+        catch { say("The airport list did not load. Try again."); }
+        finally { done(); }
+      },
+      () => { done(); say("The browser did not give a location. Type an airport instead."); },
+      { timeout: 15000 }
+    );
+  };
 
   const code = new URLSearchParams(location.search).get("airport")?.toUpperCase();
   return code && (await loadAirports().catch(() => [])).find(a => a.codes.includes(code));

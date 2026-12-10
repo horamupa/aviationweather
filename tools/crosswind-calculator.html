@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Crosswind Calculator With Gusts and Airport Runways</title>
-  <meta name="description" content="Crosswind and headwind for any runway, gusts included, checked against your limit. Pick an airport to compare its runways in the wind of the last METAR.">
+  <meta name="description" content="Crosswind and headwind for any runway, gusts included, checked against your limit. Pick a US airport to compare its runways in the wind of the last METAR.">
   <meta name="theme-color" content="#1d6fc0">
   <link rel="canonical" href="https://aviationweather.pro/tools/crosswind-calculator.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Crosswind calculator">
-  <meta property="og:description" content="Crosswind and headwind for any runway, gusts included, or for every runway of an airport in the wind of the last METAR.">
+  <meta property="og:description" content="Crosswind and headwind for any runway, gusts included, or for every runway of a US airport in the wind of the last METAR.">
   <meta property="og:url" content="https://aviationweather.pro/tools/crosswind-calculator.html">
   <meta property="og:image" content="https://aviationweather.pro/img/runway.webp">
   <link rel="icon" href="/img/apple-touch-icon.png">
@@ -52,7 +52,7 @@
     <div class="tool-head">
       <div class="wrap">
         <h1>Crosswind calculator</h1>
-        <p class="lede">Crosswind and headwind on your runway, gusts included. Pick an airport and it compares every runway in the wind of the last METAR.</p>
+        <p class="lede">Gusts included. Pick a US airport to compare its runways in the last METAR.</p>
       </div>
     </div>
 
@@ -61,25 +61,32 @@
         <div class="inputs">
           <div>
             <label for="runway">Runway or heading</label>
-            <input id="runway" type="text" value="27" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false">
+            <input id="runway" type="text" value="27" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-describedby="problem">
           </div>
           <div>
             <label for="from">Wind from, °</label>
-            <input id="from" type="number" inputmode="numeric" min="0" max="360" value="320">
+            <input id="from" type="text" inputmode="numeric" maxlength="3" value="320" placeholder="VRB" autocomplete="off" aria-describedby="problem">
           </div>
           <div>
             <label for="speed">Speed, kt</label>
-            <input id="speed" type="number" inputmode="numeric" min="0" max="150" value="12">
+            <input id="speed" type="number" inputmode="decimal" min="0" max="150" step="any" value="12" aria-describedby="problem">
           </div>
           <div>
             <label for="gust">Gust, kt</label>
-            <input id="gust" type="number" inputmode="numeric" min="0" max="150" value="18">
+            <input id="gust" type="number" inputmode="decimal" min="0" max="150" step="any" value="18">
           </div>
           <div>
             <label for="limit">Your limit, kt</label>
-            <input id="limit" type="number" inputmode="numeric" min="0" max="60" placeholder="15">
+            <input id="limit" type="number" inputmode="decimal" min="0" max="60" step="any" placeholder="e.g. 15">
           </div>
         </div>
+        <p class="hint" id="magnetic-hint">Type the magnetic wind of the ATIS or tower. For a METAR, pick the airport below.</p>
+        <fieldset class="north" id="north" hidden>
+          <legend>The wind direction is</legend>
+          <label><input type="radio" name="north" id="magnetic">Magnetic, from the ATIS or tower</label>
+          <label><input type="radio" name="north" id="true">True, from a METAR or TAF</label>
+          <span id="variation"></span>
+        </fieldset>
 
         <p class="problem" id="problem" role="status"></p>
         <div class="result" id="result">
@@ -94,17 +101,18 @@
             </g>
             <defs><marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
           </svg>
-          <div class="numbers" aria-live="polite">
+          <div class="numbers" aria-live="polite" aria-atomic="true">
             <div>
-              <h2>Crosswind</h2>
-              <p class="big" id="cross">9.2 kt</p>
-              <p id="cross-note">from the right, gusts 13.8</p>
+              <p class="name">Crosswind</p>
+              <p class="big" id="cross">9.2 G 13.8 kt</p>
+              <p id="cross-note">from the right</p>
             </div>
             <div>
-              <h2 id="head-label">Headwind</h2>
-              <p class="big" id="head">7.7 kt</p>
-              <p id="head-note">on the nose, gusts 11.5</p>
+              <p class="name" id="head-label">Headwind</p>
+              <p class="big" id="head">7.7 G 11.5 kt</p>
+              <p id="head-note">on the nose</p>
             </div>
+            <p class="warning" id="tailwind"></p>
             <p id="verdict">Add your crosswind limit to check the number against it.</p>
             <p id="caution"></p>
             <noscript><p>The calculator needs JavaScript. The table below works without it.</p></noscript>
@@ -116,28 +124,24 @@
             <label for="airport">Compare the runways at an airport</label>
             <input id="airport" type="text" placeholder="KAPA, Centennial, Denver" autocapitalize="characters" spellcheck="false">
           </div>
-          <button class="btn btn-ghost" id="near" type="button">Nearest to me</button>
           <div class="matches" id="matches" aria-live="polite"></div>
+          <button class="btn btn-ghost" id="near" type="button">Nearest to me</button>
         </form>
 
-        <div id="field" hidden>
+        <div class="airport" id="field" hidden>
           <div class="field">
             <h2 id="field-name"></h2>
             <p id="source" role="status"></p>
+            <button type="button" id="use-metar" hidden>Use the METAR wind</button>
+            <button type="button" id="leave">Remove airport</button>
           </div>
-          <p class="source-text" id="metar"></p>
-          <fieldset class="north">
-            <legend>The wind direction is</legend>
-            <label><input type="radio" name="north" id="true" checked>True, from a METAR or TAF</label>
-            <label><input type="radio" name="north" id="magnetic">Magnetic, from the ATIS or tower</label>
-            <span id="variation"></span>
-          </fieldset>
+          <p class="warning" id="all-over"></p>
           <div class="scroll">
             <table class="winds runways" id="runways" aria-labelledby="field-name" hidden>
               <thead>
                 <tr>
                   <th scope="col">Runway</th>
-                  <th scope="col">Along, kt</th>
+                  <th scope="col">Head or tail, kt</th>
                   <th scope="col">Crosswind, kt</th>
                   <th scope="col" class="gust">In gusts, kt</th>
                 </tr>
@@ -145,6 +149,7 @@
               <tbody id="rows"></tbody>
             </table>
           </div>
+          <p class="source-text" id="metar"></p>
         </div>
       </div>
 
@@ -185,7 +190,7 @@
 
         <section>
           <h2>Plan for the gust, then compare with your limit</h2>
-          <p>A report of 32012G18KT gives you 9 kt across runway 27 most of the time and 14 kt in the gusts. The gust is the one that arrives in the flare, so the calculator checks the gust against your limit whenever there is one. It remembers the limit in this browser.</p>
+          <p>An ATIS wind of 320 at 12, gusting 18, gives you 9 kt across runway 27 most of the time and 14 kt in the gusts. The gust is the one that arrives in the flare, so the calculator checks the gust against your limit whenever there is one. It remembers the limit in this browser.</p>
           <p>The demonstrated crosswind in the handbook, 15 kt for a Cessna 172S, is what a test pilot showed during certification. For most light airplanes it is not a limitation. Your own number after a few months without crosswind practice can be a lot lower, and that is the one to type in.</p>
         </section>
 
@@ -210,11 +215,11 @@
           </details>
           <details>
             <summary>What does it do with a variable wind?</summary>
-            <p>Leave the direction empty for VRB. The calculator then shows the worst case, with the full speed across the runway or behind you.</p>
+            <p>Leave the direction empty or type VRB. The calculator then shows the worst case, with the full speed across the runway or behind you. When a METAR gives a range such as 250V310, you get the worst numbers inside it.</p>
           </details>
           <details>
             <summary>Where does the airport wind come from?</summary>
-            <p>From the last METAR the National Weather Service publishes for that airport. It has US stations and some in Canada. The METAR and its age are under the airport name, so you can see a gust or a shifting wind for yourself. Elsewhere the page knows the runways and you type the wind. The National Weather Service does not endorse this page.</p>
+            <p>From the last METAR the National Weather Service publishes for that airport. It has US stations and some in Canada. The METAR and its age are under the airport name, so you can see a gust or a shifting wind for yourself. New reports can take half an hour to get there. Elsewhere the page knows the runways and you type the wind. The National Weather Service does not endorse this page.</p>
           </details>
           <details>
             <summary>Which runway does it put first?</summary>

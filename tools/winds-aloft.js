@@ -254,7 +254,7 @@ async function load() {
 async function start() {
   $("course").oninput = $("tas").oninput = () => state.air && renderTable();
   const pick = field => { state.airport = field; load(); };
-  pick(await airportBox(pick, text => { $("status").textContent = text; }) ?? state.airport);
+  pick(await airportBox(pick) ?? state.airport);
 }
 
 if (typeof document !== "undefined") start();
