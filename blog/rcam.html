@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RCAM: how to read the Runway Condition Assessment Matrix</title>
+  <meta name="description" content="The RCAM turns runway contaminant, depth and temperature into a code from 6 to 0. See the full FAA table, the downgrade rules and a decoded FICON NOTAM.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/blog/rcam.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="RCAM: how to read the Runway Condition Assessment Matrix">
+  <meta property="og:description" content="The full FAA table of runway condition codes 6 to 0, and a FICON NOTAM decoded group by group.">
+  <meta property="og:url" content="https://aviationweather.pro/blog/rcam.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/runway.webp">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- media="print" keeps the font CSS from blocking the first paint -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612+Mono:wght@400;700&family=Barlow:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612+Mono:wght@400;700&family=Barlow:wght@400;500;600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/blog/article.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="article">
+      <h1>RCAM: how to read the Runway Condition Assessment Matrix</h1>
+      <p class="intro">The Runway Condition Assessment Matrix (RCAM) is the FAA table that turns what is on a runway, how deep it is and how cold the air is into a runway condition code (RwyCC) from 6, dry, to 0, nil braking. Each third of the runway gets its own code.</p>
+
+      <h2>The RCAM table: runway condition codes 6 to 0</h2>
+      <p>This is the pilot version, Table 3-2 of <a href="https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91-79B_FAA.pdf">FAA Advisory Circular 91-79B</a>.</p>
+      <table class="codes">
+        <thead>
+          <tr><th scope="col">Code</th><th scope="col">Runway condition</th><th scope="col">Braking action</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">6</th>
+            <td>Dry</td>
+            <td>No braking term</td>
+          </tr>
+          <tr>
+            <th scope="row">5</th>
+            <td>
+              <ul>
+                <li>Frost</li>
+                <li>Wet: damp, or 1/8 inch (3 mm) of water or less</li>
+                <li>Slush, dry snow or wet snow, 1/8 inch or less</li>
+              </ul>
+            </td>
+            <td><b>Good</b> <small>Deceleration normal for the braking effort, directional control normal</small></td>
+          </tr>
+          <tr>
+            <th scope="row">4</th>
+            <td>Compacted snow, air at -15 °C or colder</td>
+            <td><b>Good to medium</b> <small>Deceleration or control between good and medium</small></td>
+          </tr>
+          <tr>
+            <th scope="row">3</th>
+            <td>
+              <ul>
+                <li>Slippery when wet</li>
+                <li>Dry or wet snow of any depth over compacted snow</li>
+                <li>Dry or wet snow, more than 1/8 inch</li>
+                <li>Compacted snow, air warmer than -15 °C</li>
+              </ul>
+            </td>
+            <td><b>Medium</b> <small>Deceleration or control noticeably reduced</small></td>
+          </tr>
+          <tr>
+            <th scope="row">2</th>
+            <td>Water or slush, more than 1/8 inch</td>
+            <td><b>Medium to poor</b> <small>Deceleration or control between medium and poor</small></td>
+          </tr>
+          <tr>
+            <th scope="row">1</th>
+            <td>Ice</td>
+            <td><b>Poor</b> <small>Deceleration or control significantly reduced</small></td>
+          </tr>
+          <tr>
+            <th scope="row">0</th>
+            <td>
+              <ul>
+                <li>Wet ice</li>
+                <li>Slush over ice</li>
+                <li>Water over compacted snow</li>
+                <li>Dry or wet snow over ice</li>
+              </ul>
+            </td>
+            <td><b>Nil</b> <small>Deceleration minimal to nonexistent, or control uncertain</small></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Two thresholds move the code:</p>
+      <ul>
+        <li><b>1/8 inch (3 mm).</b> Past it, water and slush drop from 5 to 2, and snow drops from 5 to 3. Water falls that far because dynamic hydroplaning becomes possible.</li>
+        <li><b>-15 °C.</b> Compacted snow is a 4 at that temperature or colder and a 3 when the air is warmer.</li>
+      </ul>
+
+      <section class="in-app">
+        <div>
+          <h2>Weather for both ends of your flight</h2>
+          <p>Aviation Weather for iPhone decodes METAR, TAF, SIGMET and PIREP for your departure, destination and the line between them, and checks runway wind against your own limits.</p>
+          <a class="btn btn-sign" href="/">See Aviation Weather</a>
+        </div>
+        <div class="phone"><img src="/img/route.webp" alt="Route screen in the Aviation Weather app" width="330" height="717" loading="lazy"></div>
+      </section>
+
+      <h2>Get a runway condition code from a contaminant</h2>
+      <p>The free RWYCC tool in <a href="/#features">Aviation Weather</a> runs the matrix for you and names the rule that gave the code. Set an airliner as your aircraft, open <b>Tools</b>, then <b>RWYCC</b>, and pick a source:</p>
+      <ul>
+        <li><b>Contaminant.</b> Choose SLUSH, enter a depth of 6 mm and leave coverage at 100 %. The result reads “RWYCC 2 · Medium to poor”, with the reason “SLUSH deeper than 3 mm → RWYCC 2”. Leave the depth empty and you get the lower code of the two. This mode works on one runway third, by the ICAO matrix.</li>
+        <li><b>ATIS.</b> Type the runway and its three codes, <code>RWY 01 1/2/2</code>. The app takes the lowest third and shows “RWYCC 1 · Poor”.</li>
+        <li><b>METAR.</b> Enter the airport and pick its runway state group, or type one such as <code>R24L/290145</code>. The lower of the deposit and friction codes counts.</li>
+      </ul>
+
+      <h2>How to read runway condition codes by thirds</h2>
+      <p>Three codes separated by slashes are the touchdown, midpoint and rollout thirds, in the landing direction. The <a href="https://www.faa.gov/air_traffic/publications/atpubs/notam_html/appendix_a.html">FAA’s own examples</a> include this line:</p>
+      <p class="notam">RWY 01 FICON 1/2/2 100 PCT ICE, 100 PCT 1IN SLUSH, 100 PCT 1IN SLUSH</p>
+      <table class="groups">
+        <thead>
+          <tr><th scope="col">Group</th><th scope="col">Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row"><code>RWY 01</code></th><td>The landing runway</td></tr>
+          <tr><th scope="row"><code>FICON</code></th><td>Field condition report</td></tr>
+          <tr><th scope="row"><code>1/2/2</code></th><td>Touchdown 1, midpoint 2, rollout 2</td></tr>
+          <tr><th scope="row"><code>100 PCT ICE</code></th><td>Touchdown third: 91 to 100 % covered with ice, code 1. Ice is reported without a depth.</td></tr>
+          <tr><th scope="row"><code>100 PCT 1IN SLUSH</code></th><td>Midpoint third: slush more than 3/4 inch and up to 1 inch deep. That is past 1/8 inch, so code 2.</td></tr>
+          <tr><th scope="row"><code>100 PCT 1IN SLUSH</code></th><td>Rollout third: the same slush, code 2</td></tr>
+        </tbody>
+      </table>
+      <p>A NOTAM can list a contaminant and give no code. Codes appear only for paved runways, and only when <a href="https://www.faa.gov/air_traffic/publications/atpubs/notam_html/chap5_section_1.html">more than 25 percent of the whole runway is contaminated</a>. <code>RWY 31 FICON 25 PCT WET ICE</code> is wet ice below that line.</p>
+      <p>When the thirds differ, AC 91-79B leaves it to each operator to set a policy on which code to use for landing performance. The app uses the lowest.</p>
+      <p>The code then sets the landing distance. If you have no manufacturer or data provider figures for it, Table 3-1 of the same circular has multipliers for the dry, unfactored flight manual distance. For a turbojet with reverse thrust they are 2.3 at code 4, 2.5 at code 3, 2.9 at code 2 and 3.4 at code 1, with a 15 percent margin included. At code 2, 3,000 ft becomes 3,000 × 2.9 = 8,700 ft.</p>
+
+      <h2>When a code is downgraded or upgraded</h2>
+      <p>The table gives a starting code, which the airport can change under <a href="https://www.faa.gov/documentLibrary/media/Advisory_Circular/150-5200-30D-chg-2-consolidated.pdf">Advisory Circular 150/5200-30D</a>.</p>
+      <ul>
+        <li><b>Downgrade.</b> The airport may publish a lower code when friction readings (Mu) below 40, vehicle braking or control, or pilot reports show a slicker surface than the table says.</li>
+        <li><b>Near freezing.</b> From -3 °C up, contaminants can be slicker than their code. Airports are told to assess more closely and downgrade if needed.</li>
+        <li><b>Upgrade.</b> Only codes 0 and 1 can go up, and no higher than 3. It takes calibrated Mu readings of 40 or more on the affected third, every other observation in support, and continued monitoring.</li>
+        <li><b>Slippery when wet.</b> This one is reported as 3/3/3 for the whole runway, even when only one end is affected.</li>
+      </ul>
+      <p>So a published code can differ from the table. In the FAA example <code>RWY 13 FICON 1/1/1 100 PCT WET ICE</code>, wet ice is a 0 in the matrix and the airport has upgraded it to 1.</p>
+      <p>You will not see a 0 in a FICON NOTAM, because <a href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html">reporting it there is prohibited</a>. Airports certificated under Part 139 or federally obligated have to close a surface with nil braking.</p>
+
+      <h2>RwyCC vs braking action</h2>
+      <p>The airport reports a number, and pilots who have just landed report a word: good, good to medium, medium, medium to poor, poor or nil. On the matrix scale, “medium” from the aircraft ahead is code 3.</p>
+      <p>Check the time on both. AC 91-79B notes that several overruns happened when the reported condition was no longer reliable because the weather had changed. A recent report from an aircraft like yours is the one most likely to predict your own braking.</p>
+      <p>“Braking action advisories are in effect” on the ATIS means the tower has reports of medium, poor or nil, or that conditions are changing fast.</p>
+      <p>Less grip also leaves less room for crosswind. Work out the component with the <a href="/tools/crosswind-calculator.html">crosswind calculator</a>, or let <a href="/">Aviation Weather</a> check the runway wind against your limits and the runway condition code together.</p>
+
+      <section class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">FAQ</h2>
+        <details>
+          <summary>Can I reverse the codes for the opposite runway?</summary>
+          <p>Codes are made for one landing direction, and landing the other way calls for a new assessment. Until the airport completes it, the <a href="https://www.faa.gov/sites/faa.gov/files/about/initiatives/talpa/Airport-Operators-FAQS.pdf">FAA lets known codes be used in reverse</a>. Codes of 1/2/2 for runway 01 read 2/2/1 for runway 19.</p>
+        </details>
+        <details>
+          <summary>How long is a FICON NOTAM valid?</summary>
+          <p>No more than 24 hours from its effective time. The exceptions are ash, mud, oil, sand, rubber on a taxiway, and reports with the remark COND NOT MNT, which means nobody is monitoring the conditions. Look at the OBS AT time as well: it says when the surface was last checked.</p>
+        </details>
+        <details>
+          <summary>Do gravel runways and taxiways get a RwyCC?</summary>
+          <p>No. Taxiways, aprons and unpaved runways can carry a braking action word instead, such as <code>BA MEDIUM TO POOR</code>.</p>
+        </details>
+        <details>
+          <summary>Is RWYCC the same as RwyCC?</summary>
+          <p>Yes, it is the same 6 to 0 scale. RWYCC is the ICAO spelling, used in SNOWTAM. A SNOWTAM gives depth in millimeters and a FICON NOTAM in inches.</p>
+        </details>
+      </section>
+
+      <h2>Free tools for the same approach</h2>
+      <div class="tool-cards">
+        <a class="tool-card" href="/tools/crosswind-calculator.html"><b>Crosswind calculator</b> Crosswind and headwind with gusts and your own limit, or every runway of an airport in the last METAR.</a>
+        <a class="tool-card" href="/tools/winds-aloft.html"><b>Winds aloft forecast</b> Wind and temperature from 3,000 ft to FL300 over any airport.</a>
+      </div>
+    </article>
+
+    <section class="download" id="download" aria-labelledby="download-title">
+      <div class="wrap download-row">
+        <img src="/img/icon.webp" alt="" width="96" height="96">
+        <div>
+          <h2 id="download-title">Check the weather before you check the oil.</h2>
+          <p>Aviation Weather is on the App Store for iPhone. METAR and TAF are free.</p>
+        </div>
+        <a class="btn btn-sign" href="https://apps.apple.com/app/id6832997655">Download on the App Store</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

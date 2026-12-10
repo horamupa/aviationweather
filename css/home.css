@@ -3,6 +3,7 @@
   color-scheme: dark;
   --sky: #1d6fc0;      /* the app's route header */
   --sky-deep: #155a9f;
+  --on-sky: rgba(255, 255, 255, 0.94);  /* text on --sky, 4.7:1 */
   --night: #0f1a29;    /* the app's dark background */
   --panel: #172538;
   --line: #24364d;
@@ -11,7 +12,7 @@
   --sign: #f8be4a;     /* taxiway sign yellow, the app's accent */
   --ink: #15130d;      /* text on the sign */
   --vfr: #2fb45a;
-  --mvfr: #3d86f0;
+  --mvfr: #2a6fd4;
   --radius: 14px;
   --display: "Barlow", -apple-system, "Segoe UI", sans-serif;
   --mono: "B612 Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -58,7 +59,7 @@ p { margin: 0; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; text-decoration: none; margin-right: auto; }
 .brand img { border-radius: 8px; }
 .nav nav { display: flex; gap: 24px; }
-.nav nav a { text-decoration: none; font-weight: 500; font-size: 16px; color: rgba(255, 255, 255, 0.85); }
+.nav nav a { text-decoration: none; font-weight: 500; font-size: 16px; color: var(--on-sky); }
 .nav nav a:hover { color: #fff; }
 
 /* Hero: blue on top, dark below, like the app's route screen */
@@ -68,9 +69,9 @@ p { margin: 0; }
   padding: 72px 0 0;
 }
 .hero h1 { font-size: clamp(44px, 6.4vw, 80px); font-weight: 700; letter-spacing: -0.02em; max-width: 11ch; }
-.lede { margin-top: 24px; font-size: 21px; line-height: 1.5; color: rgba(255, 255, 255, 0.9); max-width: 34em; }
+.lede { margin-top: 24px; font-size: 21px; line-height: 1.5; color: var(--on-sky); max-width: 34em; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
-.facts { margin-top: 18px; font-size: 16px; color: rgba(255, 255, 255, 0.75); }
+.facts { margin-top: 18px; font-size: 16px; color: var(--on-sky); }
 .hero-copy { padding-bottom: 72px; }
 
 .phone {
@@ -174,7 +175,7 @@ p { margin: 0; }
 .download-row img { border-radius: 22px; flex: none; }
 .download-row div { flex: 1; }
 .download h2 { font-size: clamp(28px, 3.4vw, 42px); }
-.download p { margin-top: 10px; color: rgba(255, 255, 255, 0.85); }
+.download p { margin-top: 10px; color: var(--on-sky); }
 
 .foot { padding: 40px 0 56px; color: var(--muted); font-size: 15px; }
 .foot-row { display: grid; grid-template-columns: 1fr auto; gap: 12px 32px; align-items: center; }
@@ -183,10 +184,15 @@ p { margin: 0; }
 .foot nav a:hover { color: var(--text); }
 .copy { grid-column: 1 / -1; }
 
+/* Links to the free tools and the guides */
+.tool-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 24px; margin-top: 32px; }
+.tool-card { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 26px 28px; color: var(--muted); text-decoration: none; }
+.tool-card:hover { border-color: var(--sign); }
+.tool-card b { display: block; margin-bottom: 6px; font-size: 24px; line-height: 1.2; color: var(--text); }
+
 /* Narrow screens */
-/* Narrower than this the links wrap onto two lines. */
-@media (max-width: 1000px) { .nav nav { display: none; } }
 @media (max-width: 900px) {
+  .nav nav { display: none; }
   .hero-grid { grid-template-columns: 1fr; padding-top: 48px; gap: 8px; }
   .hero-copy { padding-bottom: 24px; }
   .hero-phones { height: 440px; }

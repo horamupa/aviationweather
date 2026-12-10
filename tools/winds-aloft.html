@@ -17,7 +17,9 @@
   <link rel="preconnect" href="https://ga-tiles.aviationweather.pro" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612+Mono:wght@400;700&family=Barlow:wght@400;500;600;700&display=swap">
+  <!-- media="print" keeps the font CSS from blocking the first paint -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612+Mono:wght@400;700&family=Barlow:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612+Mono:wght@400;700&family=Barlow:wght@400;500;600;700&display=swap"></noscript>
   <link rel="stylesheet" href="/css/home.css">
   <link rel="stylesheet" href="/css/tool.css">
   <script type="module" src="/tools/winds-aloft.js"></script>
@@ -42,7 +44,7 @@
       <nav aria-label="Main">
         <a href="/#features">Features</a>
         <a href="/#pro">Free and Pro</a>
-        <a href="/tools/crosswind-calculator.html">Crosswind</a>
+        <a href="/tools/">Free tools</a>
         <a href="/support.html">Support</a>
       </nav>
       <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
@@ -186,7 +188,10 @@
     <div class="wrap foot-row">
       <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
       <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
         <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
         <a href="/support.html">Support</a>
         <a href="/privacy.html">Privacy Policy</a>
         <a href="/terms.html">Terms of Use</a>

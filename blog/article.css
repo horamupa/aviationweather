@@ -1,0 +1,48 @@
+/* Blog pages, on top of home.css: one centred reading column that everything on the page shares. */
+.article { width: min(720px, 100% - 32px); margin-inline: auto; padding: 56px 0 72px; }
+.article :is(h1, h2) { text-wrap: balance; }
+.article h1 { font-size: clamp(36px, 5vw, 54px); letter-spacing: -0.02em; }
+.article h2 { font-size: clamp(27px, 3vw, 36px); margin-top: 56px; }
+.article p, .article li { margin-top: 14px; color: #c3d0de; }
+.article .intro { margin-top: 20px; font-size: 20px; line-height: 1.5; color: var(--text); }
+.article ul, .article ol { margin: 0; padding-left: 22px; }
+.article b { font-weight: 600; color: var(--text); }
+.article :is(p, li, td) a { color: var(--sign); }
+.article code { font-family: var(--mono); font-size: 0.9em; color: var(--text); overflow-wrap: anywhere; }
+.article .notam { padding: 16px 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; font: 400 17px/1.6 var(--mono); color: var(--text); }
+
+.article table { width: 100%; margin-top: 22px; border-collapse: collapse; font-size: 17px; line-height: 1.4; }
+.article :is(th, td) { text-align: left; vertical-align: top; padding: 12px 18px 12px 0; border-top: 1px solid var(--line); }
+.article :is(th, td):last-child { padding-right: 0; }
+.article thead th { padding-top: 0; border: 0; font-size: 15px; font-weight: 500; color: var(--muted); }
+.article td { color: #c3d0de; }
+.article td ul { padding: 0; list-style: none; }
+.article td li { margin-top: 6px; }
+.article td li:first-child { margin-top: 0; }
+.article small { display: block; margin-top: 4px; font-size: 15px; color: var(--muted); }
+.codes tbody th { font-size: 30px; line-height: 1; font-weight: 700; color: var(--sign); }
+.codes :is(th, td):last-child { width: 38%; }
+.groups tbody th { width: 36%; font-weight: 400; }
+
+.in-app { display: grid; grid-template-columns: 1fr 200px; gap: 48px; align-items: center; margin-top: 56px; padding-block: 40px; border-block: 1px solid var(--line); }
+.article .in-app h2 { margin-top: 0; }
+.in-app .btn { margin-top: 24px; color: var(--ink); }
+.in-app .phone { width: 200px; padding: 5px; border-radius: 30px; }
+.in-app .phone img { border-radius: 25px; }
+
+.article .faq { padding: 0; border: 0; }
+.article .faq h2 { max-width: none; margin-bottom: 20px; }
+.article .faq details p { margin-top: 0; }
+
+.article .tool-cards { grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
+.article .tool-card { padding: 22px 24px; }
+
+@media (max-width: 700px) {
+  .article { padding: 36px 0 56px; }
+  .article h2 { margin-top: 44px; }
+  .article .notam { padding: 14px 16px; font-size: 15px; }
+  .article table { font-size: 16px; }
+  .article :is(th, td) { padding-right: 12px; }
+  .in-app { grid-template-columns: 1fr; gap: 36px; margin-top: 44px; }
+  .in-app .phone { margin-inline: auto; }
+}
