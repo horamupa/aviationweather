@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Winds Aloft Forecast by Airport: Wind and Temps Table</title>
+  <meta name="description" content="Winds aloft for any airport: wind, temperature and freezing level from 3,000 ft to FL300, every 3 hours for about two days. Add your course to see ground speed at each altitude.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/winds-aloft.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Winds aloft forecast by airport">
+  <meta property="og:description" content="Wind, temperature and freezing level from 3,000 ft to FL300 for any airport, with the ground speed on your course.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/winds-aloft.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/map.webp">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://ga-tiles.aviationweather.pro" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612+Mono:wght@400;700&family=Barlow:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <script type="module" src="/tools/winds-aloft.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Winds aloft forecast by airport",
+    "url": "https://aviationweather.pro/tools/winds-aloft.html",
+    "applicationCategory": "WeatherApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="tool-head">
+      <div class="wrap">
+        <h1>Winds aloft forecast</h1>
+        <p class="lede">Wind and temperature from 3,000 ft to FL300 over any airport, every 3 hours for about two days.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="tool">
+        <form class="find" id="search" autocomplete="off">
+          <div>
+            <label for="airport">Airport code, name or city</label>
+            <input id="airport" type="text" placeholder="KAPA, Centennial, Denver" autocapitalize="characters" spellcheck="false">
+          </div>
+          <button class="btn btn-ghost" id="near" type="button">Nearest to me</button>
+          <div class="matches" id="matches" aria-live="polite"></div>
+        </form>
+
+        <div class="field">
+          <h2 id="field">KDEN Denver International Airport</h2>
+          <p id="elevation">Elevation 5,434 ft. Times are UTC, with your local time below.</p>
+        </div>
+
+        <div class="times" id="times" role="group" aria-label="Valid time, UTC and your local time"></div>
+
+        <div class="scroll">
+          <table class="winds" id="winds" aria-labelledby="field" aria-busy="true">
+            <thead>
+              <tr>
+                <th scope="col">Altitude</th>
+                <th scope="col">From, true</th>
+                <th scope="col">Speed, kt</th>
+                <th scope="col">Temp, °C</th>
+                <th scope="col" class="code-head">FB code</th>
+                <th scope="col" class="gs">Ground speed, kt</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+
+        <div class="notes">
+          <p><b>Freezing level.</b> <span id="freezing"></span></p>
+          <p id="status" role="status"></p>
+          <noscript><p>The table needs JavaScript.</p></noscript>
+        </div>
+
+        <div class="course">
+          <p>Add your course and true airspeed. The table shows the ground speed at each altitude and marks the fastest one.</p>
+          <div>
+            <label for="course">True course, °</label>
+            <input id="course" type="number" inputmode="numeric" min="0" max="360" placeholder="270">
+          </div>
+          <div>
+            <label for="tas">True airspeed, kt</label>
+            <input id="tas" type="number" inputmode="numeric" min="1" max="700" placeholder="120">
+          </div>
+        </div>
+      </div>
+
+      <div class="prose">
+        <section>
+          <h2>Where did the winds aloft table go?</h2>
+          <p>The National Weather Service stopped issuing the FB winds and temperatures aloft tables for the contiguous US, Alaska and Hawaii on November 3, 2026. They came from the NAM model, and the NAM was shut down that day. <a href="https://www.weather.gov/media/notification/pdf_2026/SCN26-47_Retirement_of_NAM_SREF_HREF_HiresW_NAM_MOS_aad.pdf">Service Change Notice 26-47</a> lists the discontinued products.</p>
+          <p>The Aviation Weather Center now points pilots to the wind and temperature maps in the <a href="https://aviationweather.gov/gfa/">Graphical Forecasts for Aviation</a>. This page keeps the table. It reads NOAA's GFS model at the airport you pick instead of at the nearest FB station, and it prints each wind in the old code too.</p>
+        </section>
+
+        <section>
+          <h2>How to read winds aloft</h2>
+          <p>Each group is the direction in tens of degrees true, the speed in knots and the temperature in Celsius. So <code>2130-06</code> is wind from 210° at 30 kt and −6 °C.</p>
+          <table class="codes">
+            <thead><tr><th scope="col">Code</th><th scope="col">Meaning</th></tr></thead>
+            <tbody>
+              <tr><td><code>9900</code></td><td>Light and variable, under 5 kt.</td></tr>
+              <tr><td><code>2714</code></td><td>270° at 14 kt. No temperature at 3,000 ft or within 2,500 ft of the field.</td></tr>
+              <tr><td><code>7545-32</code></td><td>250° at 145 kt, −32 °C. When the first two digits are over 36, subtract 50 from them and add 100 kt.</td></tr>
+              <tr><td><code>293046</code></td><td>290° at 30 kt, −46 °C. Above 24,000 ft every temperature is negative, so the table drops the sign.</td></tr>
+              <tr><td><code>7799</code></td><td>270° at 199 kt or more.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2>Pick an altitude by ground speed</h2>
+          <p>Enter your true course and true airspeed above. The table works out the wind triangle at every level, so you can see whether climbing another 3,000 ft pays. It uses the same airspeed at each altitude. If yours changes with height, run it again with the new number.</p>
+          <p>Then check the rest of the picture: terrain, oxygen, the hemispheric rule, the freezing level and any AIRMET or SIGMET on the way.</p>
+        </section>
+
+        <section class="in-app">
+          <div>
+            <h2>The wind along your whole route</h2>
+            <p>One airport tells you about one point. Aviation Weather for iPhone draws winds aloft on the map at the level you choose and, with Pro, gives the headwind, ground speed and flight time along the route at your cruise level and the ones around it. METAR, TAF, SIGMET and the E6B tools are free.</p>
+            <a class="btn btn-sign" href="https://apps.apple.com/app/id6832997655">Download on the App Store</a>
+          </div>
+          <div class="phone"><img src="/img/map.webp" alt="Winds aloft map at FL300 along the route from KSMO to KSBA in the Aviation Weather app" width="330" height="717" loading="lazy"></div>
+        </section>
+      </div>
+    </div>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <h2 id="faq-title">Winds aloft questions</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Are winds aloft true or magnetic?</summary>
+            <p>True. Use a true course with them, or apply magnetic variation first. Tower and ATIS winds are magnetic.</p>
+          </details>
+          <details>
+            <summary>What does 9900 mean in winds aloft?</summary>
+            <p>Light and variable: the forecast wind is under 5 kt. The table above still shows the direction and speed the model gives.</p>
+          </details>
+          <details>
+            <summary>Where does this forecast come from?</summary>
+            <p>From NOAA's GFS model on its 0.25° grid, about 15 nm between points. NOAA runs it four times a day. The line under the table shows which run you see and how old it is. NOAA does not endorse this page.</p>
+          </details>
+          <details>
+            <summary>Are the altitudes MSL?</summary>
+            <p>They are pressure altitudes. On a standard day that equals MSL. In very cold or warm air, or with pressure far from 29.92, the two differ by a few hundred feet or more.</p>
+          </details>
+          <details>
+            <summary>Why are the lowest altitudes missing at my airport?</summary>
+            <p>The table starts 1,500 ft above the field, as the FB did. Closer to the ground terrain bends the wind in ways a model with a 15 nm grid cannot see.</p>
+          </details>
+          <details>
+            <summary>Does this replace a weather briefing?</summary>
+            <p>No. It is a planning reference. Get an official briefing before you fly, from Flight Service or the Aviation Weather Center.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Legal">
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>
