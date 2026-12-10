@@ -14,7 +14,7 @@
 .article table { width: 100%; margin-top: 22px; border-collapse: collapse; font-size: 17px; line-height: 1.4; }
 .article :is(th, td) { text-align: left; vertical-align: top; padding: 12px 18px 12px 0; border-top: 1px solid var(--line); }
 .article :is(th, td):last-child { padding-right: 0; }
-.article thead th { padding-top: 0; border: 0; font-size: 15px; font-weight: 500; color: var(--muted); }
+.article thead th { padding-top: 0; border: 0; font-size: 15px; font-weight: 400; color: var(--muted); }
 .article td { color: #c3d0de; }
 .article td ul { padding: 0; list-style: none; }
 .article td li { margin-top: 6px; }

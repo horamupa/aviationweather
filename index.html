@@ -14,11 +14,6 @@
   <meta property="og:image" content="https://aviationweather.pro/img/route.webp">
   <link rel="icon" href="img/apple-touch-icon.png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- media="print" keeps the font CSS from blocking the first paint -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612+Mono:wght@400;700&family=Barlow:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612+Mono:wght@400;700&family=Barlow:wght@400;500;600;700&display=swap"></noscript>
   <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
@@ -146,7 +141,7 @@
             </ul>
           </div>
           <div class="plan plan-pro">
-            <video class="clip" src="img/layers.mp4" poster="img/layers-poster.jpg" autoplay muted loop playsinline aria-label="Forecast layers for wind and clouds playing through the hours"></video>
+            <video class="clip" src="img/layers.mp4" poster="img/layers-poster.jpg" preload="none" muted loop playsinline aria-label="Forecast layers for wind and clouds playing through the hours"></video>
             <h3>Pro</h3>
             <p class="price">$29.99 a year <span>after a 7-day free trial, or $4.99 a month</span></p>
             <ul class="ticks">
@@ -239,6 +234,13 @@
       });
     });
     select(tabs[2]);
+
+    // The Pro clip is 300 KB far down the page: it loads and plays near the screen, and stops away from it.
+    const clip = document.querySelector(".clip");
+    new IntersectionObserver(([{ isIntersecting }]) => {
+      if (isIntersecting) clip.play().catch(() => {});
+      else clip.pause();
+    }, { rootMargin: "200px" }).observe(clip);
   </script>
 </body>
 </html>

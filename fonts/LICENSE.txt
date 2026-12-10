@@ -1,0 +1,5 @@
+Barlow: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+B612 Mono: Copyright 2012 The B612 Project Authors (https://github.com/polarsys/b612)
+
+Both are licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org/open-font-license-official-text/
+The files are the latin and latin-ext subsets as Google Fonts serves them.
