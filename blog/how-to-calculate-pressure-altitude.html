@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to calculate pressure altitude: formula and examples</title>
+  <meta name="description" content="How to calculate pressure altitude: add (29.92 − altimeter setting) × 1,000 ft to field elevation. Formulas in inHg and hPa, worked examples, correction table.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/blog/how-to-calculate-pressure-altitude.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to calculate pressure altitude: formula and examples">
+  <meta property="og:description" content="The pressure altitude formula in inHg and hPa, three worked examples and a correction table from 28.00 to 31.00 inHg.">
+  <meta property="og:url" content="https://aviationweather.pro/blog/how-to-calculate-pressure-altitude.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/blog/article.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="article">
+      <h1>How to calculate pressure altitude</h1>
+      <p class="intro">To calculate pressure altitude, add (29.92 − altimeter setting) × 1,000 ft to the field elevation. A 5,900 ft field with the altimeter at 29.75 gives 5,900 + 170 = 6,070 ft. Pressure altitude is what the altimeter reads with 29.92 inHg (1013.25 hPa) set.</p>
+
+      <h2>Pressure altitude formula in inHg and hPa</h2>
+      <p>Pressure altitude is your height in the standard atmosphere: the altitude at which standard air has the pressure you are in. Aircraft performance charts and flight levels are built on it.</p>
+      <p class="notam">Pressure altitude = field elevation + (29.92 − altimeter setting) × 1,000 ft</p>
+      <p>The 1,000 comes from the altimeter itself: the AIM says that <a href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_2.html">an inch of mercury of error in the altimeter setting equals 1,000 feet</a>.</p>
+      <p>With QNH in hectopascals:</p>
+      <p class="notam">Pressure altitude = field elevation + (1013 − QNH) × 30 ft</p>
+      <p>One hectopascal near sea level is closer to 27 ft, and 30 is the round figure most pilots carry. Both rules give a correction that depends only on the setting, so the same correction applies at a sea level field and at a field at 6,000 ft.</p>
+      <p>The exact correction is the standard atmosphere’s own, with QNH in hPa (inHg × 33.864):</p>
+      <p class="notam">Correction = 145,442 × (1 − (QNH ÷ 1013.25)<sup>0.190263</sup>) ft</p>
+      <p>It works out to about 925 ft per inch near 29.92, so the 1,000 ft rule overstates the correction a little: by 95 ft at 28.00 and 97 ft at 31.00.</p>
+
+      <section class="in-app">
+        <div>
+          <h2>Weather for both ends of your flight</h2>
+          <p>Aviation Weather for iPhone decodes METAR, TAF, SIGMET and PIREP for your departure, destination and the line between them, and checks runway wind against your own limits.</p>
+          <a class="btn btn-sign" href="/">See Aviation Weather</a>
+        </div>
+        <div class="phone"><img src="/img/route.webp" alt="Route screen in the Aviation Weather app" width="330" height="717" loading="lazy"></div>
+      </section>
+
+      <h2>Worked examples: low and high pressure</h2>
+      <ul>
+        <li><b>Low pressure, inHg.</b> Field 5,900 ft, altimeter 29.75. 29.92 − 29.75 = 0.17, × 1,000 = +170 ft. Pressure altitude is 6,070 ft by the rule and 6,059 ft exact. Air thinner than standard puts you higher in the standard atmosphere, so the correction is added.</li>
+        <li><b>High pressure, inHg.</b> Field 4,500 ft, altimeter 30.15. 29.92 − 30.15 = −0.23, × 1,000 = −230 ft. Pressure altitude is 4,270 ft by the rule and 4,289 ft exact.</li>
+        <li><b>Low pressure, hPa.</b> Field 5,355 ft, QNH 1003. 1013 − 1003 = 10, × 30 = +300 ft. Pressure altitude is 5,655 ft by the rule and 5,636 ft exact.</li>
+      </ul>
+      <p>For the exact figure without the arithmetic, use the free Density Altitude tool in <a href="/#features">Aviation Weather</a>. With a general aviation aircraft selected, open <b>Tools</b> and, under <b>E6B</b>, <b>Density Altitude</b>. Type <b>Elevation</b>, <b>QNH</b> in hPa or inHg, and <b>OAT</b>; pressure altitude does not depend on the temperature you enter.</p>
+      <p>The <b>Pressure altitude</b> line reads 6,060, 4,290 and 5,640 ft for the three examples: the exact value rounded up to the next 10 ft.</p>
+
+      <h2>The 29.92 altimeter method</h2>
+      <p>On the ground you can read pressure altitude straight off the instrument:</p>
+      <ol>
+        <li>Set the reported altimeter setting and check that the altimeter reads field elevation. The AIM calls an altimeter questionable when the difference is 75 ft or more.</li>
+        <li>Set 29.92 in the Kollsman window.</li>
+        <li>Read the altimeter. That is the pressure altitude where you are.</li>
+        <li>Set the current altimeter setting back before you taxi.</li>
+      </ol>
+      <p>At and above 18,000 ft MSL in the US, <a href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_2.html">all operators set 29.92</a>, so the altimeter shows pressure altitude the whole time. A flight level is pressure altitude in hundreds of feet: FL210 is 21,000 ft pressure altitude.</p>
+      <p>The levels of a winds aloft forecast are pressure altitudes too. Read them for any airport in the <a href="/tools/winds-aloft.html">winds aloft forecast</a>.</p>
+
+      <h2>Pressure altitude chart: correction by altimeter setting</h2>
+      <p>The table runs from 28.00 to 31.00 inHg. The same AIM section notes that many altimeters cannot be set above 31.00, and that flight is not recommended when an altimeter cannot be set below 28.00.</p>
+      <table>
+        <thead>
+          <tr><th scope="col">Altimeter, inHg</th><th scope="col">QNH, hPa</th><th scope="col">Correction, ft</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">28.00</th><td>948</td><td>+1,825</td></tr>
+          <tr><th scope="row">28.10</th><td>952</td><td>+1,727</td></tr>
+          <tr><th scope="row">28.20</th><td>955</td><td>+1,630</td></tr>
+          <tr><th scope="row">28.30</th><td>958</td><td>+1,533</td></tr>
+          <tr><th scope="row">28.40</th><td>962</td><td>+1,437</td></tr>
+          <tr><th scope="row">28.50</th><td>965</td><td>+1,340</td></tr>
+          <tr><th scope="row">28.60</th><td>969</td><td>+1,244</td></tr>
+          <tr><th scope="row">28.70</th><td>972</td><td>+1,149</td></tr>
+          <tr><th scope="row">28.80</th><td>975</td><td>+1,053</td></tr>
+          <tr><th scope="row">28.90</th><td>979</td><td>+958</td></tr>
+          <tr><th scope="row">29.00</th><td>982</td><td>+863</td></tr>
+          <tr><th scope="row">29.10</th><td>985</td><td>+768</td></tr>
+          <tr><th scope="row">29.20</th><td>989</td><td>+674</td></tr>
+          <tr><th scope="row">29.30</th><td>992</td><td>+579</td></tr>
+          <tr><th scope="row">29.40</th><td>996</td><td>+486</td></tr>
+          <tr><th scope="row">29.50</th><td>999</td><td>+392</td></tr>
+          <tr><th scope="row">29.60</th><td>1002</td><td>+298</td></tr>
+          <tr><th scope="row">29.70</th><td>1006</td><td>+205</td></tr>
+          <tr><th scope="row">29.80</th><td>1009</td><td>+112</td></tr>
+          <tr><th scope="row">29.90</th><td>1013</td><td>+20</td></tr>
+          <tr><th scope="row">30.00</th><td>1016</td><td>−73</td></tr>
+          <tr><th scope="row">30.10</th><td>1019</td><td>−165</td></tr>
+          <tr><th scope="row">30.20</th><td>1023</td><td>−257</td></tr>
+          <tr><th scope="row">30.30</th><td>1026</td><td>−349</td></tr>
+          <tr><th scope="row">30.40</th><td>1029</td><td>−440</td></tr>
+          <tr><th scope="row">30.50</th><td>1033</td><td>−531</td></tr>
+          <tr><th scope="row">30.60</th><td>1036</td><td>−622</td></tr>
+          <tr><th scope="row">30.70</th><td>1040</td><td>−713</td></tr>
+          <tr><th scope="row">30.80</th><td>1043</td><td>−803</td></tr>
+          <tr><th scope="row">30.90</th><td>1046</td><td>−893</td></tr>
+          <tr><th scope="row">31.00</th><td>1050</td><td>−983</td></tr>
+        </tbody>
+      </table>
+      <p>Add the correction to field elevation: 29.40 at a 2,000 ft field gives 2,000 + 486 = 2,486 ft.</p>
+
+      <h2>Sign errors to avoid</h2>
+      <ul>
+        <li><b>High pressure subtracts.</b> A setting above 29.92 (1013 hPa) puts pressure altitude below field elevation. If your answer went up on a high pressure day, the sign is wrong.</li>
+        <li><b>Subtract the setting from 29.92, not the reverse.</b> 29.75 − 29.92 turns +170 ft into −170 ft, a 340 ft error.</li>
+        <li><b>Keep inHg and hPa apart.</b> 1013 − 1003 is 10 hPa, worth 300 ft. Multiplied by 1,000 it becomes 10,000 ft.</li>
+        <li><b>Use QNH, not QFE.</b> QFE makes the altimeter read zero on the field. The formulas need the setting that makes it read field elevation, which is QNH and the US altimeter setting.</li>
+      </ul>
+
+      <h2>From pressure altitude to density altitude</h2>
+      <p>Density altitude is pressure altitude corrected for temperature. Find the standard temperature at your pressure altitude, 15 °C minus 2 °C per 1,000 ft, then add about 120 ft for every degree the air is warmer:</p>
+      <p class="notam">Density altitude ≈ pressure altitude + 120 × (OAT − ISA temperature)</p>
+      <p>At 5,000 ft pressure altitude the standard temperature is 5 °C. At 30 °C: 5,000 + 120 × 25 = 8,000 ft. The Density Altitude tool gives 7,810 ft for a 5,000 ft field, 29.92 and 30 °C, and accounts for humidity when you add a dew point.</p>
+      <p>Most POH takeoff and climb charts are entered with pressure altitude and OAT, so for those you stop at pressure altitude. At a reporting airport, <a href="/">Aviation Weather</a> shows QNH and density altitude from the decoded METAR before you open the chart.</p>
+
+      <section class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">FAQ</h2>
+        <details>
+          <summary>Is pressure altitude the same as indicated altitude?</summary>
+          <p>Only when the altimeter is set to 29.92. With the local setting, the altimeter shows indicated altitude, which on the field is close to its elevation. The two differ by the correction in the table: 486 ft at 29.40.</p>
+        </details>
+        <details>
+          <summary>What is pressure height?</summary>
+          <p>Another name for the same quantity: the height in the standard atmosphere that matches the pressure around you. The term is common in ICAO and European material, while FAA material says pressure altitude.</p>
+        </details>
+        <details>
+          <summary>What is QNE?</summary>
+          <p>QNE is the Q code for the standard setting, 1013.25 hPa or 29.92 inHg, and for what the altimeter shows on the field with it set. That reading is the field’s pressure altitude.</p>
+        </details>
+        <details>
+          <summary>Why do flight levels use pressure altitude?</summary>
+          <p>Every aircraft at a flight level uses the same setting, so their altimeters err the same way and vertical separation holds without local settings. The cost shows on low pressure days: with a setting from 29.91 to 28.92, the lowest usable flight level in the US is FL190, because FL180 would sit below 18,000 ft MSL.</p>
+        </details>
+      </section>
+
+      <h2>Free tools for the same flight</h2>
+      <div class="tool-cards">
+        <a class="tool-card" href="/tools/winds-aloft.html"><b>Winds aloft forecast</b> Wind and temperature from 3,000 ft to FL300 over any airport.</a>
+        <a class="tool-card" href="/tools/weight-and-balance.html"><b>Weight and balance calculator</b> Takeoff and landing weight and CG, plotted against the envelope.</a>
+        <a class="tool-card" href="/tools/crosswind-calculator.html"><b>Crosswind calculator</b> Crosswind and headwind with gusts and your own limit, or every runway of an airport in the last METAR.</a>
+      </div>
+    </article>
+
+    <section class="download" id="download" aria-labelledby="download-title">
+      <div class="wrap download-row">
+        <img src="/img/icon.webp" alt="" width="96" height="96">
+        <div>
+          <h2 id="download-title">Check the weather before you check the oil.</h2>
+          <p>Aviation Weather is on the App Store for iPhone. METAR and TAF are free.</p>
+        </div>
+        <a class="btn btn-sign" href="https://apps.apple.com/app/id6832997655">Download on the App Store</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

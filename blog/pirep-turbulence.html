@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PIREP turbulence: intensity codes and how to read them</title>
+  <meta name="description" content="How pilots report turbulence in a PIREP: light to extreme criteria from the FAA AIM, chop vs turbulence, frequency terms and real reports decoded.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/blog/pirep-turbulence.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="PIREP turbulence: intensity codes and how to read them">
+  <meta property="og:description" content="Light, moderate, severe and extreme turbulence by the FAA criteria, chop, CAT and real PIREPs decoded.">
+  <meta property="og:url" content="https://aviationweather.pro/blog/pirep-turbulence.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/blog/article.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="article">
+      <h1>PIREP turbulence: intensity codes and how to read them</h1>
+      <p class="intro">Turbulence in a PIREP sits in the <code>/TB</code> group: how often (OCNL, INTMT, CONS), how strong (LGT, MOD, SEV, EXTRM) and what kind (CHOP, CAT). The strength is graded by what the reporting aircraft and the people in it felt, using the FAA criteria below.</p>
+
+      <h2>Turbulence intensity: light, moderate, severe and extreme</h2>
+      <p>This is the turbulence reporting criteria table, TBL 7-1-21 of the <a href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html">FAA Aeronautical Information Manual</a>.</p>
+      <table class="codes">
+        <thead>
+          <tr><th scope="col">Intensity</th><th scope="col">Code</th><th scope="col">Aircraft and cabin</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Light</th>
+            <td><code>LGT</code></td>
+            <td>
+              <ul>
+                <li><b>Light turbulence:</b> slight, erratic changes in altitude or attitude (pitch, roll, yaw) for a moment.</li>
+                <li><b>Light chop:</b> slight, rapid, somewhat rhythmic bumpiness without appreciable changes in altitude or attitude.</li>
+              </ul>
+              <small>Cabin: a slight strain against seat belts. Unsecured objects may move slightly. Food service goes on, walking is little or no trouble.</small>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Moderate</th>
+            <td><code>MOD</code></td>
+            <td>
+              <ul>
+                <li><b>Moderate turbulence:</b> like light, but stronger. Altitude or attitude changes, the aircraft stays in positive control at all times, and indicated airspeed usually varies.</li>
+                <li><b>Moderate chop:</b> like light chop, but stronger. Rapid bumps or jolts without appreciable changes in altitude or attitude.</li>
+              </ul>
+              <small>Cabin: definite strain against seat belts. Unsecured objects are dislodged. Food service and walking are difficult.</small>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Severe</th>
+            <td><code>SEV</code></td>
+            <td>Large, abrupt changes in altitude or attitude, usually with large variations in indicated airspeed. The aircraft may be momentarily out of control.
+              <small>Cabin: people are forced violently against seat belts. Unsecured objects are tossed about. Food service and walking are impossible.</small>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Extreme</th>
+            <td><code>EXTRM</code></td>
+            <td>The aircraft is violently tossed about and practically impossible to control. It may cause structural damage.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Chop is the rhythmic kind: quick bumps while altitude and attitude barely move. That is why the table has chop only at light and moderate. Anything that throws the aircraft around is turbulence, whatever its rhythm.</p>
+
+      <section class="in-app">
+        <div>
+          <h2>Weather for both ends of your flight</h2>
+          <p>Aviation Weather for iPhone decodes METAR, TAF, SIGMET and PIREP for your departure, destination and the line between them, and checks runway wind against your own limits.</p>
+          <a class="btn btn-sign" href="/">See Aviation Weather</a>
+        </div>
+        <div class="phone"><img src="/img/route.webp" alt="Route screen in the Aviation Weather app" width="330" height="717" loading="lazy"></div>
+      </section>
+
+      <h2>Turbulence PIREPs on your route</h2>
+      <p>In <a href="/#features">Aviation Weather</a>, PIREPs along your route and on the map are free. A turbulence report is a wave symbol on a dark circle, coloured by its strongest intensity:</p>
+      <ul>
+        <li><b>White</b> for light.</li>
+        <li><b>Orange</b> for moderate.</li>
+        <li><b>Red</b> for severe, extreme or any urgent report.</li>
+      </ul>
+      <p>A gray cloud is a report of sky only, or a negative one. The level sits under the marker the way the report writes it, FL390.</p>
+      <p>Tap a marker and the card reads “PIREP · Moderate turbulence”, with “FL320 · 15:15Z · A359” under it: the level, the time in UTC and the aircraft type. An urgent report is titled “Urgent PIREP” and puts its condition first in the line below.</p>
+      <p>PIREPs show at the map’s current hour only. Where nobody has reported yet, or for the hours ahead, the Turbulence layer of <a href="/#pro">Aviation Weather Pro</a> shows forecast light, moderate and severe turbulence from FL180 to FL300. In a browser, the free <a href="/tools/pireps.html">PIREP map</a> shows the reports of the last 3 hours.</p>
+
+      <h2>How to read the /TB group</h2>
+      <p>Air traffic facilities enter turbulence in the format of <a href="https://www.faa.gov/air_traffic/publications/atpubs/fs_html/chap8_section_1.html">FAA Order JO 7110.10</a>, chapter 8: frequency, intensity, type, then altitude.</p>
+      <table class="groups">
+        <thead>
+          <tr><th scope="col">Group</th><th scope="col">Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row"><code>LGT</code> <code>MOD</code> <code>SEV</code> <code>EXTRM</code></th><td>Light, moderate, severe, extreme, by the table above</td></tr>
+          <tr><th scope="row"><code>MOD-SEV</code></th><td>A range or variation of intensity, here moderate to severe</td></tr>
+          <tr><th scope="row"><code>CHOP</code></th><td>Rhythmic bumps without appreciable change in altitude or attitude</td></tr>
+          <tr><th scope="row"><code>CAT</code></th><td>Clear air turbulence: high-level turbulence, normally above 15,000 ft, not associated with cumuliform cloud or thunderstorms</td></tr>
+          <tr><th scope="row"><code>OCNL</code></th><td>Occasional: less than 1/3 of the time</td></tr>
+          <tr><th scope="row"><code>INTMT</code></th><td>Intermittent: 1/3 to 2/3 of the time</td></tr>
+          <tr><th scope="row"><code>CONS</code></th><td>Continuous: more than 2/3 of the time</td></tr>
+          <tr><th scope="row"><code>NEG</code></th><td>No turbulence encountered</td></tr>
+          <tr><th scope="row"><code>240-250</code></th><td>A layer, FL240 to FL250. With no altitude in <code>/TB</code>, the turbulence was at the <code>/FL</code> level</td></tr>
+          <tr><th scope="row"><code>BLO 080</code> <code>ABV 290</code></th><td>Below 8,000 ft, above FL290: the other limit was not defined</td></tr>
+          <tr><th scope="row"><code>UA</code> <code>UUA</code></th><td>Routine and urgent PIREP. Severe or extreme turbulence, including CAT, makes the report UUA</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Real turbulence PIREPs decoded</h2>
+      <p>A Boeing 757 near Muskegon, Michigan, at 0000Z on 10 December 2026:</p>
+      <p class="notam">MKG UA /OV MKG240020/TM 0000/FL390/TP B752/TB CONS LGT CHOP OCNL MOD CHOP</p>
+      <p>Twenty nautical miles from MKG on the 240° radial, at FL390. Light chop more than 2/3 of the time, with moderate chop less than 1/3 of the time. No altitude in <code>/TB</code>, so it was at FL390.</p>
+
+      <p>A Cessna 172 six miles north of Bend, Oregon, at 1753Z on 10 December 2026:</p>
+      <p class="notam">BDN UA /OV 6SM N OF BDN /TM 1753/FL070/TP C172/TB MOD /RM DURD RY17</p>
+      <p>Moderate turbulence, not chop: the airplane’s altitude or attitude was changing at 7,000 ft. <code>DURD RY17</code> in the remarks says it happened during the descent to runway 17.</p>
+
+      <p>An Embraer 175 five miles from JFK on the 060° radial, at 0043Z on 10 December 2026:</p>
+      <p class="notam">JFK UUA /OV JFK060005/TM 0043/FL250/TP E75S/TB SEV 240-250</p>
+      <p>Severe turbulence in a layer from FL240 to FL250, first met at FL250. Severe makes it an urgent report, so it starts with UUA.</p>
+
+      <h2>How aircraft type and report age change the meaning</h2>
+      <p>Every intensity describes how one aircraft reacted. That is why JO 7110.10 requires the aircraft type in every turbulence report and forbids merging reports from several types into one. Moderate from a Cessna 172 at 7,000 ft and severe from an E-Jet at FL250 describe different air, met by aircraft of very different size and speed.</p>
+      <p>Before you weigh a report, set it against your own flight:</p>
+      <ul>
+        <li><b>/TP</b> against your aircraft.</li>
+        <li><b>/FL</b> and any layer against your planned level.</li>
+        <li><b>/TM</b> against the time now. The older the report, the less it says about the air you will fly through.</li>
+      </ul>
+      <p>Smooth air is a report too. A 737 MAX 8 over Scottsbluff, Nebraska, at 0006Z on 10 December 2026:</p>
+      <p class="notam">BFF UA /OV BFF/TM 0006/FL320/TP B38M/TB NEG 320</p>
+      <p>JO 7110.10 calls reports of no turbulence valuable to forecasters and pilots. The reverse does not hold: a stretch of route with no reports says nothing about smooth air. In <a href="/">Aviation Weather</a> that gap is where the forecast layer helps.</p>
+
+      <h2>How to report turbulence in a PIREP</h2>
+      <p>The AIM asks pilots who meet turbulence to report it to ATC as soon as practicable, with:</p>
+      <ol>
+        <li>The aircraft location.</li>
+        <li>The time in UTC.</li>
+        <li>The intensity, from the table above.</li>
+        <li>Whether it was in or near clouds.</li>
+        <li>The altitude or flight level.</li>
+        <li>The aircraft type.</li>
+        <li>How long it lasted, as the time between two places or over one place.</li>
+      </ol>
+      <p>Two of the AIM’s examples:</p>
+      <ul>
+        <li>“Over Omaha, 1232Z, moderate turbulence in clouds at Flight Level three one zero, Boeing 707.”</li>
+        <li>“From five zero miles south of Albuquerque to three zero miles north of Phoenix, 1250Z, occasional moderate chop at Flight Level three three zero, DC8.”</li>
+      </ul>
+      <p>High-level turbulence away from cumuliform cloud is reported as CAT after its intensity, “moderate CAT”, or as light or moderate chop. The controller or flight service specialist turns your words into the <code>/TB</code> group.</p>
+
+      <section class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">FAQ</h2>
+        <details>
+          <summary>Is moderate chop worse than moderate turbulence?</summary>
+          <p>No. Both sit in the moderate row, and the AIM gives them the same cabin reaction: definite strain against seat belts, unsecured objects dislodged. The difference is in the aircraft: moderate turbulence moves altitude, attitude and usually airspeed, and moderate chop does not.</p>
+        </details>
+        <details>
+          <summary>When does ATC ask pilots for turbulence reports?</summary>
+          <p>Under JO 7110.10, facilities actively ask for PIREPs when turbulence of moderate degree or greater exists, is reported or is forecast. They do not ask a pilot who says they are in hazardous weather, or during takeoff and landing, when keeping control comes first.</p>
+        </details>
+        <details>
+          <summary>Is clear air turbulence always severe?</summary>
+          <p>No. CAT is a type, reported with any intensity. On 10 December 2026 a 737 MAX 9 near Jacksonville reported <code>/TB INTMT LGT CAT</code> at FL350, a routine UA. CAT turns a report into a UUA only when it is severe or extreme.</p>
+        </details>
+      </section>
+
+      <h2>Free tools for the same flight</h2>
+      <div class="tool-cards">
+        <a class="tool-card" href="/tools/pireps.html"><b>PIREP map</b> Turbulence, icing and cloud reports from the last 3 hours, on a map and in plain words.</a>
+        <a class="tool-card" href="/tools/winds-aloft.html"><b>Winds aloft forecast</b> Wind and temperature from 3,000 ft to FL300 over any airport.</a>
+      </div>
+    </article>
+
+    <section class="download" id="download" aria-labelledby="download-title">
+      <div class="wrap download-row">
+        <img src="/img/icon.webp" alt="" width="96" height="96">
+        <div>
+          <h2 id="download-title">Check the weather before you check the oil.</h2>
+          <p>Aviation Weather is on the App Store for iPhone. METAR and TAF are free.</p>
+        </div>
+        <a class="btn btn-sign" href="https://apps.apple.com/app/id6832997655">Download on the App Store</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

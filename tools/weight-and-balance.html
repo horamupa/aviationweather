@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aircraft Weight and Balance Calculator: CG and Moment</title>
+  <meta name="description" content="Aircraft weight and balance calculator: type your empty weight, stations and fuel to get takeoff and landing weight and CG plotted against the envelope.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/weight-and-balance.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Aircraft weight and balance calculator">
+  <meta property="og:description" content="Aircraft weight and balance calculator: type your empty weight, stations and fuel to get takeoff and landing weight and CG plotted against the envelope.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/weight-and-balance.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/weight-and-balance.css">
+  <link rel="modulepreload" href="/tools/weight-and-balance-aircraft.js">
+  <script type="module" src="/tools/weight-and-balance.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" data-model="">
+    <div class="tool-head">
+      <div class="wrap">
+        <h1>Aircraft weight and balance calculator</h1>
+        <p class="lede">Zero fuel, takeoff and landing weight and CG against the envelope. Pick a type for its limits, or type your own from the POH.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="tool wb">
+        <div class="wb-in">
+          <div class="wb-pick">
+    <div><label for="model">Aircraft</label><select id="model"><option value="cessna-172s">Cessna 172S</option><option value="cessna-182">Cessna 182S/182T</option><option value="cessna-206">Cessna 206H</option><option value="cirrus-sr20">Cirrus SR20</option><option value="cirrus-sr22">Cirrus SR22 and SR22T</option><option value="piper-archer">Piper Archer PA-28-181</option><option value="diamond-da40">Diamond DA40</option><option value="" selected>Other aircraft</option></select></div>
+    <div hidden><label for="variant">Version</label><select id="variant"><option value="0" selected></option></select></div>
+    <div><label for="units">Units</label><select id="units"><option value="lb-in" selected>lb and in</option><option value="kg-m">kg and m</option></select></div>
+    <a class="wb-page" id="wb-page" hidden></a>
+  </div>
+          <div id="wb-form"><div class="wb-row wb-head" aria-hidden="true"><div></div><div>Arm, in</div><div>Weight, lb</div><div></div></div><div class="wb-row"><div class="wb-name"><b>Empty aircraft</b><small>From its weight and balance record. Arm = moment ÷ weight.</small></div><div><input id="empty-a" type="number" inputmode="decimal" step="any" min="0" aria-label="Empty aircraft arm, in" placeholder="arm"></div><div><input id="empty-w" type="number" inputmode="decimal" step="any" min="0" aria-label="Empty weight, lb" placeholder="weight"></div><div class="wb-note"></div></div><div class="wb-row"><div class="wb-name"><input id="s0-n" type="text" class="wb-text" aria-label="Station 1 name" placeholder="Station 1" value="Front seats"></div><div><input id="s0-a" type="number" inputmode="decimal" step="any" min="0" aria-label="Station 1 arm, in" placeholder="arm"></div><div><input id="s0-w" type="number" inputmode="decimal" step="any" min="0" aria-label="Station 1 weight, lb" placeholder="0"></div><div class="wb-note"><input id="s0-m" type="number" inputmode="decimal" step="any" min="0" aria-label="Station 1 maximum, lb" placeholder="max"></div></div><div class="wb-row"><div class="wb-name"><input id="s1-n" type="text" class="wb-text" aria-label="Station 2 name" placeholder="Station 2" value="Rear seats"></div><div><input id="s1-a" type="number" inputmode="decimal" step="any" min="0" aria-label="Station 2 arm, in" placeholder="arm"></div><div><input id="s1-w" type="number" inputmode="decimal" step="any" min="0" aria-label="Station 2 weight, lb" placeholder="0"></div><div class="wb-note"><input id="s1-m" type="number" inputmode="decimal" step="any" min="0" aria-label="Station 2 maximum, lb" placeholder="max"></div></div><div class="wb-row"><div class="wb-name"><input id="s2-n" type="text" class="wb-text" aria-label="Station 3 name" placeholder="Station 3" value="Baggage 1"></div><div><input id="s2-a" type="number" inputmode="decimal" step="any" min="0" aria-label="Station 3 arm, in" placeholder="arm"></div><div><input id="s2-w" type="number" inputmode="decimal" step="any" min="0" aria-label="Station 3 weight, lb" placeholder="0"></div><div class="wb-note"><input id="s2-m" type="number" inputmode="decimal" step="any" min="0" aria-label="Station 3 maximum, lb" placeholder="max"></div></div><div class="wb-row"><div class="wb-name"><input id="s3-n" type="text" class="wb-text" aria-label="Station 4 name" placeholder="Station 4" value="Baggage 2"></div><div><input id="s3-a" type="number" inputmode="decimal" step="any" min="0" aria-label="Station 4 arm, in" placeholder="arm"></div><div><input id="s3-w" type="number" inputmode="decimal" step="any" min="0" aria-label="Station 4 weight, lb" placeholder="0"></div><div class="wb-note"><input id="s3-m" type="number" inputmode="decimal" step="any" min="0" aria-label="Station 4 maximum, lb" placeholder="max"></div></div><div class="wb-row"><div class="wb-name"><b>Fuel at takeoff, US gal</b></div><div><input id="fuel-a" type="number" inputmode="decimal" step="any" min="0" aria-label="Fuel arm, in" placeholder="arm"></div><div><input id="fuel-v" type="number" inputmode="decimal" step="any" min="0" aria-label="Fuel at takeoff, US gal" placeholder="0"></div><div class="wb-note"></div></div><div class="wb-row"><div class="wb-name"><b>Trip fuel, US gal</b></div><div></div><div><input id="trip-v" type="number" inputmode="decimal" step="any" min="0" aria-label="Trip fuel, US gal" placeholder="0"></div><div class="wb-note"></div></div><button type="button" class="wb-add" id="add-station">Add a station</button><p class="wb-density"><label for="density">Fuel weighs</label><input id="density" type="number" inputmode="decimal" step="any" min="0" aria-label="Fuel density, lb/US gal" value="6"><span>lb/US gal</span></p><details class="wb-limits" id="wb-limits" open><summary>CG limits and maximum weights</summary><div class="wb-max">
+    <div><label for="max-to">Max takeoff, lb</label><input id="max-to" type="number" inputmode="decimal" step="any" min="0" aria-label="Maximum takeoff weight" ></div>
+    <div><label for="max-ldg">Max landing, lb</label><input id="max-ldg" type="number" inputmode="decimal" step="any" min="0" aria-label="Maximum landing weight"  placeholder="as takeoff"></div>
+    <div><label for="max-zf">Max zero fuel, lb</label><input id="max-zf" type="number" inputmode="decimal" step="any" min="0" aria-label="Maximum zero fuel weight"  placeholder="none"></div>
+  </div><table class="wb-env wb-env-edit"><thead><tr><th scope="col">Weight, lb</th><th scope="col">Forward, in</th><th scope="col">Aft, in</th></tr></thead><tbody><tr><td><input id="e0-w" type="number" inputmode="decimal" step="any" min="0" aria-label="Row 1 weight, lb" ></td><td><input id="e0-f" type="number" inputmode="decimal" step="any" min="0" aria-label="Row 1 forward limit, in" ></td><td><input id="e0-r" type="number" inputmode="decimal" step="any" min="0" aria-label="Row 1 aft limit, in" ></td></tr><tr><td><input id="e1-w" type="number" inputmode="decimal" step="any" min="0" aria-label="Row 2 weight, lb" ></td><td><input id="e1-f" type="number" inputmode="decimal" step="any" min="0" aria-label="Row 2 forward limit, in" ></td><td><input id="e1-r" type="number" inputmode="decimal" step="any" min="0" aria-label="Row 2 aft limit, in" ></td></tr><tr><td><input id="e2-w" type="number" inputmode="decimal" step="any" min="0" aria-label="Row 3 weight, lb" ></td><td><input id="e2-f" type="number" inputmode="decimal" step="any" min="0" aria-label="Row 3 forward limit, in" ></td><td><input id="e2-r" type="number" inputmode="decimal" step="any" min="0" aria-label="Row 3 aft limit, in" ></td></tr></tbody></table>
+      <button type="button" class="wb-add" id="add-row">Add a row</button></details></div>
+        </div>
+        <div class="wb-out">
+          <p class="wb-status" id="wb-status" role="status">Type the empty weight and arm from your aircraft's weight and balance record.</p>
+          <table class="wb-points">
+            <thead><tr><th scope="col"></th><th scope="col">Weight</th><th scope="col">CG</th><th scope="col">Limits</th></tr></thead>
+            <tbody>
+              <tr id="row-zf"><th scope="row">Zero fuel</th><td id="zf-w">–</td><td id="zf-cg">–</td><td id="zf-s"></td></tr>
+              <tr id="row-to"><th scope="row">Takeoff</th><td id="to-w">–</td><td id="to-cg">–</td><td id="to-s"></td></tr>
+              <tr id="row-ldg"><th scope="row">Landing</th><td id="ldg-w">–</td><td id="ldg-cg">–</td><td id="ldg-s"></td></tr>
+            </tbody>
+          </table>
+          <div id="wb-chart-box"></div>
+          <noscript><p>The calculator needs JavaScript.</p></noscript>
+        </div>
+      </div>
+
+      <div class="prose">
+        <section class="in-app">
+          <div>
+            <h2>Weight and balance in the app</h2>
+            <p>Aviation Weather for iPhone works out zero fuel, takeoff and landing weight and CG from your own stations and arms, next to decoded METAR and TAF, route weather and an E6B. Free, and the aircraft stays on your phone.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/e6b.webp" alt="Tools in the Aviation Weather app: logbook, weight and balance, true airspeed, wind correction, fuel, density altitude" width="330" height="717" loading="lazy"></div>
+        </section>
+        <section>
+          <h2>Weight and balance by aircraft</h2>
+          <p>Each page has the type's maximum weights, CG envelope and station arms from its EASA type certificate data sheet, loaded in the calculator.</p>
+          <div class="scroll">
+            <table class="codes wb-models">
+              <thead><tr><th scope="col">Aircraft</th><th scope="col">Max takeoff</th><th scope="col">CG at max takeoff</th><th scope="col">Usable fuel</th><th scope="col">Max baggage</th></tr></thead>
+              <tbody>
+              <tr><th scope="row"><a href="/tools/weight-and-balance/cessna-172s.html">Cessna 172S</a></th><td>2,450 to 2,550 lb</td><td>41.0 to 47.3 in</td><td>53 US gal</td><td>120 lb</td></tr>
+              <tr><th scope="row"><a href="/tools/weight-and-balance/cessna-182.html">Cessna 182S and 182T</a></th><td>3,100 lb</td><td>40.9 to 46.0 in</td><td>87 to 88 US gal</td><td>200 lb</td></tr>
+              <tr><th scope="row"><a href="/tools/weight-and-balance/cessna-206.html">Cessna 206H</a></th><td>3,600 lb</td><td>42.5 to 49.7 in</td><td>87 US gal</td><td>180 lb</td></tr>
+              <tr><th scope="row"><a href="/tools/weight-and-balance/cirrus-sr20.html">Cirrus SR20</a></th><td>1,315 to 1,429 kg</td><td>3.584 to 3.762 m</td><td>56 US gal</td><td>59 kg</td></tr>
+              <tr><th scope="row"><a href="/tools/weight-and-balance/cirrus-sr22.html">Cirrus SR22 and SR22T</a></th><td>1,542 to 1,633 kg</td><td>3.637 to 3.762 m</td><td>81 to 92 US gal</td><td>59 kg</td></tr>
+              <tr><th scope="row"><a href="/tools/weight-and-balance/piper-archer.html">Piper Archer PA-28-181</a></th><td>2,550 lb</td><td>88.6 to 93.0 in</td><td>48 US gal</td><td>200 lb</td></tr>
+              <tr><th scope="row"><a href="/tools/weight-and-balance/diamond-da40.html">Diamond DA40</a></th><td>1,150 to 1,200 kg</td><td>2.480 to 2.590 m</td><td>40.2 to 50 US gal</td><td>30 kg + 5 kg</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <h2>How to calculate weight and balance</h2>
+          <p>Every load has a weight and an arm, its distance aft of the datum. Weight times arm is its moment. Add up the weights, add up the moments, and divide: the total moment divided by the total weight is the CG.</p>
+          <ol>
+            <li>Start with the empty weight and arm from the aircraft's weight and balance record.</li>
+            <li>Add each person and bag at the arm of its station.</li>
+            <li>That gives the zero fuel weight and CG. Add the fuel at takeoff at the fuel arm for takeoff, then take off the trip fuel for landing.</li>
+            <li>Check each weight against its maximum, and each CG against the forward and aft limits at that weight.</li>
+          </ol>
+          <p>Fuel goes in by weight. US handbooks figure avgas at 6 lb per US gallon; the calculator starts there, or at the same 0.719 kg per liter in kg and m, and you can change it.</p>
+        </section>
+
+        <section>
+          <h2>What is aircraft weight and balance</h2>
+          <p>Weight and balance is the check that an aircraft is under its maximum weights and that its center of gravity sits inside the limits it was certified with. A CG too far forward can leave the elevator without enough authority to flare. Too far aft, the aircraft gets less stable in pitch.</p>
+          <ul>
+            <li><b>Datum:</b> the point the manufacturer measures every arm from. On a Cessna 206 it is the front face of the firewall; on a Cirrus, 100 in ahead of it.</li>
+            <li><b>Arm:</b> the distance from the datum to a load, positive aft.</li>
+            <li><b>Moment:</b> weight times arm. Many POH tables print it divided by 1,000.</li>
+            <li><b>CG envelope:</b> the forward and aft limits at each weight, with straight lines between the points the POH gives.</li>
+            <li><b>%MAC:</b> the CG as a percentage of the mean aerodynamic chord, (CG − LEMAC) ÷ MAC × 100, where LEMAC is the arm of the chord's leading edge. Airliner load sheets give CG this way.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <h2 id="faq-title">Weight and balance questions</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Where do I find my empty weight and arm?</summary>
+            <p>In the aircraft's weight and balance record, kept with its documents and updated after equipment changes. It gives the basic empty weight and the arm or the moment; the arm is the moment divided by the weight. For the Cessna and Piper types above, the data sheet counts the unusable fuel in the empty weight.</p>
+          </details>
+          <details>
+            <summary>Why does the CG move in flight?</summary>
+            <p>Fuel burns off at the fuel arm. With the tanks aft of the CG, burning fuel moves the CG forward, and the other way round. That is why the calculator checks landing as well as takeoff and draws the line between them.</p>
+          </details>
+          <details>
+            <summary>What about the utility category?</summary>
+            <p>Utility category limits allow limited aerobatic maneuvers at a lower weight and a narrower CG range. The calculator checks the normal category; the utility limits are listed on each aircraft's page.</p>
+          </details>
+          <details>
+            <summary>Does this replace the POH?</summary>
+            <p>No. The POH and your aircraft's weight and balance record decide. The presets come from the EASA type certificate data sheets, and the arms those sheets leave to the POH stay empty until you type them.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -198,6 +198,10 @@ p { margin: 0; }
 .tool-card { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 26px 28px; color: var(--muted); text-decoration: none; }
 .tool-card:hover { border-color: var(--sign); }
 .tool-card b { display: block; margin-bottom: 6px; font-size: 24px; line-height: 1.2; color: var(--text); }
+.tool-list { margin: 56px 0 72px; }
+.tool-list h2 { font-size: clamp(27px, 3vw, 36px); }
+.tool-list ul { margin: 16px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 4px 24px; }
+.tool-list a { display: block; padding: 10px 0; color: var(--sign); }
 
 /* Narrow screens */
 @media (max-width: 900px) {

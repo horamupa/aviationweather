@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cirrus SR22 Weight and Balance Calculator</title>
+  <meta name="description" content="Cirrus SR22 and SR22T weight and balance calculator: 3,400 or 3,600 lb limits and the CG envelope by serial number. Add your empty weight, seats, bags and fuel.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/weight-and-balance/cirrus-sr22.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cirrus SR22 and SR22T weight and balance">
+  <meta property="og:description" content="Cirrus SR22 and SR22T weight and balance calculator: 3,400 or 3,600 lb limits and the CG envelope by serial number. Add your empty weight, seats, bags and fuel.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/weight-and-balance/cirrus-sr22.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/weight-and-balance.css">
+  <link rel="modulepreload" href="/tools/weight-and-balance-aircraft.js">
+  <script type="module" src="/tools/weight-and-balance.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" data-model="cirrus-sr22">
+    <div class="tool-head">
+      <div class="wrap">
+        <h1>Cirrus SR22 and SR22T weight and balance</h1>
+        <p class="lede">Maximum weights and CG limits for the SR22 and SR22T by serial number are loaded, with the 130 lb baggage station at 208 in. Add your empty weight and arm and the arms from your POH.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="tool wb">
+        <div class="wb-in">
+          <div class="wb-pick">
+    <div><label for="model">Aircraft</label><select id="model"><option value="cessna-172s">Cessna 172S</option><option value="cessna-182">Cessna 182S/182T</option><option value="cessna-206">Cessna 206H</option><option value="cirrus-sr20">Cirrus SR20</option><option value="cirrus-sr22" selected>Cirrus SR22 and SR22T</option><option value="piper-archer">Piper Archer PA-28-181</option><option value="diamond-da40">Diamond DA40</option><option value="">Other aircraft</option></select></div>
+    <div><label for="variant">Version</label><select id="variant"><option value="0" selected>SR22 S/N 0002 to 2333, 2335 to 2419, 2421 to 2437</option><option value="1">SR22 S/N 2334, 2420, 2438 to 3914</option><option value="2">SR22 S/N 3915 and on</option><option value="3">SR22T S/N 0001 to 0441</option><option value="4">SR22T S/N 0442 and on</option></select></div>
+    <div><label for="units">Units</label><select id="units"><option value="lb-in">lb and in</option><option value="kg-m" selected>kg and m</option></select></div>
+    <a class="wb-page" id="wb-page" hidden></a>
+  </div>
+          <div id="wb-form"><div class="wb-row wb-head" aria-hidden="true"><div></div><div>Arm, m</div><div>Weight, kg</div><div></div></div><div class="wb-row"><div class="wb-name"><b>Empty aircraft</b><small>From its weight and balance record. Arm = moment ÷ weight.</small></div><div><input id="empty-a" type="number" inputmode="decimal" step="any" min="0" aria-label="Empty aircraft arm, m" placeholder="arm"></div><div><input id="empty-w" type="number" inputmode="decimal" step="any" min="0" aria-label="Empty weight, kg" placeholder="weight"></div><div class="wb-note"></div></div><div class="wb-row"><div class="wb-name"><b>Front seats</b></div><div><input id="s0-a" type="number" inputmode="decimal" step="any" min="0" aria-label="Front seats arm, m" placeholder="from POH"></div><div><input id="s0-w" type="number" inputmode="decimal" step="any" min="0" aria-label="Front seats weight, kg" placeholder="0"></div><div class="wb-note"></div></div><div class="wb-row"><div class="wb-name"><b>Rear seats</b></div><div><input id="s1-a" type="number" inputmode="decimal" step="any" min="0" aria-label="Rear seats arm, m" placeholder="from POH"></div><div><input id="s1-w" type="number" inputmode="decimal" step="any" min="0" aria-label="Rear seats weight, kg" placeholder="0"></div><div class="wb-note"></div></div><div class="wb-row"><div class="wb-name"><b>Baggage</b></div><div><span class="wb-fixed">5.283</span></div><div><input id="s2-w" type="number" inputmode="decimal" step="any" min="0" aria-label="Baggage weight, kg" placeholder="0"></div><div class="wb-note">max 59 kg</div></div><div class="wb-row"><div class="wb-name"><b>Fuel at takeoff, L</b></div><div><input id="fuel-a" type="number" inputmode="decimal" step="any" min="0" aria-label="Fuel arm, m" placeholder="from POH"></div><div><input id="fuel-v" type="number" inputmode="decimal" step="any" min="0" aria-label="Fuel at takeoff, L" placeholder="0"></div><div class="wb-note">usable 306.6 L</div></div><div class="wb-row"><div class="wb-name"><b>Trip fuel, L</b></div><div></div><div><input id="trip-v" type="number" inputmode="decimal" step="any" min="0" aria-label="Trip fuel, L" placeholder="0"></div><div class="wb-note"></div></div><p class="wb-density"><label for="density">Fuel weighs</label><input id="density" type="number" inputmode="decimal" step="any" min="0" aria-label="Fuel density, kg/L" value="0.719"><span>kg/L</span></p><details class="wb-limits" id="wb-limits"><summary>CG limits and maximum weights</summary><div class="wb-max">
+    <div><label for="max-to">Max takeoff, kg</label><input id="max-to" type="number" inputmode="decimal" step="any" min="0" aria-label="Maximum takeoff weight" value="1542"></div>
+    <div><label for="max-ldg">Max landing, kg</label><input id="max-ldg" type="number" inputmode="decimal" step="any" min="0" aria-label="Maximum landing weight" value="1542" placeholder="as takeoff"></div>
+    <div><label for="max-zf">Max zero fuel, kg</label><input id="max-zf" type="number" inputmode="decimal" step="any" min="0" aria-label="Maximum zero fuel weight"  placeholder="none"></div>
+  </div><table class="wb-env"><thead><tr><th scope="col">Weight, kg</th><th scope="col">Forward, m</th><th scope="col">Aft, m</th></tr></thead><tbody><tr><td>952</td><td>3.500</td><td>3.762</td></tr><tr><td>1,225</td><td>3.533</td><td>3.762</td></tr><tr><td>1,542</td><td>3.614</td><td>3.762</td></tr></tbody></table><p class="wb-note">No landing forward of the line from 3.592 m at 1,456 kg to 3.625 m at 1,542 kg.</p></details></div>
+        </div>
+        <div class="wb-out">
+          <p class="wb-status" id="wb-status" role="status">Type the empty weight and arm from your aircraft's weight and balance record.</p>
+          <table class="wb-points">
+            <thead><tr><th scope="col"></th><th scope="col">Weight</th><th scope="col">CG</th><th scope="col">Limits</th></tr></thead>
+            <tbody>
+              <tr id="row-zf"><th scope="row">Zero fuel</th><td id="zf-w">–</td><td id="zf-cg">–</td><td id="zf-s"></td></tr>
+              <tr id="row-to"><th scope="row">Takeoff</th><td id="to-w">–</td><td id="to-cg">–</td><td id="to-s"></td></tr>
+              <tr id="row-ldg"><th scope="row">Landing</th><td id="ldg-w">–</td><td id="ldg-cg">–</td><td id="ldg-s"></td></tr>
+            </tbody>
+          </table>
+          <div id="wb-chart-box"><svg class="wb-chart" viewBox="0 0 640 400" role="img" aria-label="CG envelope: weight against CG arm">
+    <line class="grid" x1="74" x2="620" y1="303.6" y2="303.6"/><text class="tick" x="66" y="307.6" text-anchor="end">1,000</text><line class="grid" x1="74" x2="620" y1="206.8" y2="206.8"/><text class="tick" x="66" y="210.8" text-anchor="end">1,200</text><line class="grid" x1="74" x2="620" y1="109.9" y2="109.9"/><text class="tick" x="66" y="113.9" text-anchor="end">1,400</text><line class="grid" y1="24" y2="344" x1="126.8" x2="126.8"/><text class="tick" y="366" x="126.8" text-anchor="middle">3.5</text><line class="grid" y1="24" y2="344" x1="294.9" x2="294.9"/><text class="tick" y="366" x="294.9" text-anchor="middle">3.6</text><line class="grid" y1="24" y2="344" x1="463.0" x2="463.0"/><text class="tick" y="366" x="463.0" text-anchor="middle">3.7</text><polygon class="env" points="126.8,326.9 182.3,194.7 318.4,41.1 567.2,41.1 567.2,194.7 567.2,326.9"/><polyline class="edge" points="126.8,326.9 182.3,194.7 318.4,41.1 567.2,41.1 567.2,194.7 567.2,326.9 126.8,326.9"/><polyline class="zone" points="281.5,82.8 336.9,41.1"/>
+    <line class="limit" x1="74" x2="620" y1="41.1" y2="41.1"/><text class="tick" x="616" y="35.1" text-anchor="end">max takeoff</text>
+
+    <text class="axis" x="347" y="392" text-anchor="middle">CG, m aft of datum</text>
+    <text class="axis" x="14" y="184" text-anchor="middle" transform="rotate(-90 14 184)">Weight, kg</text>
+  </svg></div>
+          <noscript><p>The calculator needs JavaScript.</p></noscript>
+        </div>
+      </div>
+
+      <div class="prose">
+        <section class="in-app">
+          <div>
+            <h2>Weight and balance in the app</h2>
+            <p>Aviation Weather for iPhone works out zero fuel, takeoff and landing weight and CG from your own stations and arms, next to decoded METAR and TAF, route weather and an E6B. Free, and the aircraft stays on your phone.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/e6b.webp" alt="Tools in the Aviation Weather app: logbook, weight and balance, true airspeed, wind correction, fuel, density altitude" width="330" height="717" loading="lazy"></div>
+        </section>
+        <section>
+          <h2>Cirrus SR22 and SR22T weight and balance limits</h2>
+          <div class="scroll"><table class="codes wb-models"><thead><tr><th scope="col">Version</th><th scope="col">Max takeoff</th><th scope="col">Max landing</th><th scope="col">Max zero fuel</th><th scope="col">Usable fuel</th></tr></thead><tbody><tr><th scope="row">SR22 S/N 0002 to 2333, 2335 to 2419, 2421 to 2437</th><td>1,542 kg (3,400 lb)</td><td>1,542 kg (3,400 lb)</td><td>–</td><td>81 US gal (306.6 L)</td></tr><tr><th scope="row">SR22 S/N 2334, 2420, 2438 to 3914</th><td>1,542 kg (3,400 lb)</td><td>1,542 kg (3,400 lb)</td><td>–</td><td>92 US gal (348.3 L)</td></tr><tr><th scope="row">SR22 S/N 3915 and on</th><td>1,633 kg (3,600 lb)</td><td>1,633 kg (3,600 lb)</td><td>1,542 kg (3,400 lb)</td><td>92 US gal (348.3 L)</td></tr><tr><th scope="row">SR22T S/N 0001 to 0441</th><td>1,542 kg (3,400 lb)</td><td>1,542 kg (3,400 lb)</td><td>–</td><td>92 US gal (348.3 L)</td></tr><tr><th scope="row">SR22T S/N 0442 and on</th><td>1,633 kg (3,600 lb)</td><td>1,633 kg (3,600 lb)</td><td>1,542 kg (3,400 lb)</td><td>92 US gal (348.3 L)</td></tr></tbody></table></div>
+          <div class="scroll"><table class="codes wb-models"><thead><tr><th scope="col">Version</th><th scope="col">Weight</th><th scope="col">Forward limit</th><th scope="col">Aft limit</th></tr></thead><tbody><tr><th scope="row" rowspan="3">SR22 S/N 0002 to 2333, 2335 to 2419, 2421 to 2437, SR22T S/N 0001 to 0441</th><td>952 kg</td><td>3.500 m</td><td>3.762 m</td></tr><tr><td>1,225 kg</td><td>3.533 m</td><td>3.762 m</td></tr><tr><td>1,542 kg</td><td>3.614 m</td><td>3.762 m</td></tr><tr><th scope="row" rowspan="3">SR22 S/N 2334, 2420, 2438 to 3914</th><td>952 kg</td><td>3.500 m</td><td>3.762 m</td></tr><tr><td>1,225 kg</td><td>3.533 m</td><td>3.762 m</td></tr><tr><td>1,542 kg</td><td>3.614 m</td><td>3.762 m</td></tr><tr><th scope="row" rowspan="3">SR22 S/N 3915 and on, SR22T S/N 0442 and on</th><td>952 kg</td><td>3.500 m</td><td>3.762 m</td></tr><tr><td>1,225 kg</td><td>3.533 m</td><td>3.762 m</td></tr><tr><td>1,633 kg</td><td>3.637 m</td><td>3.762 m</td></tr></tbody></table></div>
+          <ul>
+            <li>Datum: 2.54 m (100 in) in front of the firewall.</li><li>Front seats: arm from the POH; Rear seats: arm from the POH; Baggage: at 5.283 m, max 59 kg (130 lb).</li><li>Fuel arm: from the POH.</li><li>No landing forward of the line from 3.592 m at 1,456 kg to 3.625 m at 1,542 kg.</li>
+          </ul>
+          <p>From EASA type certificate data sheet IM.A.007 Issue 19. Arms not listed there come from your POH, and your aircraft's weight and balance record comes first.</p>
+        </section>
+        <section>
+          <h2>How to do a Cirrus SR22 and SR22T weight and balance</h2>
+          <ol>
+            <li>Pick your version under Version, if there is more than one.</li>
+            <li>Type the empty mass and arm from your aircraft's weight and balance record. If it gives a moment, divide the moment by the weight.</li>
+            <li>Put the load on its stations: front seats, rear seats and baggage. Type the arm for front seats, rear seats from your POH.</li>
+            <li>Type the fuel at takeoff, the trip fuel and the fuel arm from your POH.</li>
+            <li>Read zero fuel, takeoff and landing on the right. Each one is checked against its maximum weight and the CG limits at that weight.</li>
+          </ol>
+          <p>SR22 serials from 3915 and SR22T serials from 0442 take off at 3,600 lb with a 3,400 lb zero fuel limit. Earlier aircraft stop at 3,400 lb, and the versions with a no-landing zone at the forward limit get it in the landing check.</p>
+        </section>
+        <section>
+          <h2>More calculators</h2>
+          <p class="wb-siblings"><a href="/tools/weight-and-balance.html">Weight and balance calculator for any aircraft</a><a href="/tools/weight-and-balance/cessna-172s.html">Cessna 172S weight and balance</a><a href="/tools/weight-and-balance/cessna-182.html">Cessna 182S and 182T weight and balance</a><a href="/tools/weight-and-balance/cessna-206.html">Cessna 206H weight and balance</a><a href="/tools/weight-and-balance/cirrus-sr20.html">Cirrus SR20 weight and balance</a><a href="/tools/weight-and-balance/piper-archer.html">Piper Archer PA-28-181 weight and balance</a><a href="/tools/weight-and-balance/diamond-da40.html">Diamond DA40 weight and balance</a><a href="/tools/crosswind-calculator.html">Crosswind calculator</a></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>
