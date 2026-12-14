@@ -1,0 +1,20 @@
+/* Density altitude calculator, on top of home.css and tool.css. */
+.inputs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.result { grid-template-columns: 1fr; }
+.numbers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.numbers > div > p:last-child:not(.big) { min-height: 1.5em; }
+.metar-from { margin-top: 6px; font-size: 15px; color: var(--muted); }
+.metar-from a { color: var(--sign); }
+.prose ol { margin: 0; padding-left: 22px; }
+
+/* As on the PIREP map: related tools under the FAQ. */
+.related { padding: 0 0 72px; }
+.related h2 { font-size: clamp(27px, 3vw, 36px); }
+.related .btn { margin-top: 24px; }
+
+@media (max-width: 700px) {
+  .inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .inputs > div, .inputs > div:nth-child(-n+2) { grid-column: auto; }
+  .numbers { grid-template-columns: 1fr; }
+  .numbers > div > p:last-child:not(.big) { min-height: 0; }
+}

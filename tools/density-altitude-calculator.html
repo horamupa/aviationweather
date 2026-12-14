@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Density Altitude Calculator: Current DA at Any Airport</title>
+  <meta name="description" content="Density altitude calculator for pilots: pressure altitude, ISA deviation and density altitude from elevation, altimeter, temperature and dew point, or a METAR.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/density-altitude-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Density altitude calculator">
+  <meta property="og:description" content="Pressure altitude, ISA deviation and density altitude from the field elevation, altimeter and temperature, or from the last METAR of any airport.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/density-altitude-calculator.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/density-altitude-calculator.css">
+  <link rel="modulepreload" href="/tools/airports.js">
+  <script type="module" src="/tools/density-altitude-calculator.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="tool-head">
+      <div class="wrap">
+        <h1>Density altitude calculator</h1>
+        <p class="lede">Type the field elevation, altimeter and temperature, or pick an airport to use its last METAR.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="tool">
+        <div class="inputs">
+          <div>
+            <label for="elevation">Elevation, ft</label>
+            <input id="elevation" type="number" step="any" min="-1500" max="20000" value="5000" autocomplete="off" aria-describedby="problem">
+          </div>
+          <div>
+            <label for="altimeter">Altimeter, inHg or hPa</label>
+            <input id="altimeter" type="number" inputmode="decimal" step="any" min="25" max="1100" value="29.92" autocomplete="off" aria-describedby="problem">
+          </div>
+          <div>
+            <label for="temperature">Temperature, °C</label>
+            <input id="temperature" type="number" step="any" min="-100" max="60" value="30" autocomplete="off" aria-describedby="problem">
+          </div>
+          <div>
+            <label for="dew">Dew point, °C</label>
+            <input id="dew" type="number" step="any" min="-100" max="60" placeholder="optional" autocomplete="off" aria-describedby="problem">
+          </div>
+        </div>
+
+        <p class="problem" id="problem" role="status"></p>
+        <div class="result" id="result">
+          <div class="numbers" aria-live="polite" aria-atomic="true">
+            <div>
+              <p class="name">Pressure altitude</p>
+              <p class="big" id="pa">5,000 ft</p>
+            </div>
+            <div>
+              <p class="name">Density altitude</p>
+              <p class="big" id="da">7,810 ft</p>
+              <p id="da-note">2,810 ft above the field</p>
+            </div>
+            <div>
+              <p class="name">ISA deviation</p>
+              <p class="big" id="isa">+25 °C</p>
+              <p id="isa-note">standard 5 °C</p>
+            </div>
+            <noscript><p>The calculator needs JavaScript to change these numbers.</p></noscript>
+          </div>
+        </div>
+
+        <form class="find" id="search" autocomplete="off">
+          <div>
+            <label for="airport">Fill from an airport</label>
+            <input id="airport" type="text" placeholder="KDEN, Denver, Leadville" autocapitalize="characters" spellcheck="false">
+          </div>
+          <div class="matches" id="matches" aria-live="polite"></div>
+          <button class="btn btn-ghost" id="near" type="button">Nearest to me</button>
+        </form>
+
+        <div class="airport" id="field" hidden>
+          <div class="field">
+            <h2 id="field-name"></h2>
+            <p id="source" role="status"></p>
+            <button type="button" id="leave">Remove airport</button>
+          </div>
+          <p class="source-text" id="metar"></p>
+          <p class="metar-from">METAR from <a href="https://aviationweather.gov/data/metar/">aviationweather.gov</a></p>
+        </div>
+      </div>
+
+      <div class="prose">
+        <section class="in-app">
+          <div>
+            <h2>Density altitude on every airport screen</h2>
+            <p>Aviation Weather for iPhone decodes the METAR at your departure and destination and shows QNH and density altitude next to the wind, clouds and temperature. This calculator is in its free E6B too.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/airport.webp" alt="Airport screen for KSMO in Aviation Weather: temperature and dew point, QNH 29.96 inHg, density altitude 340 ft and pressure altitude 140 ft, with the raw METAR" width="330" height="717" loading="lazy"></div>
+        </section>
+
+        <section>
+          <h2>How to calculate density altitude</h2>
+          <p>Density altitude is pressure altitude corrected for temperature. Work it out in three steps:</p>
+          <ol>
+            <li>Pressure altitude = field elevation + (29.92 − altimeter) × 1,000. With QNH in hPa, add 30 ft for every hPa below 1013 and take 30 ft off for every hPa above it.</li>
+            <li>Standard temperature at that pressure altitude = 15 °C − 2 °C per 1,000 ft.</li>
+            <li>Density altitude ≈ pressure altitude + 120 ft × (OAT − standard temperature).</li>
+          </ol>
+          <p>At a 5,000 ft field with 29.92 the standard temperature is 5 °C. At 30 °C that is 5,000 + 120 × 25 = 8,000 ft. The calculator above gives 7,810 ft: it uses the standard atmosphere itself, not the 120 ft shortcut.</p>
+          <p>Humid air is lighter than dry air at the same temperature, so a dew point raises density altitude. A dew point of 20 °C adds about 340 ft to the same 5,000 ft field at 30 °C. The first step is worked through with more examples in <a href="/blog/how-to-calculate-pressure-altitude.html">how to calculate pressure altitude</a>.</p>
+        </section>
+      </div>
+    </div>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <h2 id="faq-title">Density altitude questions</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Does dew point change density altitude?</summary>
+            <p>Yes. Water vapor is lighter than dry air, so the more moisture in the air, the higher the density altitude. Leave the dew point empty and the calculator takes dry air, which reads a little low on a humid day. Pick an airport and the dew point comes from its METAR.</p>
+          </details>
+          <details>
+            <summary>Do POH charts use density altitude or pressure altitude?</summary>
+            <p>Most takeoff and climb charts in a POH are entered with pressure altitude and outside air temperature, so take those two numbers to the chart. Density altitude is the quick sense of how high the airplane will feel it is.</p>
+          </details>
+          <details>
+            <summary>Why does the NWS calculator ask for station pressure?</summary>
+            <p>The <a href="https://www.weather.gov/epz/wxcalc_densityaltitude">National Weather Service calculator</a> wants the actual pressure at the station, not the altimeter setting. A METAR and the ATIS give the altimeter setting, which is that pressure brought down to sea level. Here you type the altimeter setting and the field elevation, and the pressure altitude comes from them. An altimeter setting typed where station pressure belongs gives a density altitude far too low at any field above sea level.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="wrap">
+        <h2 id="related-title">More free tools</h2>
+        <div class="tool-cards">
+          <a class="tool-card" href="/tools/crosswind-calculator.html"><b>Crosswind calculator</b> Crosswind and headwind with gusts and your own limit, or every runway of an airport in the last METAR.</a>
+          <a class="tool-card" href="/tools/winds-aloft.html"><b>Winds aloft forecast</b> Wind and temperature from 3,000 ft to FL300 over any airport.</a>
+          <a class="tool-card" href="/tools/pireps.html"><b>PIREP map</b> Live pilot reports of turbulence, icing and clouds from the last 3 hours.</a>
+          <a class="tool-card" href="/tools/weight-and-balance.html"><b>Weight and balance calculator</b> Zero fuel, takeoff and landing weight and CG against the envelope, for any aircraft.</a>
+        </div>
+        <a class="btn btn-ghost" href="/tools/">All free tools</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>
