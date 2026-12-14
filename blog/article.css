@@ -23,6 +23,8 @@
 .codes tbody th { font-size: 30px; line-height: 1; font-weight: 700; color: var(--sign); }
 .codes :is(th, td):last-child { width: 38%; }
 .groups tbody th { width: 36%; font-weight: 400; }
+.scroll-x { margin-top: 22px; overflow-x: auto; }
+.scroll-x table { margin-top: 0; }
 
 .in-app { display: grid; grid-template-columns: 1fr 200px; gap: 48px; align-items: center; margin-top: 56px; padding-block: 40px; border-block: 1px solid var(--line); }
 .article .in-app h2 { margin-top: 0; }
