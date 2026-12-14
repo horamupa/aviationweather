@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIGMET: types, how to read one and check your route</title>
+  <meta name="description" content="What a SIGMET is, the US, convective and international types with their criteria and validity, real SIGMETs decoded line by line and a route check.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/blog/sigmet.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="SIGMET: types, how to read one and check your route">
+  <meta property="og:description" content="US, convective and international SIGMETs: what each is issued for, how long it is valid and three real ones decoded.">
+  <meta property="og:url" content="https://aviationweather.pro/blog/sigmet.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/blog/article.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="article">
+      <h1>SIGMET: types, how to read one and check your route</h1>
+      <p class="intro">A SIGMET is a short warning of en route weather that affects the safety of every aircraft: severe icing, severe turbulence, volcanic ash, dust storms or severe thunderstorms. It comes in three types: the US SIGMET, the convective SIGMET and the international SIGMET used over the oceans and abroad.</p>
+
+      <h2>SIGMET types and when they are issued</h2>
+      <p>Criteria and validity from section 7-1-6 of the FAA <a href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html">Aeronautical Information Manual</a>:</p>
+      <table class="groups">
+        <thead>
+          <tr><th scope="col">Type and validity</th><th scope="col">Issued for</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><b>US SIGMET</b> <code>WS</code>
+              <small>4 h, volcanic ash 6 h</small>
+            </th>
+            <td>
+              <ul>
+                <li>Severe icing not associated with thunderstorms.</li>
+                <li>Severe or extreme turbulence or CAT not associated with thunderstorms.</li>
+                <li>Dust storms or sandstorms lowering surface visibility below 3 miles.</li>
+                <li>Volcanic ash.</li>
+              </ul>
+              <small>Contiguous US. Named November to Yankee, without Sierra and Tango.</small>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row"><b>Convective SIGMET</b> <code>WST</code>
+              <small>Up to 1 h, issued every hour at H+55</small>
+            </th>
+            <td>
+              <ul>
+                <li>Severe thunderstorms with surface wind of 50 kt or more, hail of ¾ inch or more, or tornadoes.</li>
+                <li>Embedded thunderstorms, or a line of thunderstorms.</li>
+                <li>Heavy precipitation over 40% or more of an area of at least 3,000 square miles.</li>
+              </ul>
+              <small>Contiguous US, areas W, C and E. Implies severe turbulence, severe icing and low-level wind shear.</small>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row"><b>International SIGMET</b>
+              <small>4 h, tropical cyclone and volcanic ash 6 h</small>
+            </th>
+            <td>
+              <ul>
+                <li>Everything a US SIGMET covers.</li>
+                <li>Tornadoes, lines of thunderstorms, embedded thunderstorms and hail of ¾ inch or more.</li>
+              </ul>
+              <small>US oceanic FIRs (New York, Oakland, Houston, Miami, San Juan) and the FIRs of other countries. The area is drawn in latitude and longitude.</small>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>A SIGMET for the same phenomenon keeps its name and counts up: Yankee 3 follows Yankee 2. Convective SIGMETs start again from number 1 in each area every day at 00Z.</p>
+
+      <section class="in-app">
+        <div>
+          <h2>Weather for both ends of your flight</h2>
+          <p>Aviation Weather for iPhone decodes METAR, TAF, SIGMET and PIREP for your departure, destination and the line between them, and checks runway wind against your own limits.</p>
+          <a class="btn btn-sign" href="/">See Aviation Weather</a>
+        </div>
+        <div class="phone"><img src="/img/route.webp" alt="Route screen in the Aviation Weather app" width="330" height="717" loading="lazy"></div>
+      </section>
+
+      <h2>Check a SIGMET against your route in Aviation Weather</h2>
+      <p>In <a href="/#features">Aviation Weather</a>, SIGMETs on your route and on the map are free, worldwide.</p>
+      <ol>
+        <li>On the Flight tab, enter the departure and the destination.</li>
+        <li>Read the <b>Hazards</b> row under the route: the kinds it meets, “Icing, Turbulence”, and the count, “2 SIGMET, 1 PIREP”. A clear route reads “No en-route hazards found”, or “No en-route SIGMET found” once it leaves the contiguous US.</li>
+        <li>Tap the row. The <b>En-route hazards</b> screen starts with the ETD in UTC, which the passing times count from, then lists each hazard in route order: its levels and validity, where and when you meet it (“At 180 nm, 15:24Z”) and the full SIGMET text.</li>
+        <li>On the Map tab, a SIGMET area has a solid edge, a G-AIRMET a dashed one.</li>
+      </ol>
+      <p>A SIGMET counts when it touches the route under these rules:</p>
+      <ul>
+        <li><b>Level:</b> your cruise level ±4,000 ft, and every level from the ground within 150 nm of either airport, where you climb and descend.</li>
+        <li><b>Time:</b> your passing time at true airspeed without wind, within the validity ±1 h.</li>
+        <li><b>Thunderstorms:</b> a SIGMET thunderstorm area within 20 nm of the route counts too, marked “Within 20 nm of the route”, as the AIM advises avoiding a severe thunderstorm by at least 20 miles.</li>
+      </ul>
+
+      <h2>How to read a SIGMET line by line</h2>
+      <p>A turbulence SIGMET over the Midwest, issued 14 December 2026:</p>
+      <p class="notam">DFWY WS 140735 SIGMET YANKEE 3 VALID UNTIL 141135 AR IA MO IL IN FROM 40NNW IOW TO 30N BVT TO 30W DYR TO 20WNW RZC TO 40NNW IOW OCNL SEV TURB BTN FL320 AND FL380. DUE TO WNDSHR ASSOCD WITH JTST. RPTD BY ACFT. CONDS CONTG BYD 1135Z.</p>
+      <table class="groups">
+        <thead>
+          <tr><th scope="col">Group</th><th scope="col">Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row"><code>DFWY WS 140735</code></th><td>Dallas/Fort Worth area, series Y, issued on the 14th at 0735Z</td></tr>
+          <tr><th scope="row"><code>SIGMET YANKEE 3</code></th><td>The third issuance of SIGMET Yankee for this phenomenon</td></tr>
+          <tr><th scope="row"><code>VALID UNTIL 141135</code></th><td>Until the 14th at 1135Z: 0735Z to 1135Z, 4 hours</td></tr>
+          <tr><th scope="row"><code>AR IA MO IL IN</code></th><td>States the area touches</td></tr>
+          <tr><th scope="row"><code>FROM 40NNW IOW TO 30N BVT …</code></th><td>The corners: 40 nm north-northwest of the Iowa City VOR, then on around back to it</td></tr>
+          <tr><th scope="row"><code>OCNL SEV TURB BTN FL320 AND FL380</code></th><td>Occasional severe turbulence between FL320 and FL380</td></tr>
+          <tr><th scope="row"><code>DUE TO WNDSHR ASSOCD WITH JTST</code></th><td>Caused by wind shear associated with the jet stream</td></tr>
+          <tr><th scope="row"><code>RPTD BY ACFT</code></th><td>Aircraft have reported it</td></tr>
+          <tr><th scope="row"><code>CONDS CONTG BYD 1135Z</code></th><td>Conditions continue beyond 1135Z: expect Yankee 4</td></tr>
+        </tbody>
+      </table>
+
+      <h2>How to read a convective SIGMET</h2>
+      <p>A special convective SIGMET for the Southeast, issued 14 December 2026:</p>
+      <p class="notam">MKCE WST 141102 CONVECTIVE SIGMET 24E VALID UNTIL 1155Z SC FL GA AND FL SC GA AL CSTL WTRS FROM 30W CHS-30ENE OMN-90SW SRQ-180SE LEV-40ENE PZD-30W CHS INTSF AREA SEV TS MOV FROM 25040KT. TOPS ABV FL450. TORNADOES...WIND GUSTS TO 50KT POSS. REF INTL SIGMET ALFA SERIES.</p>
+      <ul>
+        <li><code>24E</code>: the 24th convective SIGMET of the day in the eastern area.</li>
+        <li><code>WST 141102</code> and <code>VALID UNTIL 1155Z</code>: a special issued at 1102Z, valid only to the next H+55.</li>
+        <li><code>SC FL GA AND FL SC GA AL CSTL WTRS</code>: three states and the coastal waters of four.</li>
+        <li><code>INTSF AREA SEV TS</code>: an area of severe thunderstorms, intensifying.</li>
+        <li><code>MOV FROM 25040KT</code>: moving from 250° at 40 kt, toward the east-northeast.</li>
+        <li><code>TOPS ABV FL450</code>: cloud tops above FL450.</li>
+        <li><code>TORNADOES...WIND GUSTS TO 50KT POSS</code>: tornadoes and gusts to 50 kt possible.</li>
+        <li><code>REF INTL SIGMET ALFA SERIES</code>: offshore the storms continue in international SIGMET Alfa, that morning Alfa 18 over the Miami and Houston Oceanic FIRs.</li>
+      </ul>
+
+      <h2>How to read an international SIGMET</h2>
+      <p>An icing SIGMET over the South Island of New Zealand, issued 14 December 2026:</p>
+      <p class="notam">WSNZ21 NZKL 140756 NZZC SIGMET 13 VALID 140804/141204 NZKL- NZZC NEW ZEALAND FIR SEV ICE FCST WI S4510 E17210 - S4550 E17120 - S4450 E17120 - S4430 E17150 - S4510 E17210 FL110/260 MOV NE 25KT NC=</p>
+      <ul>
+        <li><code>NZZC SIGMET 13</code>: SIGMET number 13 for the New Zealand FIR, whose code is NZZC.</li>
+        <li><code>VALID 140804/141204</code>: from the 14th at 0804Z to the 14th at 1204Z, 4 hours.</li>
+                <li><code>SEV ICE FCST</code>: severe icing, forecast rather than observed (<code>OBS</code>).</li>
+        <li><code>WI S4510 E17210 - …</code>: within these points, in degrees and minutes: 45°10′S 172°10′E first.</li>
+        <li><code>FL110/260</code>: from FL110 to FL260.</li>
+        <li><code>MOV NE 25KT NC</code>: moving northeast at 25 kt, no change in intensity.</li>
+      </ul>
+      <p>A hazard that crosses an FIR boundary gets one SIGMET per FIR: this icing continues as NZZO SIGMET 15 in the Auckland Oceanic FIR, on the shared edge S4550 E17120 to S4510 E17210.</p>
+
+      <h2>How to check area, level, time and movement by hand</h2>
+      <ol>
+        <li><b>Area.</b> Plot the points and see whether your route crosses them; widen a thunderstorm area by 20 nm.</li>
+        <li><b>Level.</b> Compare your cruise level and every level of the climb and descent with the band: FL320 to FL380 for Yankee 3.</li>
+        <li><b>Time.</b> Check when you reach the area against the validity. <code>CONDS CONTG BYD</code> means the hazard outlasts the SIGMET.</li>
+        <li><b>Movement.</b> Move the area by its speed times the hours until you arrive.</li>
+      </ol>
+      <p>For NZZC SIGMET 13: 25 kt × 4 h = 100 nm, so by 1204Z the icing can sit 100 nm northeast of the polygon in the message.</p>
+      <p>The area is all the hazard may cover during the validity; with <code>OCNL</code>, only part of it is affected at any one time. <a href="/">Aviation Weather</a> runs the first three checks along the whole route for you.</p>
+
+      <section class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">FAQ</h2>
+        <details>
+          <summary>What is the difference between a SIGMET and an AIRMET?</summary>
+          <p>An AIRMET covers the same kinds of weather at lower intensity, plus IFR conditions, mountain obscuration, strong surface wind and freezing levels. AIRMETs are scheduled every 6 hours (every 8 in Alaska), while SIGMETs are issued whenever the weather calls for one. No AIRMETs are issued over the US oceanic FIRs.</p>
+        </details>
+        <details>
+          <summary>What does “CONVECTIVE SIGMET... NONE” mean?</summary>
+          <p>No thunderstorms meeting the convective SIGMET criteria are observed or forecast in that area. It is issued for each of the W, C and E areas at H+55. Thunderstorms below the criteria can still be there.</p>
+        </details>
+        <details>
+          <summary>Is a severe turbulence PIREP the same as a SIGMET?</summary>
+          <p>No. A PIREP is one pilot’s report at one place and time; a severe turbulence report goes out as an urgent PIREP, UUA. A SIGMET is a forecast for an area, and reports like these feed it, as <code>RPTD BY ACFT</code> in Yankee 3 shows. How pilots grade turbulence is in <a href="/blog/pirep-turbulence.html">PIREP turbulence: intensity codes</a>.</p>
+        </details>
+      </section>
+
+      <h2>Free tools for the same flight</h2>
+      <div class="tool-cards">
+        <a class="tool-card" href="/tools/pireps.html"><b>PIREP map</b> Turbulence, icing and cloud reports from the last 3 hours, on a map and in plain words.</a>
+        <a class="tool-card" href="/blog/pirep-turbulence.html"><b>PIREP turbulence</b> Light to extreme by the FAA criteria, chop, CAT and real reports decoded.</a>
+        <a class="tool-card" href="/blog/aviation-weather-center-app.html"><b>Aviation Weather Center app</b> iPhone apps that show METAR, TAF, SIGMET and PIREP from the AWC.</a>
+      </div>
+    </article>
+
+    <section class="download" id="download" aria-labelledby="download-title">
+      <div class="wrap download-row">
+        <img src="/img/icon.webp" alt="" width="96" height="96">
+        <div>
+          <h2 id="download-title">Check the weather before you check the oil.</h2>
+          <p>Aviation Weather is on the App Store for iPhone. METAR and TAF are free.</p>
+        </div>
+        <a class="btn btn-sign" href="https://apps.apple.com/app/id6832997655">Download on the App Store</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>
