@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TAFs: how to read a TAF and check your arrival</title>
+  <meta name="description" content="What TAFs are, how often they are issued and how to read one: a real KJFK forecast decoded, FM, TEMPO, PROB30 and BECMG, and your arrival hour.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/blog/tafs.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="TAFs: how to read a TAF and check your arrival">
+  <meta property="og:description" content="A real Kennedy TAF decoded line by line, what FM, TEMPO, PROB30 and BECMG change, and how to find the weather for your landing time.">
+  <meta property="og:url" content="https://aviationweather.pro/blog/tafs.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/blog/article.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="article">
+      <h1>TAFs: how to read a TAF and check your arrival</h1>
+      <p class="intro">A TAF is a terminal aerodrome forecast: the weather expected within 5 statute miles of an airport over the next 24 or 30 hours. US TAFs come out four times a day. To read one for landing, find the group in force at your arrival time, then any TEMPO or PROB that covers it.</p>
+
+      <h2>How to read a TAF line by line</h2>
+      <p>New York Kennedy, issued 15 December 2026:</p>
+      <p class="notam">TAF KJFK 150539Z 1506/1612 19013G22KT 3SM -DZ BR OVC004<br>FM150900 19009KT 1SM BR OVC003<br>TEMPO 1510/1514 1/2SM FG VV002<br>FM151600 18008KT 3SM -SHRA BR OVC004<br>FM152100 21011KT 4SM -SHRA BR SCT004 OVC006<br>FM160400 27011KT 6SM -SHRA BR SCT006 OVC012<br>FM160800 31012KT P6SM OVC025</p>
+      <table class="groups">
+        <thead>
+          <tr><th scope="col">Group</th><th scope="col">Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row"><code>KJFK 150539Z</code></th><td>Kennedy, issued on the 15th at 0539Z</td></tr>
+          <tr><th scope="row"><code>1506/1612</code></th><td>Valid from the 15th at 06Z to the 16th at 12Z, 30 hours. Each four digits are a day and an hour, not hours and minutes</td></tr>
+          <tr><th scope="row"><code>19013G22KT</code></th><td>Wind from 190° true at 13 kt, gusting 22 kt</td></tr>
+          <tr><th scope="row"><code>3SM -DZ BR</code></th><td>Visibility 3 statute miles in light drizzle and mist</td></tr>
+          <tr><th scope="row"><code>OVC004</code></th><td>Overcast at 400 ft above the airport, which is the ceiling</td></tr>
+          <tr><th scope="row"><code>FM150900</code></th><td>From the 15th at 0900Z a full new set of conditions applies. Six digits here: day, hour, minutes</td></tr>
+          <tr><th scope="row"><code>TEMPO 1510/1514 1/2SM FG VV002</code></th><td>Between 10Z and 14Z, at times half a mile in fog with a vertical visibility of 200 ft. The wind stays 190° at 9 kt from the FM150900 line</td></tr>
+          <tr><th scope="row"><code>FM152100 … 4SM -SHRA BR SCT004 OVC006</code></th><td>From 2100Z, 4 miles in light rain showers and mist, ceiling 600 ft. The scattered layer at 400 ft is not a ceiling</td></tr>
+          <tr><th scope="row"><code>FM160800 … P6SM OVC025</code></th><td>From the 16th at 0800Z, visibility more than 6 miles, ceiling 2,500 ft</td></tr>
+        </tbody>
+      </table>
+      <p>The ceiling is <a href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html">the lowest broken or overcast layer, or the vertical visibility</a>: the first <code>BKN</code>, <code>OVC</code> or <code>VV</code> in the group.</p>
+
+      <section class="in-app">
+        <div>
+          <h2>Weather for both ends of your flight</h2>
+          <p>Aviation Weather for iPhone decodes METAR, TAF, SIGMET and PIREP for your departure, destination and the line between them, and checks runway wind against your own limits.</p>
+          <a class="btn btn-sign" href="/">See Aviation Weather</a>
+        </div>
+        <div class="phone"><img src="/img/route.webp" alt="Route screen in the Aviation Weather app" width="330" height="717" loading="lazy"></div>
+      </section>
+
+      <h2>Find the forecast for your arrival time</h2>
+      <p>Say you land at Kennedy at 10:30 pm local time on 15 December.</p>
+      <ol>
+        <li><b>Convert to UTC.</b> New York is UTC−5 in winter, so you land at 0330Z on the 16th.</li>
+        <li><b>Find the last FM that started before then.</b> That is <code>FM152100</code>: wind 210° at 11 kt, 4 miles, ceiling 600 ft. A ceiling from 500 ft to below 1,000 ft is IFR.</li>
+        <li><b>Check TEMPO and PROB for that hour.</b> The only TEMPO ended at 14Z on the 15th.</li>
+        <li><b>Look an hour either side.</b> <code>FM160400</code> starts 30 minutes after you land: wind 270° at 11 kt, 6 miles, ceiling 1,200 ft, which is MVFR.</li>
+        <li><b>Plan for the worse of the two.</b> Here that is 600 ft and 4 miles.</li>
+      </ol>
+      <p><a href="/#features">Aviation Weather</a> does the same for your ETA, free and for airports worldwide:</p>
+      <ol>
+        <li>On the Flight tab, enter the departure and the destination and set the ETD.</li>
+        <li>Open the destination and go to <b>TAF</b>. The bar under the heading shows the validity period with your ETA marked on it.</li>
+        <li>Read the line that starts with <b>ETA</b>. For this flight: “ETA ≈03:30Z: wind 210/11 kt 4 SM -SHRA BR SCT004 OVC006 · IFR”. The “Now” line above it gives the current forecast, and the lines below list TEMPO, PROB and any change within an hour of the ETA, here FM 16/04Z.</li>
+        <li>Tap <b>Raw text</b>, then <b>Decode</b>, to see each group on its own row. A BECMG, TEMPO or PROB row shows what changes and, after “unchanged”, what stays.</li>
+        <li>Tap <b>Previous reports</b> to compare what earlier TAFs said for the same time.</li>
+      </ol>
+
+      <h2>FM, TEMPO, PROB30 and BECMG</h2>
+      <table class="groups">
+        <thead>
+          <tr><th scope="col">Group</th><th scope="col">What it changes</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row"><code>FM</code></th><td>Everything, within less than an hour. The lines before it no longer apply</td></tr>
+          <tr><th scope="row"><code>TEMPO</code></th><td>Temporary swings with a better than 50% chance, each lasting an hour or less and together less than half the period. At most 4 hours long in a US TAF. Anything it does not mention stays the same</td></tr>
+          <tr><th scope="row"><code>PROB30</code></th><td>A 30% chance of a thunderstorm or precipitation, with the wind, visibility and cloud that come with it. At most 6 hours long in a US TAF</td></tr>
+          <tr><th scope="row"><code>BECMG</code></th><td>A change to new lasting conditions at some point inside the window. The National Weather Service does not use it; you meet it abroad</td></tr>
+        </tbody>
+      </table>
+      <p>Cleveland’s TAF that morning had <code>PROB30 1512/1518 3SM -SHRASN BR OVC007</code>: a 30% chance between 12Z and 18Z of light rain and snow showers, 3 miles and a 700 ft ceiling. That is six hours into the forecast. Until October 2024 a PROB30 could not start in the first nine; the <a href="https://www.weather.gov/media/directives/010_pdfs/pd01008013curr.pdf">current National Weather Service instruction</a> dropped that limit.</p>
+
+      <h2>How TAFs outside the US differ</h2>
+      <p>Amsterdam Schiphol, issued 15 December 2026:</p>
+      <p class="notam">TAF EHAM 150514Z 1506/1612 24013KT 9999 BKN014<br>TEMPO 1506/1514 6000 -DZ BKN007<br>BECMG 1511/1514 21012KT BKN018<br>PROB40 TEMPO 1514/1609 7000 -DZ SCT008 BKN012</p>
+      <ul>
+        <li><code>9999</code>: visibility 10 km or more. <code>6000</code> and <code>7000</code> are meters.</li>
+        <li><code>TEMPO 1506/1514</code>: eight hours, twice the US maximum.</li>
+        <li><code>PROB40 TEMPO</code>: a 40% chance of temporary spells of 7,000 m in light drizzle with a 1,200 ft ceiling.</li>
+        <li><code>CAVOK</code> replaces visibility, weather and cloud. It means <a href="https://skybrary.aero/sites/default/files/bookshelf/34407.pdf">10 km or more, no significant weather, no cumulonimbus and no cloud below 5,000 ft</a> or the highest minimum sector altitude, whichever is higher.</li>
+      </ul>
+      <p>An arrival at 1230Z falls inside <code>BECMG 1511/1514</code>. The change can come at any point in that window, so expect either wind, 240° at 13 kt or 210° at 12 kt, and count on the lower ceiling of 1,400 ft. The TEMPO, in force until 14Z, can bring it down to 700 ft.</p>
+
+      <h2>How often is a TAF issued?</h2>
+      <p>In the US, every six hours, 20 to 40 minutes before the period starts:</p>
+      <table>
+        <thead>
+          <tr><th scope="col">Valid from</th><th scope="col">Issued</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>00Z</td><td>2320Z to 2340Z</td></tr>
+          <tr><td>06Z</td><td>0520Z to 0540Z</td></tr>
+          <tr><td>12Z</td><td>1120Z to 1140Z</td></tr>
+          <tr><td>18Z</td><td>1720Z to 1740Z</td></tr>
+        </tbody>
+      </table>
+      <p>Most US TAFs run 24 hours. Large international airports such as Kennedy get 30.</p>
+      <p>A new TAF cancels the old one at once: issued at 1720Z, it applies from 1720Z, even though its period starts at 18Z. Between issues, a <code>TAF AMD</code> goes out when the forecast no longer matches the weather, and the 30 airports on the FAA’s Core 30 list get a scheduled one every three hours.</p>
+      <p>Kennedy is on that list, so for the 0330Z landing above a new forecast is due about every three hours, the last one between 0240Z and 0300Z. Read the newest one before you leave. <a href="/">Aviation Weather</a> shows the issue time and age beside the TAF heading.</p>
+
+      <section class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">FAQ</h2>
+        <details>
+          <summary>What does P6SM mean in a TAF?</summary>
+          <p>P stands for plus: visibility of more than 6 statute miles. A US TAF has no higher value, so 7 miles and 30 miles are both written P6SM. The closest code abroad is 9999, since 10 km is 6.2 statute miles.</p>
+        </details>
+        <details>
+          <summary>What is the difference between a METAR and a TAF?</summary>
+          <p>A METAR reports the weather observed at the airport, a TAF forecasts it. A METAR also gives temperature, dew point and altimeter setting, which US TAFs leave out; Australian TAFs add forecast temperature and QNH at the end.</p>
+        </details>
+        <details>
+          <summary>What if my airport has no TAF?</summary>
+          <p>The National Weather Service writes TAFs for just over 700 airports, so many smaller fields have none. The nearest one is a guide to the area, not a forecast for your runway. Aviation Weather shows the nearest TAF within 30 nm and marks it as another airport’s.</p>
+        </details>
+        <details>
+          <summary>When does a TAF mean I need an alternate?</summary>
+          <p>In the US, <a href="https://www.law.cornell.edu/cfr/text/14/91.169">14 CFR 91.169</a> lets an airplane on an IFR flight plan go without one when the destination has an instrument approach and, from an hour before to an hour after the ETA, the forecast is a ceiling of at least 2,000 ft and visibility of at least 3 miles. The Kennedy arrival above, with 600 ft, needs an alternate.</p>
+        </details>
+      </section>
+
+      <h2>Read next</h2>
+      <div class="tool-cards">
+        <a class="tool-card" href="/blog/sigmet.html"><b>SIGMET</b> US, convective and international types, three real ones decoded and a route check.</a>
+        <a class="tool-card" href="/tools/crosswind-calculator.html"><b>Crosswind calculator</b> Headwind and crosswind for your runway from the TAF wind, which is given from true north.</a>
+        <a class="tool-card" href="/blog/aviation-weather-center-app.html"><b>Aviation Weather Center app</b> iPhone apps that show METAR, TAF, SIGMET and PIREP from the AWC.</a>
+      </div>
+    </article>
+
+    <section class="download" id="download" aria-labelledby="download-title">
+      <div class="wrap download-row">
+        <img src="/img/icon.webp" alt="" width="96" height="96">
+        <div>
+          <h2 id="download-title">Check the weather before you check the oil.</h2>
+          <p>Aviation Weather is on the App Store for iPhone. METAR and TAF are free.</p>
+        </div>
+        <a class="btn btn-sign" href="https://apps.apple.com/app/id6832997655">Download on the App Store</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>
