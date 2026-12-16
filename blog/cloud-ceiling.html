@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloud ceiling in aviation: how to find it in a METAR or TAF</title>
+  <meta name="description" content="The cloud ceiling is the lowest broken or overcast layer above the ground. Find it in a METAR or TAF, with real reports decoded and the VFR to LIFR table.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/blog/cloud-ceiling.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Cloud ceiling in aviation: how to find it in a METAR or TAF">
+  <meta property="og:description" content="Which cloud group is the ceiling, real METARs and a TAF decoded, and the ceilings behind VFR, MVFR, IFR and LIFR.">
+  <meta property="og:url" content="https://aviationweather.pro/blog/cloud-ceiling.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/blog/article.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="article">
+      <h1>Cloud ceiling in aviation: how to find it in a METAR or TAF</h1>
+      <p class="intro">In aviation, the cloud ceiling is the height above the ground of the lowest broken or overcast cloud layer, or the vertical visibility when fog or snow hides the sky. In a METAR or TAF, read the cloud groups from left to right: the first BKN, OVC or VV is the ceiling.</p>
+
+      <h2>Which cloud layers count as a ceiling</h2>
+      <p>The code says how much of the sky is covered, <a href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html">counted in eighths</a>. Five eighths or more makes a ceiling.</p>
+      <table class="groups">
+        <thead>
+          <tr><th scope="col">Code</th><th scope="col">Sky covered</th><th scope="col">Ceiling?</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row"><code>SKC</code> sky clear</th><td>0/8</td><td>No</td></tr>
+          <tr><th scope="row"><code>CLR</code> clear</th><td>No layer detected at or below 12,000 ft</td><td>No</td></tr>
+          <tr><th scope="row"><code>FEW</code> few</th><td>More than 0, up to 2/8</td><td>No</td></tr>
+          <tr><th scope="row"><code>SCT</code> scattered</th><td>3/8 to 4/8</td><td>No</td></tr>
+          <tr><th scope="row"><code>BKN</code> broken</th><td>5/8 to 7/8</td><td><b>Yes</b></td></tr>
+          <tr><th scope="row"><code>OVC</code> overcast</th><td>8/8</td><td><b>Yes</b></td></tr>
+          <tr><th scope="row"><code>VV</code> vertical visibility</th><td>Sky fully hidden</td><td><b>Yes</b></td></tr>
+        </tbody>
+      </table>
+      <p>The three digits after the code are hundreds of feet above the ground, so <code>BKN017</code> is a broken layer at 1,700 ft.</p>
+      <p><code>VV</code> is an indefinite ceiling. <code>VV002</code> means you can see 200 ft straight up into the fog or snow; it is not the height of a cloud base.</p>
+      <p>US regulations use the same rule: <a href="https://www.law.cornell.edu/cfr/text/14/1.1">14 CFR 1.1</a> defines the ceiling as the lowest layer reported as broken, overcast or obscuration.</p>
+
+      <section class="in-app">
+        <div>
+          <h2>Weather for both ends of your flight</h2>
+          <p>Aviation Weather for iPhone decodes METAR, TAF, SIGMET and PIREP for your departure, destination and the line between them, and checks runway wind against your own limits.</p>
+          <a class="btn btn-sign" href="/">See Aviation Weather</a>
+        </div>
+        <div class="phone"><img src="/img/route.webp" alt="Route screen in the Aviation Weather app" width="330" height="717" loading="lazy"></div>
+      </section>
+
+      <h2>How to find the ceiling in a METAR</h2>
+      <p>Five reports from 15 December 2026, without their remarks:</p>
+      <p class="notam">KBOS 152235Z 18008KT 10SM SCT007 SCT060 BKN120 OVC200 14/14 A2958<br>KPIT 152051Z 27009KT 10SM SCT011 BKN017 OVC042 03/01 A2968<br>KSFO 151656Z 00000KT 10SM FEW005 BKN009 11/11 A3022<br>KSFO 151756Z 00000KT 10SM FEW005 SCT007 11/10 A3022<br>KJFK 152151Z 19006KT 1/2SM FG VV002 13/13 A2957</p>
+      <table class="groups">
+        <thead>
+          <tr><th scope="col">Cloud groups</th><th scope="col">Ceiling</th><th scope="col">Category</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Boston<br><code>SCT007 SCT060 BKN120 OVC200</code></th><td>12,000 ft. Neither scattered layer counts</td><td>VFR</td></tr>
+          <tr><th scope="row">Pittsburgh<br><code>SCT011 BKN017 OVC042</code></th><td>1,700 ft</td><td>MVFR</td></tr>
+          <tr><th scope="row">San Francisco, 1656Z<br><code>FEW005 BKN009</code></th><td>900 ft</td><td>IFR, with 10 miles of visibility</td></tr>
+          <tr><th scope="row">San Francisco, 1756Z<br><code>FEW005 SCT007</code></th><td>None</td><td>VFR</td></tr>
+          <tr><th scope="row">Kennedy<br><code>VV002</code></th><td>200 ft, vertical visibility</td><td>LIFR</td></tr>
+        </tbody>
+      </table>
+      <p>San Francisco went from IFR to VFR in an hour because the low cloud thinned from broken to scattered. Its base was lower in the second report.</p>
+      <p><a href="/#features">Aviation Weather</a> picks the ceiling out for you, free:</p>
+      <ol>
+        <li>On the Flight tab, open the airport and go to <b>METAR</b>. The flight category is at the top of the airport screen.</li>
+        <li>Tap <b>Raw text</b>, then <b>Decode</b>.</li>
+        <li>Read <b>Clouds, AGL</b> and the <b>Ceiling</b> row under it. For San Francisco at 1656Z they say “few 500 ft, broken 900 ft” and “900 ft AGL”. With no broken, overcast or VV layer, as at 1756Z, there is no Ceiling row.</li>
+      </ol>
+      <p>The app is a reference tool, so get an official briefing before you fly.</p>
+
+      <h2>VFR, MVFR, IFR and LIFR ceilings</h2>
+      <p>The <a href="https://aviationweather.gov/gfa/help/">Aviation Weather Center</a> sorts airports into four flight categories:</p>
+      <table>
+        <thead>
+          <tr><th scope="col">Category</th><th scope="col">Ceiling</th><th scope="col">Visibility</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">VFR</th><td>None, or above 3,000 ft</td><td>More than 5 miles</td></tr>
+          <tr><th scope="row">MVFR</th><td>1,000 to 3,000 ft</td><td>3 to 5 miles</td></tr>
+          <tr><th scope="row">IFR</th><td>500 to below 1,000 ft</td><td>1 to less than 3 miles</td></tr>
+          <tr><th scope="row">LIFR</th><td>Below 500 ft</td><td>Less than 1 mile</td></tr>
+        </tbody>
+      </table>
+      <p>The worse of the two values sets the category. San Francisco was IFR on its ceiling alone.</p>
+      <p>A category is a label, not your legal minimum. Under <a href="https://www.law.cornell.edu/cfr/text/14/91.155">14 CFR 91.155</a> you may not fly VFR beneath a ceiling lower than 1,000 ft in controlled airspace that reaches the surface at an airport. The exception is <a href="https://www.law.cornell.edu/cfr/text/14/91.157">special VFR</a>, which needs an ATC clearance. The section’s visibility and cloud clearance minimums apply in every category.</p>
+
+      <h2>How to find the ceiling in a TAF</h2>
+      <p>Apply the same rule to each line of the forecast. Pittsburgh, issued 15 December 2026 at 2339Z:</p>
+      <p class="notam">TAF KPIT 152339Z 1600/1706 27010KT P6SM OVC012<br>PROB30 1600/1602 4SM -RASN<br>FM160200 31007KT 2SM -SN OVC007<br>FM160900 30010G18KT P6SM VCSH OVC012<br>FM161800 29013G20KT P6SM BKN025<br>FM162100 30012KT P6SM BKN035</p>
+      <table class="groups">
+        <thead>
+          <tr><th scope="col">Period</th><th scope="col">Ceiling</th><th scope="col">Category</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">16th, from 00Z</th><td>1,200 ft</td><td>MVFR</td></tr>
+          <tr><th scope="row"><code>PROB30</code>, 00Z to 02Z</th><td>1,200 ft. The line has no cloud group, so the ceiling stays</td><td>MVFR</td></tr>
+          <tr><th scope="row"><code>FM160200</code></th><td>700 ft</td><td>IFR</td></tr>
+          <tr><th scope="row"><code>FM160900</code></th><td>1,200 ft</td><td>MVFR</td></tr>
+          <tr><th scope="row"><code>FM161800</code></th><td>2,500 ft</td><td>MVFR</td></tr>
+          <tr><th scope="row"><code>FM162100</code></th><td>3,500 ft</td><td>VFR</td></tr>
+        </tbody>
+      </table>
+      <p>For the other groups and how to match a line to your landing time, see <a href="/blog/tafs.html">how to read a TAF</a>.</p>
+      <p>A TAF covers one airport. For the ground between airports, <a href="/">Aviation Weather</a> has a Ceiling &amp; visibility map layer with forecast flight conditions, part of <a href="/#pro">Pro</a>.</p>
+
+      <h2>Ceiling is above ground, your altimeter is not</h2>
+      <p>METAR and TAF ceilings are heights above the airport (AGL). An altimeter set to the local QNH reads altitude above sea level (MSL), so add the field elevation. Pittsburgh is at 1,203 ft: a 1,700 ft ceiling there is 1,700 + 1,203 = about 2,900 ft on the altimeter.</p>
+      <p><b>Terrain takes that room away.</b> If the cloud base stays level, a ridge 800 ft above the Pittsburgh airport has only about 900 ft of clear air over it. Check the terrain along your route first.</p>
+      <p>The ceiling can also move between reports. Kennedy’s 1651Z METAR that day gave <code>BKN003</code> with the remark <code>CIG 002V004</code>: a <a href="https://aviationweather.gov/help/data/">variable ceiling</a>, between 200 and 400 ft.</p>
+
+      <section class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">FAQ</h2>
+        <details>
+          <summary>What is considered a low ceiling?</summary>
+          <p>By category, anything below 1,000 ft is IFR and below 500 ft is low IFR. For a VFR pilot the squeeze starts higher. In Class C, Class D and Class E below 10,000 ft MSL you have to stay 500 ft below the clouds, so a 1,400 ft ceiling leaves 900 ft, less than a 1,000 ft traffic pattern needs.</p>
+        </details>
+        <details>
+          <summary>Does CLR mean there are no clouds?</summary>
+          <p>Not always. <code>CLR</code> comes from an automated station that <a href="https://aviationweather.gov/help/data/">detected no layers at or below 12,000 ft</a>, so there can be cloud above that. <code>SKC</code> comes from a human observer who saw no layers. US TAFs use only <code>SKC</code> for a clear sky.</p>
+        </details>
+        <details>
+          <summary>Does high cloud count as a ceiling?</summary>
+          <p>In the US, yes: the FAA definition has no upper limit, so <code>BKN250</code> is a ceiling of 25,000 ft. The <a href="https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-c.html">ICAO definition</a> counts only layers below 20,000 ft that cover more than half the sky.</p>
+        </details>
+        <details>
+          <summary>Is cloud ceiling the same as service ceiling?</summary>
+          <p>No. Service ceiling belongs to the aircraft: it is the altitude where its best rate of climb drops to a small set value, 100 ft per minute for a typical piston airplane.</p>
+        </details>
+      </section>
+
+      <h2>Read next</h2>
+      <div class="tool-cards">
+        <a class="tool-card" href="/blog/tafs.html"><b>TAFs</b> A real KJFK forecast decoded, with FM, TEMPO and PROB30 and the weather for your landing time.</a>
+        <a class="tool-card" href="/blog/sigmet.html"><b>SIGMET</b> US, convective and international types, three real ones decoded and a route check.</a>
+        <a class="tool-card" href="/tools/density-altitude-calculator.html"><b>Density altitude calculator</b> Density altitude from field elevation, altimeter setting and temperature.</a>
+      </div>
+    </article>
+
+    <section class="download" id="download" aria-labelledby="download-title">
+      <div class="wrap download-row">
+        <img src="/img/icon.webp" alt="" width="96" height="96">
+        <div>
+          <h2 id="download-title">Check the weather before you check the oil.</h2>
+          <p>Aviation Weather is on the App Store for iPhone. METAR and TAF are free.</p>
+        </div>
+        <a class="btn btn-sign" href="https://apps.apple.com/app/id6832997655">Download on the App Store</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>
