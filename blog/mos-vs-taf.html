@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MOS vs TAF: which forecast to use for your airport</title>
+  <meta name="description" content="MOS vs TAF compared: who issues each forecast, how far ahead and how often it runs, how far to trust it, and what to use at an airport with no TAF.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/blog/mos-vs-taf.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="MOS vs TAF: which forecast to use for your airport">
+  <meta property="og:description" content="A TAF is written by a forecaster, MOS and LAMP are computed from the GFS model. Who issues each, coverage, range, and what to read where there is no TAF.">
+  <meta property="og:url" content="https://aviationweather.pro/blog/mos-vs-taf.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/blog/article.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="article">
+      <h1>MOS vs TAF: which forecast to use for your airport</h1>
+      <p class="intro">MOS vs TAF is about who makes it: a TAF is written by a National Weather Service forecaster for one airport, valid 24 or 30 hours; MOS is statistical guidance a computer derives from the GFS model. Use the TAF when your airport has one; otherwise read MOS or LAMP beside nearby TAFs.</p>
+
+      <h2>MOS vs TAF at a glance</h2>
+      <div class="scroll-x">
+        <table>
+          <thead>
+            <tr><th scope="col"></th><th scope="col">MOS (GFS MOS and LAMP)</th><th scope="col">TAF</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Issued by</th><td>NWS Meteorological Development Laboratory (MDL), computed automatically</td><td><a href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html">123 NWS Weather Forecast Offices</a></td></tr>
+            <tr><th scope="row">How it is made</th><td>Multiple linear regression on GFS output, past observations and geoclimatic data</td><td>Written by a forecaster</td></tr>
+            <tr><th scope="row">Stations</th><td>GFS MOS equations built from over 1,600 stations; LAMP covers over 2,000</td><td>Over 700 US airports</td></tr>
+            <tr><th scope="row">Issued</th><td>GFS MOS: short range 4 times a day, extended range twice. LAMP: every hour, ceiling and visibility every 15 minutes</td><td>Amended as required between issues</td></tr>
+            <tr><th scope="row">Range</th><td>6 to 72 hours (short range), 24 to 192 hours (extended), LAMP to 38 hours</td><td>24 or 30 hours</td></tr>
+            <tr><th scope="row">Area</th><td>US states and territories, a few Pacific islands, select Canadian stations</td><td>Worldwide; the NWS writes the US ones</td></tr>
+            <tr><th scope="row">Status</th><td>Guidance, in MDL’s own word</td><td>Forecast for that airport</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The short version: a TAF is a person’s judgment about one field, MOS is a fixed equation applied to a model run. One is the forecast; the other is raw material for it.</p>
+
+      <section class="in-app">
+        <div>
+          <h2>Weather for both ends of your flight</h2>
+          <p>Aviation Weather for iPhone decodes METAR, TAF, SIGMET and PIREP for your departure, destination and the line between them, and checks runway wind against your own limits.</p>
+          <a class="btn btn-sign" href="/">See Aviation Weather</a>
+        </div>
+        <div class="phone"><img src="/img/route.webp" alt="Route screen in the Aviation Weather app" width="330" height="717" loading="lazy"></div>
+      </section>
+
+      <h2>What MOS and LAMP are</h2>
+      <p>Model Output Statistics, as <a href="https://vlab.noaa.gov/web/mdl/mos">MDL defines it</a> after Glahn and Lowry (1972), finds the statistical relationship between what a weather model forecasts and what was later observed at a station. Feed in today’s model run and the equations return the expected temperature, wind or ceiling for that station.</p>
+      <p>The predictors are model forecasts, prior observations and geoclimatic data. MOS built on station observations is station-based MOS; MOS computed on a grid is gridded MOS (GMOS).</p>
+      <p><a href="https://vlab.noaa.gov/web/mdl/gfs-mos">GFS MOS</a> is the main suite today: text bulletins and graphics for stations such as airports.</p>
+      <p>The <a href="https://vlab.noaa.gov/web/mdl/lamp">Localized Aviation MOS Program (LAMP)</a> updates MOS every hour for most elements, and every 15 minutes for ceiling and visibility. For each station it gives:</p>
+      <ul>
+        <li>temperature, dewpoint, wind speed, direction and gusts</li>
+        <li>probability of precipitation, precipitation type and character</li>
+        <li>lightning and convection</li>
+        <li>ceiling height, opaque sky cover, visibility and obstructions to vision</li>
+      </ul>
+      <p>LAMP data are supported around the clock, but MDL says its web pages are not and can go down, so have a second source ready.</p>
+
+      <h2>Is MOS more accurate than TAF?</h2>
+      <p>Compare what each is built to do. By <a href="https://vlab.noaa.gov/web/mdl/mos">MDL’s own list</a>, MOS:</p>
+      <ul>
+        <li>corrects some systematic errors of the model</li>
+        <li>accounts for some local effects and the local climate</li>
+        <li>gives probabilities, not only yes or no</li>
+        <li>allows for the model losing skill further ahead</li>
+      </ul>
+      <p>And it does not:</p>
+      <ul>
+        <li>predict events driven by mesoscale features, such as a sea breeze front or a line of storms</li>
+        <li>account for every local effect, or for unusual climate conditions</li>
+        <li>adjust when the model itself changes</li>
+      </ul>
+      <p>A TAF forecaster adds what the equations miss: the latest METAR and radar, the terrain around the field and how that airport behaves in this pattern. That is why a TAF outranks MOS where both exist. MDL describes its newer <a href="https://vlab.noaa.gov/web/mdl/nbm">National Blend of Models</a> the same way, as a starting point for the forecast.</p>
+      <p>Where MOS earns its place is beyond the TAF: extended GFS MOS runs to 192 hours, and it covers fields the TAF network never reaches.</p>
+
+      <h2>What to use at an airport without a TAF</h2>
+      <p>Before a flight under IFR or away from the airport, <a href="https://www.law.cornell.edu/cfr/text/14/91.103">14 CFR 91.103</a> requires the pilot in command to become familiar with weather reports and forecasts. With no TAF for the field, build the picture from four sources:</p>
+      <ol>
+        <li><b>Nearby TAFs.</b> Read every TAF around the field, not just the closest one. If they agree, the area forecast is solid; if they differ, plan on the worse one.</li>
+        <li><b>LAMP or MOS for the station.</b> Check whether your field, or the nearest reporting station, is on the LAMP or GFS MOS station list. LAMP is the fresher of the two for the next day.</li>
+        <li><b>The GFA.</b> The <a href="https://aviationweather.gov/gfa/">Graphical Forecasts for Aviation</a> on aviationweather.gov puts forecast cloud, weather and wind symbols on one map with METAR flight categories, TAFs and the IFR and mountain obscuration G-AIRMETs.</li>
+        <li><b>The METAR trend.</b> Compare the last few hours of reports with what the guidance said for those hours. If the field is already worse than the guidance, trust the observation.</li>
+      </ol>
+      <p>In <a href="/#features">Aviation Weather</a>, open the airport and go to TAF. When the field has none, the app shows the nearest TAF within 30 nm and marks it as another airport’s; with none in range it says “No TAF within 30 nm.” Reports and TAFs are decoded for airports worldwide, free.</p>
+      <p>With Pro, turn on the <b>Ceiling &amp; visibility</b> layer for forecast flight conditions across the area, tap your field, then tap the list button on the reading card for the surface forecast by the hour. You get the next 48 hours of wind, gust, temperature and rain for that grid cell from ECMWF, GFS or ICON. That is raw model output, not MOS: nothing corrects it to the field’s own history, so read it as one more input.</p>
+      <p>The app does not show MOS or LAMP. <a href="/blog/aviation-weather-center-app.html">ForeFlight and FltPlan Go</a> do. <a href="/">Aviation Weather</a> is a reference tool, so get an official briefing as well.</p>
+
+      <section class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">FAQ</h2>
+        <details>
+          <summary>What is an MOS weather report?</summary>
+          <p>It is a text bulletin of guidance for one station, such as temperature, dewpoint, wind, precipitation chance, ceiling and visibility. Short-range GFS MOS runs out to 72 hours and extended range to 192. It is not a METAR: nothing in it was observed.</p>
+        </details>
+        <details>
+          <summary>Does MOS work outside the US?</summary>
+          <p>GFS MOS covers the continental US, Alaska, Hawaii, Puerto Rico, the US Virgin Islands, a few Pacific islands and select stations in Canada. Outside that list GFS MOS has no stations, while TAFs are issued worldwide. Aviation Weather decodes them line by line, and its Pro forecast maps cover the globe.</p>
+        </details>
+        <details>
+          <summary>What forecast do I need to pick an IFR alternate?</summary>
+          <p><a href="https://www.law.cornell.edu/cfr/text/14/91.169">14 CFR 91.169</a> asks for “appropriate weather reports or weather forecasts, or a combination of them”. An airplane needs no alternate if the destination has an instrument approach and, from an hour before to an hour after the ETA, they show a ceiling of at least 2,000 ft above the airport and 3 statute miles. An alternate must show its published alternate minima at the ETA, or 600 ft and 2 miles for a precision approach and 800 ft and 2 miles for a nonprecision one.</p>
+        </details>
+        <details>
+          <summary>What replaced GEFS MOS?</summary>
+          <p>MOS built on the GFS ensemble ended in April 2019, and MDL points its users to the National Blend of Models. The NBM blends NWS and non-NWS models with post-processed guidance, and moved to version 5.1 on 3 November 2026.</p>
+        </details>
+      </section>
+
+      <h2>Read next</h2>
+      <div class="tool-cards">
+        <a class="tool-card" href="/blog/tafs.html"><b>TAFs</b> A real KJFK forecast decoded, FM, TEMPO, PROB30 and BECMG, and the weather for your landing time.</a>
+        <a class="tool-card" href="/blog/cloud-ceiling.html"><b>Cloud ceiling</b> Which cloud group is the ceiling in a METAR or TAF, and the VFR, MVFR, IFR and LIFR limits.</a>
+        <a class="tool-card" href="/blog/aviation-weather-center-app.html"><b>Aviation Weather Center app</b> iPhone apps that show METAR, TAF, SIGMET, PIREP and MOS from NOAA.</a>
+      </div>
+    </article>
+
+    <section class="download" id="download" aria-labelledby="download-title">
+      <div class="wrap download-row">
+        <img src="/img/icon.webp" alt="" width="96" height="96">
+        <div>
+          <h2 id="download-title">Check the weather before you check the oil.</h2>
+          <p>Aviation Weather is on the App Store for iPhone. METAR and TAF are free.</p>
+        </div>
+        <a class="btn btn-sign" href="https://apps.apple.com/app/id6832997655">Download on the App Store</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

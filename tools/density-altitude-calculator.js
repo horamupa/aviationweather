@@ -1,47 +1,20 @@
 // Density altitude of a field: from the numbers typed, or from the last METAR of an airport.
 
 import { airportBox } from "./airports.js";
+import { lastMETAR, metarAltimeter } from "./metar.js";
+import {
+  altimeterHPa, densityAltitudeFt, isaDeviationC, isaTemperatureC, nearest10, pressureAltitudeFt, QNH_HPA, TEMPERATURE_C, thousands, upTo10,
+} from "./atmosphere.js";
 
-// MARK: Math, the same as the app's PilotCore (ISA, Pressure) and DensityAltitudeReading
+export { altimeterHPa, densityAltitudeFt, isaDeviationC, isaTemperatureC, metarAltimeter, pressureAltitudeFt, QNH_HPA, TEMPERATURE_C, thousands };
 
-const STANDARD_HPA = 1013.25;
-const HPA_PER_INHG = 33.8639;
-const SEA_LEVEL_K = 288.15;
-/// K per ft.
-const LAPSE_RATE = -0.0019812;
-const PRESSURE_EXPONENT = 5.25588;
-/// 288.15 / 0.0065 m in ft: the altitude of zero pressure in ISA.
-const ISA_BASE_FT = 288.15 / 0.0065 / 0.3048;
-const PA_EXPONENT = 0.190263;
+// MARK: Math, the same as the app's DensityAltitudeReading; the atmosphere is in atmosphere.js
 
 export const ELEVATION_FT = [-1500, 20000];
-export const QNH_HPA = [850, 1100];
-export const TEMPERATURE_C = [-100, 60];
 /// The trigger of AWOS density altitude advisories (AIM 7-1-10), as in the app.
 const CUE_ABOVE_FIELD_FT = 1000;
 
 const within = (value, [low, high]) => Number.isFinite(value) && value >= low && value <= high;
-
-/// 25 to 35 is read as inHg, anything else as hPa.
-export const altimeterHPa = value => value >= 25 && value <= 35 ? value * HPA_PER_INHG : value;
-
-/// PA = elevation + H0 · (1 − (QNH / 1013.25)^0.190263): exactly the elevation at 1013.25 hPa.
-export const pressureAltitudeFt = (elevationFt, qnhHPa) => ISA_BASE_FT * (1 - (qnhHPa / STANDARD_HPA) ** PA_EXPONENT) + elevationFt;
-
-export const isaTemperatureC = altitudeFt => 15 + LAPSE_RATE * altitudeFt;
-
-export const isaDeviationC = (temperatureC, altitudeFt) => temperatureC - isaTemperatureC(altitudeFt);
-
-/// The ISA altitude of the same air density. Moist air with a dew point (NWS virtual temperature), dry air without one.
-export function densityAltitudeFt(pressureAltitude, temperatureC, dewPointC = null) {
-  const pressure = STANDARD_HPA * (1 + LAPSE_RATE * pressureAltitude / SEA_LEVEL_K) ** PRESSURE_EXPONENT;
-  const vapour = dewPointC === null ? 0 : 6.11 * 10 ** (7.5 * dewPointC / (237.3 + dewPointC));
-  const virtualK = (temperatureC + 273.15) / (1 - 0.378 * vapour / pressure);
-  const densityRatio = pressure / STANDARD_HPA / (virtualK / SEA_LEVEL_K);
-  return SEA_LEVEL_K / -LAPSE_RATE * (1 - densityRatio ** (1 / (PRESSURE_EXPONENT - 1)));
-}
-
-const upTo10 = feet => Math.ceil(feet / 10) * 10 + 0;
 
 /// The first input to fix, `null` when all are good. `null` stands for an empty box; only the dew point may stay empty.
 export function problem({ elevation, altimeter, temperature, dewPoint }) {
@@ -61,7 +34,7 @@ export function reading(input) {
   const pa = pressureAltitudeFt(elevation, altimeterHPa(altimeter));
   const da = densityAltitudeFt(pa, temperature, dewPoint);
   return {
-    pressureAltitude: Math.round(pa / 10) * 10 + 0,
+    pressureAltitude: nearest10(pa),
     densityAltitude: upTo10(da),
     isaDeviation: Math.round(isaDeviationC(temperature, pa)) + 0,
     isaTemperature: Math.round(isaTemperatureC(pa)) + 0,
@@ -69,29 +42,8 @@ export function reading(input) {
   };
 }
 
-/// "7,810", "−1,230": the same text on the server and in every browser.
-export function thousands(value) {
-  const digits = String(Math.abs(value)).replace(/\B(?=(\d{3})+$)/g, ",");
-  return value < 0 ? `−${digits}` : digits;
-}
-
 /// "+25 °C", "−3 °C", "0 °C", as POH tables are entered.
 export const signedC = degrees => `${degrees > 0 ? "+" : ""}${thousands(degrees)} °C`;
-
-/// Altimeter of a METAR as the pilot hears it: "30.01" from A3001, "1003" from Q1003.
-export function metarAltimeter(raw, hPa) {
-  const [, inHg] = raw.match(/ A(\d{4})(?= |$)/) ?? [];
-  if (inHg) return (inHg / 100).toFixed(2);
-  const [, q] = raw.match(/ Q(\d{4})(?= |$)/) ?? [];
-  return q ? String(Number(q)) : hPa ? String(Math.round(hPa)) : "";
-}
-
-/// The newest METAR of a station with a temperature and an altimeter, from tools/site-api of the app's repository; `undefined` without one.
-async function lastMETAR(station) {
-  const response = await fetch(`https://api.aviationweather.pro/metar/${station}`);
-  if (!response.ok) return undefined;
-  return (await response.json()).find(({ temp, altim }) => Number.isFinite(temp) && Number.isFinite(altim));
-}
 
 // MARK: Page
 

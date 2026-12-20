@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weight and balance sheet: template and worked example</title>
+  <meta name="description" content="A weight and balance sheet lists weight, arm and moment for each load to find zero fuel, takeoff and landing CG. Template, Excel formulas and an FAA example.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/blog/weight-and-balance-sheet.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Weight and balance sheet: template and worked example">
+  <meta property="og:description" content="The FAA loading example row by row with zero fuel, takeoff and landing CG, plus the spreadsheet formulas.">
+  <meta property="og:url" content="https://aviationweather.pro/blog/weight-and-balance-sheet.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/blog/article.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="article">
+      <h1>Aircraft weight and balance sheet</h1>
+      <p class="intro">A weight and balance sheet lists every load in the aircraft with its weight, arm and moment. Total moment divided by total weight gives the center of gravity (CG) at zero fuel, takeoff and landing: 403,205 in-lb ÷ 4,240 lb = 95.1 in.</p>
+
+      <h2>Weight and balance sheet template</h2>
+      <p>This filled sheet is figure 10-11 in <a href="https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance">chapter 10 of the FAA Pilot's Handbook of Aeronautical Knowledge</a>, a six-seat airplane with a published maximum zero fuel weight. Arm is the distance from the datum in inches, and moment is weight × arm.</p>
+      <div class="scroll-x">
+        <table>
+          <thead>
+            <tr><th scope="col">Item</th><th scope="col">Weight, lb</th><th scope="col">Arm, in</th><th scope="col">Moment, in-lb</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Basic empty weight</td><td>3,230</td><td>90.5</td><td>292,315.0</td></tr>
+            <tr><td>Front seat occupants</td><td>335</td><td>89.0</td><td>29,815.0</td></tr>
+            <tr><td>3rd and 4th seat occupants, forward facing</td><td>350</td><td>126.0</td><td>44,100.0</td></tr>
+            <tr><td>5th and 6th seat occupants</td><td>200</td><td>157.0</td><td>31,400.0</td></tr>
+            <tr><td>Nose baggage</td><td>100</td><td>10.0</td><td>1,000.0</td></tr>
+            <tr><td>Aft baggage</td><td>25</td><td>183.0</td><td>4,575.0</td></tr>
+            <tr><th scope="row">Zero fuel weight (max 4,400 lb)</th><td><b>4,240</b></td><td><b>CG 95.1</b></td><td><b>403,205.0</b></td></tr>
+            <tr><td>Fuel</td><td>822</td><td>113.0</td><td>92,886.0</td></tr>
+            <tr><th scope="row">Ramp weight (max 5,224 lb)</th><td><b>5,062</b></td><td><b>CG 98.0</b></td><td><b>496,091.0</b></td></tr>
+            <tr><td>Less fuel for start, taxi and takeoff</td><td>−24</td><td>113.0</td><td>−2,712.0</td></tr>
+            <tr><th scope="row">Takeoff weight</th><td><b>5,038</b></td><td><b>CG 97.9</b></td><td><b>493,379.0</b></td></tr>
+            <tr><td>Less fuel to destination</td><td>−450</td><td>113.0</td><td>−50,850.0</td></tr>
+            <tr><th scope="row">Landing weight (max 4,940 lb)</th><td><b>4,588</b></td><td><b>CG 96.5</b></td><td><b>442,529.0</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Read it top to bottom. The people and bags give the zero fuel weight, the weight of everything except usable fuel. Fuel is added at its arm to reach the ramp weight, then each burn comes off at the same 113.0 in arm: ramp less taxi fuel is the takeoff weight, takeoff less trip fuel is the landing weight.</p>
+      <p>Every subtotal here is under its maximum. The figure gives no CG limits and no maximum takeoff weight, so check each CG against your own aircraft's envelope at that weight. Had the zero fuel weight passed 4,400 lb, the handbook says passengers or cargo would have to come off, since less fuel would not fix it.</p>
+
+      <section class="in-app">
+        <div>
+          <h2>Weather for both ends of your flight</h2>
+          <p>Aviation Weather for iPhone decodes METAR, TAF, SIGMET and PIREP for your departure, destination and the line between them, and checks runway wind against your own limits.</p>
+          <a class="btn btn-sign" href="/">See Aviation Weather</a>
+        </div>
+        <div class="phone"><img src="/img/route.webp" alt="Route screen in the Aviation Weather app" width="330" height="717" loading="lazy"></div>
+      </section>
+
+      <h2>Fill in the sheet in the app or the free calculator</h2>
+      <p>The free Weight &amp; Balance tool in <a href="/#features">Aviation Weather</a> does the same arithmetic as the sheet. With a general aviation aircraft selected, open <b>Tools</b>, then <b>Weight &amp; Balance</b> under Flight, and tap <b>Set up W&amp;B</b>. You type the aircraft once:</p>
+      <ul>
+        <li><b>Units:</b> lb · in or kg · m.</li>
+        <li><b>Aircraft:</b> empty weight and empty CG from this aircraft's weight and balance record, plus the max takeoff, landing and zero fuel weights.</li>
+        <li><b>Stations:</b> each seat row and baggage area with its arm, from the POH loading table.</li>
+        <li><b>Fuel:</b> usable fuel and the fuel arm.</li>
+        <li><b>CG limits:</b> one row at each weight where the POH envelope bends.</li>
+      </ul>
+      <p>Before each flight you enter the station weights, <b>Usable fuel at takeoff</b> (after start and taxi) and <b>Trip fuel</b>. The result shows three rows, Z for no fuel, T for takeoff and L for landing, each with weight, CG and moment/1000, marked on the envelope chart, and the verdict reads “Within the limits you entered” or “Out of limits”.</p>
+      <p>In a browser, the <a href="/tools/weight-and-balance.html">free weight and balance calculator</a> takes the same inputs and calculates only once a maximum takeoff weight and the CG limits are entered. The FAA figure gives neither, so take both from your own aircraft's POH first. Then enter the example above with fuel at 6 lb/US gal: 822 lb is 137 gal, so 133 gal at takeoff and 75 gal of trip fuel. The calculator shows 4,240 lb at 95.10 in, 5,038 lb at 97.93 in and 4,588 lb at 96.45 in, the sheet's three subtotals.</p>
+
+      <h2>How to fill it in from your aircraft's records</h2>
+      <ol>
+        <li><b>Empty weight and arm.</b> Copy them, or the empty moment, from this aircraft's current weight and balance record. Divide moment by weight if only the moment is given.</li>
+        <li><b>Station arms.</b> Take each seat, baggage and fuel arm from the POH loading table. An arm forward of the datum is negative.</li>
+        <li><b>Weights.</b> Use actual weights. When you have none, the handbook's standard weights are 6 lb per US gallon for gasoline, 6.8 for Jet A and 7.5 for oil.</li>
+        <li><b>Moments.</b> Multiply each weight by its arm, then add the rows to get the zero fuel weight, its moment and its CG.</li>
+        <li><b>Fuel.</b> Add the fuel on board, subtract start and taxi fuel for the takeoff line, then subtract trip fuel for the landing line.</li>
+        <li><b>Check.</b> Compare each weight with max zero fuel, ramp, takeoff and landing weight, and each CG with the envelope at that weight.</li>
+      </ol>
+      <p>Both ends of the envelope matter. A CG forward of the limit can make the flare difficult or impossible, and a CG aft of it reduces stability and the ability to recover from stalls and spins.</p>
+
+      <h2>Weight and balance spreadsheet formulas (Excel or Google Sheets)</h2>
+      <p>Put the sheet above in four columns: item in A, weight in B, arm in C and moment in D, with the six load rows in rows 2 to 7.</p>
+      <div class="scroll-x">
+        <table>
+          <thead>
+            <tr><th scope="col">Row</th><th scope="col">Weight (B)</th><th scope="col">Arm (C)</th><th scope="col">Moment (D)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">2 to 7, loads</th><td>typed</td><td>typed</td><td><code>=B2*C2</code>, filled down</td></tr>
+            <tr><th scope="row">8, zero fuel</th><td><code>=SUM(B2:B7)</code></td><td><code>=D8/B8</code></td><td><code>=SUM(D2:D7)</code></td></tr>
+            <tr><th scope="row">9, fuel</th><td>typed</td><td>fuel arm</td><td><code>=B9*C9</code></td></tr>
+            <tr><th scope="row">10, ramp</th><td><code>=B8+B9</code></td><td><code>=D10/B10</code></td><td><code>=D8+D9</code></td></tr>
+            <tr><th scope="row">11, taxi fuel</th><td>negative, −24</td><td>fuel arm</td><td><code>=B11*C11</code></td></tr>
+            <tr><th scope="row">12, takeoff</th><td><code>=B10+B11</code></td><td><code>=D12/B12</code></td><td><code>=D10+D11</code></td></tr>
+            <tr><th scope="row">13, trip fuel</th><td>negative, −450</td><td>fuel arm</td><td><code>=B13*C13</code></td></tr>
+            <tr><th scope="row">14, landing</th><td><code>=B12+B13</code></td><td><code>=D14/B14</code></td><td><code>=D12+D13</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Type fuel burns as negative weights and the moment column subtracts them by itself. A negative arm works the same way: the handbook's figure 10-10 has 11.0 lb of oil at −31.0 in, a moment of −341.0 in-lb that lowers the total. If your POH charts use moment/1000, add a column <code>=D2/1000</code> to compare line by line.</p>
+
+      <h2>If the CG is out of limits</h2>
+      <p>Moving weight changes the moment but not the total weight. The handbook's example moves 100 lb from station 30 to station 150: 100 × 150 − 100 × 30 = 12,000 in-lb more. On an 8,000 lb aircraft with 616,000 in-lb, the new CG is 628,000 ÷ 8,000 = 78.5 in. Move baggage or passengers forward to bring an aft CG back, and aft for a forward one, then run the sheet again.</p>
+
+      <section class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">FAQ</h2>
+        <details>
+          <summary>Do I have to do a weight and balance before every flight?</summary>
+          <p>The handbook notes that part 91 has no specific rule to compute weight and balance before each flight. <a href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-91/subpart-A/section-91.9">14 CFR 91.9</a> does require you to comply with the operating limitations in the approved flight manual, and those include the weight and balance limits. A sheet is how you show the load is inside them.</p>
+        </details>
+        <details>
+          <summary>What does moment/1000 mean?</summary>
+          <p>It is a moment index: the moment divided by a constant such as 100, 1,000 or 10,000 to keep the numbers short. 403,205 in-lb is 403.2 as moment/1000. Use the same divisor on every line, the one your POH loading graph and envelope use.</p>
+        </details>
+        <details>
+          <summary>Why can't I use the POH sample empty weight?</summary>
+          <p>Radios, modifications and other equipment changes move the empty weight and CG of each airplane, and the record is updated after them. The handbook says sample loading problems in the AFM or POH are for guidance only, so each aircraft is worked from its own figures.</p>
+        </details>
+        <details>
+          <summary>What is the difference between ramp and takeoff weight?</summary>
+          <p>Ramp weight, also called taxi weight, includes all the fuel on board at engine start. Takeoff weight is ramp weight less the fuel burned for start, taxi and run-up, 24 lb in the FAA example. Some aircraft publish a maximum for each.</p>
+        </details>
+      </section>
+
+      <h2>Free tools for the same flight</h2>
+      <div class="tool-cards">
+        <a class="tool-card" href="/tools/weight-and-balance.html"><b>Weight and balance calculator</b> Zero fuel, takeoff and landing weight and CG on the envelope chart, with presets for common types.</a>
+        <a class="tool-card" href="/tools/density-altitude-calculator.html"><b>Density altitude calculator</b> Density altitude from field elevation, altimeter setting and temperature. High density altitude may call for less weight before takeoff.</a>
+        <a class="tool-card" href="/tools/crosswind-calculator.html"><b>Crosswind calculator</b> Crosswind and headwind with gusts and your own limit, or every runway of an airport in the last METAR.</a>
+      </div>
+    </article>
+
+    <section class="download" id="download" aria-labelledby="download-title">
+      <div class="wrap download-row">
+        <img src="/img/icon.webp" alt="" width="96" height="96">
+        <div>
+          <h2 id="download-title">Check the weather before you check the oil.</h2>
+          <p>Aviation Weather is on the App Store for iPhone. METAR and TAF are free.</p>
+        </div>
+        <a class="btn btn-sign" href="https://apps.apple.com/app/id6832997655">Download on the App Store</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

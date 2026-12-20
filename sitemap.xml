@@ -2,8 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://aviationweather.pro/</loc></url>
   <url><loc>https://aviationweather.pro/tools/</loc></url>
+  <url><loc>https://aviationweather.pro/tools/e6b-computer-online.html</loc></url>
   <url><loc>https://aviationweather.pro/tools/crosswind-calculator.html</loc></url>
   <url><loc>https://aviationweather.pro/tools/density-altitude-calculator.html</loc></url>
+  <url><loc>https://aviationweather.pro/tools/pressure-altitude-calculator.html</loc></url>
   <url><loc>https://aviationweather.pro/tools/winds-aloft.html</loc></url>
   <url><loc>https://aviationweather.pro/tools/pireps.html</loc></url>
   <url><loc>https://aviationweather.pro/tools/weight-and-balance.html</loc></url>
@@ -14,6 +16,15 @@
   <url><loc>https://aviationweather.pro/tools/weight-and-balance/cirrus-sr22.html</loc></url>
   <url><loc>https://aviationweather.pro/tools/weight-and-balance/piper-archer.html</loc></url>
   <url><loc>https://aviationweather.pro/tools/weight-and-balance/diamond-da40.html</loc></url>
+  <url><loc>https://aviationweather.pro/tools/pilot-apps.html</loc></url>
+  <url><loc>https://aviationweather.pro/tools/pilot-apps/flight-planning.html</loc></url>
+  <url><loc>https://aviationweather.pro/tools/pilot-apps/weather.html</loc></url>
+  <url><loc>https://aviationweather.pro/tools/pilot-apps/logbook.html</loc></url>
+  <url><loc>https://aviationweather.pro/tools/pilot-apps/e6b.html</loc></url>
+  <url><loc>https://aviationweather.pro/tools/pilot-apps/training.html</loc></url>
+  <url><loc>https://aviationweather.pro/tools/pilot-apps/android.html</loc></url>
+  <url><loc>https://aviationweather.pro/tools/pilot-apps/apple-watch.html</loc></url>
+  <url><loc>https://aviationweather.pro/tools/pilot-apps/free.html</loc></url>
   <url><loc>https://aviationweather.pro/blog/</loc></url>
   <url><loc>https://aviationweather.pro/blog/rcam.html</loc></url>
   <url><loc>https://aviationweather.pro/blog/how-to-calculate-pressure-altitude.html</loc></url>
@@ -23,6 +34,9 @@
   <url><loc>https://aviationweather.pro/blog/airline-pilot-apps.html</loc></url>
   <url><loc>https://aviationweather.pro/blog/tafs.html</loc></url>
   <url><loc>https://aviationweather.pro/blog/cloud-ceiling.html</loc></url>
+  <url><loc>https://aviationweather.pro/blog/weight-and-balance-sheet.html</loc></url>
+  <url><loc>https://aviationweather.pro/blog/mos-vs-taf.html</loc></url>
+  <url><loc>https://aviationweather.pro/blog/how-to-calculate-true-airspeed.html</loc></url>
   <url><loc>https://aviationweather.pro/support.html</loc></url>
   <url><loc>https://aviationweather.pro/privacy.html</loc></url>
   <url><loc>https://aviationweather.pro/terms.html</loc></url>

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to calculate true airspeed: formula and E6B</title>
+  <meta name="description" content="How to calculate true airspeed: the density formula, E6B inputs and the 2% per 1,000 ft rule, worked for one flight so you can see the error of each.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/blog/how-to-calculate-true-airspeed.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to calculate true airspeed: formula and E6B">
+  <meta property="og:description" content="TAS = CAS ÷ √σ worked for 110 kt at 8,000 ft, the E6B inputs, the 2% rule's error on a cold and a warm day, and Mach for jet speeds.">
+  <meta property="og:url" content="https://aviationweather.pro/blog/how-to-calculate-true-airspeed.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/blog/article.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="article">
+      <h1>How to calculate true airspeed</h1>
+      <p class="intro">To calculate true airspeed, divide calibrated airspeed by the square root of the density ratio: TAS = CAS ÷ √σ. 110 kt CAS at 8,000 ft pressure altitude and 0 °C is 124 kt true. True airspeed is your speed through the air around you.</p>
+
+      <h2>True airspeed formula</h2>
+      <p>The airspeed indicator reads dynamic pressure, which depends on how dense the air is. True airspeed (TAS) is calibrated airspeed (CAS) corrected for that density: σ is the density of the air you fly in divided by the density of standard air at sea level.</p>
+      <p class="notam">TAS = CAS ÷ √σ<br>σ = (P ÷ P₀) ÷ (T ÷ T₀)<br>P ÷ P₀ = (1 − 0.0019812 × PA ÷ 288.15)<sup>5.25588</sup></p>
+      <p>PA is <a href="/blog/how-to-calculate-pressure-altitude.html">pressure altitude</a> in feet, T is the outside air temperature in kelvin (°C + 273.15) and T₀ is 288.15 K, the standard sea level temperature.</p>
+      <p>Worked for 8,000 ft pressure altitude, 0 °C and 110 kt CAS:</p>
+      <p class="notam">P ÷ P₀ = 0.7428<br>T ÷ T₀ = 273.15 ÷ 288.15 = 0.9479<br>σ = 0.7428 ÷ 0.9479 = 0.7836<br>√σ = 0.8852<br>TAS = 110 ÷ 0.8852 = 124.3 kt</p>
+      <p>In <a href="/#features">Aviation Weather</a> for iPhone, pick a general aviation aircraft, open Tools → E6B → True Airspeed and type Altitude 8000, QNH 29.92, OAT 0 and CAS 110. The True airspeed line shows 124 kt, with the density altitude and the ISA deviation under it. Leave QNH empty and the altitude is read as pressure altitude; leave CAS empty and the aircraft's cruise IAS is used. In the browser, the free <a href="/tools/e6b-computer-online.html">E6B computer online</a> does the same sum and adds the pressure altitude.</p>
+
+      <section class="in-app">
+        <div>
+          <h2>Weather for both ends of your flight</h2>
+          <p>Aviation Weather for iPhone decodes METAR, TAF, SIGMET and PIREP for your departure, destination and the line between them, and checks runway wind against your own limits.</p>
+          <a class="btn btn-sign" href="/">See Aviation Weather</a>
+        </div>
+        <div class="phone"><img src="/img/route.webp" alt="Route screen in the Aviation Weather app" width="330" height="717" loading="lazy"></div>
+      </section>
+
+      <h2>What is true airspeed: IAS, CAS, TAS and ground speed</h2>
+      <p>The <a href="https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak">FAA Pilot's Handbook of Aeronautical Knowledge</a> (chapter 8, Flight Instruments) defines four speeds, each one a correction of the one before:</p>
+      <ul>
+        <li><b>Indicated airspeed (IAS)</b> is the reading on the airspeed indicator, with no correction at all. Takeoff, landing and stall speeds in the POH are IAS.</li>
+        <li><b>Calibrated airspeed (CAS)</b> is IAS corrected for installation and instrument error, from the airspeed calibration chart. The error is largest at low speed; in cruise IAS and CAS are about the same.</li>
+        <li><b>True airspeed (TAS)</b> is CAS corrected for altitude and nonstandard temperature. It is the speed used for flight planning and filed in the flight plan.</li>
+        <li><b>Ground speed (GS)</b> is TAS corrected for wind: lower with a headwind, higher with a tailwind.</li>
+      </ul>
+      <p>For the same CAS, TAS grows with altitude, because thinner air has to pass faster to push the same pressure into the pitot tube. Warm air is thinner too, so a hot day raises TAS at the same altitude.</p>
+
+      <h2>How to calculate true airspeed on an E6B</h2>
+      <p>The handbook calls a flight computer the most accurate method: the airspeed correction scale corrects CAS for temperature and pressure. An electronic computer takes the same three numbers and prints TAS. Either way you need:</p>
+      <ol>
+        <li><b>Pressure altitude.</b> Set 29.92 on the altimeter and read it, or work it out from the altimeter setting.</li>
+        <li><b>Outside air temperature at your cruising altitude</b>, not at the field. Before the flight it comes from the <a href="/tools/winds-aloft.html">winds aloft forecast</a>; in flight, from the OAT gauge.</li>
+        <li><b>Calibrated airspeed.</b> Convert the planned IAS with the airspeed calibration table in the POH.</li>
+        <li><b>The answer.</b> On the computer's airspeed correction scale, set the temperature against the pressure altitude and read TAS opposite CAS.</li>
+      </ol>
+      <p>For 8,000 ft, 0 °C and 110 kt the flight computer solves the same formula and lands on about 124 kt.</p>
+
+      <h2>Rule of thumb: 2% per 1,000 feet</h2>
+      <p>The handbook's second method gives an approximate TAS: add 2% of CAS for each 1,000 ft of altitude.</p>
+      <p class="notam">TAS ≈ 110 × (1 + 0.02 × 8) = 127.6 kt</p>
+      <p>That is 128 kt against 124 kt from the formula: 3 kt fast at 0 °C.</p>
+      <p>Now make it a warm day at the same altitude, 20 °C. The density altitude rises from 8,110 ft to 10,370 ft and the formula gives 128.7 kt, while the rule still says 127.6 kt: 1 kt slow. The error changes sign because the rule only knows the altitude and never sees the temperature.</p>
+      <p>Use the rule to check a number in your head. For the flight plan, fuel and the wind triangle, use the formula or a computer.</p>
+
+      <h2>True airspeed by method: one flight, two days</h2>
+      <div class="scroll-x">
+      <table>
+        <thead>
+          <tr><th>Method</th><th>8,000 ft, 0 °C</th><th>8,000 ft, 20 °C</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Density formula (E6B, electronic computer, Aviation Weather app)</td><td>124 kt</td><td>129 kt</td></tr>
+          <tr><td>2% per 1,000 ft rule</td><td>128 kt</td><td>128 kt</td></tr>
+          <tr><td>Rule error</td><td>+3 kt</td><td>−1 kt</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>All rows start from 110 kt CAS and 8,000 ft pressure altitude.</p>
+
+      <h2>Convert IAS to TAS at jet speeds: Mach</h2>
+      <p>TAS = CAS ÷ √σ treats air as incompressible. At higher speed and altitude the air compresses in the pitot tube and the simple formula overstates TAS. At 200 kt CAS and 10,000 ft in standard air the error is about 1 kt; at 250 kt CAS, 24,000 ft and −33 °C the formula gives 367 kt against 357 kt from the compressible solution.</p>
+      <p>Airline crews start from the Mach number instead, since the speed of sound depends only on temperature:</p>
+      <p class="notam">TAS = Mach × 38.967 × √(OAT in K)</p>
+      <p>At FL350 in standard air the temperature is −54.3 °C, or 218.8 K. M0.78 there is 0.78 × 38.967 × 14.79 = 450 kt. The matching CAS is about 264 kt, and the incompressible formula would turn it into 475 kt, 25 kt too fast.</p>
+      <p>The app and the online E6B both solve compressible flow, so their answer holds at turboprop and jet speeds too. In the app, the True Airspeed tool belongs to the general aviation E6B; an airline aircraft hides it.</p>
+
+      <section class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">FAQ</h2>
+        <details>
+          <summary>How much does true airspeed increase per 1,000 feet?</summary>
+          <p>About 1.5% in standard air below 10,000 ft, less than the 2% of the rule of thumb. At standard temperature, 110 kt CAS is 112 kt true at 1,000 ft, 117 kt at 4,000 ft and 124 kt at 8,000 ft. Warmer air adds to that, colder air takes away.</p>
+        </details>
+        <details>
+          <summary>Is true airspeed the same as ground speed?</summary>
+          <p>Only in calm air. Ground speed is TAS plus the tailwind component or minus the headwind component, and a crosswind lowers it slightly as you crab into it. The wind triangle in the <a href="/tools/e6b-computer-online.html">E6B computer online</a> turns TAS, course and wind into heading and ground speed.</p>
+        </details>
+        <details>
+          <summary>Which temperature do you use for true airspeed?</summary>
+          <p>The outside air temperature at the altitude you fly, never the field temperature. At 8,000 ft, 20 °C instead of 0 °C turns 124.3 kt into 128.7 kt: 20 degrees of error is worth 4 kt. To see how temperature moves density altitude on the ground, use the <a href="/tools/density-altitude-calculator.html">density altitude calculator</a>.</p>
+        </details>
+      </section>
+
+      <h2>Free tools for the same flight</h2>
+      <div class="tool-cards">
+        <a class="tool-card" href="/tools/e6b-computer-online.html"><b>E6B computer online</b> Wind correction, ground speed, leg time, fuel with reserve and true airspeed in the browser.</a>
+        <a class="tool-card" href="/tools/density-altitude-calculator.html"><b>Density altitude calculator</b> Density altitude from elevation, altimeter setting, temperature and dew point, or from an airport's last METAR.</a>
+        <a class="tool-card" href="/tools/winds-aloft.html"><b>Winds aloft forecast</b> Wind and temperature from 3,000 ft to FL300 over any airport.</a>
+      </div>
+    </article>
+
+    <section class="download" id="download" aria-labelledby="download-title">
+      <div class="wrap download-row">
+        <img src="/img/icon.webp" alt="" width="96" height="96">
+        <div>
+          <h2 id="download-title">Check the weather before you check the oil.</h2>
+          <p>Aviation Weather is on the App Store for iPhone. METAR and TAF are free.</p>
+        </div>
+        <a class="btn btn-sign" href="https://apps.apple.com/app/id6832997655">Download on the App Store</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

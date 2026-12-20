@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E6B Computer Online: Free Flight Computer for Pilots</title>
+  <meta name="description" content="Free E6B computer online: wind correction, ground speed, leg time, fuel with reserve, true airspeed, density altitude, crosswind and unit conversions.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/e6b-computer-online.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="E6B computer online">
+  <meta property="og:description" content="Heading and ground speed from the wind triangle, then leg time, fuel with reserve, true airspeed, crosswind and unit conversions.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/e6b-computer-online.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/e6b-computer-online.css">
+  <link rel="modulepreload" href="/tools/atmosphere.js">
+  <script type="module" src="/tools/e6b-computer-online.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="tool-head">
+      <div class="wrap">
+        <h1>E6B computer online</h1>
+        <p class="lede">Type your numbers for heading and ground speed, then carry them into leg time and fuel.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="tool e6b">
+        <div class="tabs" id="tabs" role="tablist" aria-label="E6B function">
+          <button type="button" role="tab" id="tab-wind" aria-controls="panel-wind" aria-selected="true">Wind</button>
+          <button type="button" role="tab" id="tab-time" aria-controls="panel-time" aria-selected="false" tabindex="-1">Time and distance</button>
+          <button type="button" role="tab" id="tab-fuel" aria-controls="panel-fuel" aria-selected="false" tabindex="-1">Fuel</button>
+          <button type="button" role="tab" id="tab-airspeed" aria-controls="panel-airspeed" aria-selected="false" tabindex="-1">Airspeed</button>
+          <button type="button" role="tab" id="tab-crosswind" aria-controls="panel-crosswind" aria-selected="false" tabindex="-1">Crosswind</button>
+          <button type="button" role="tab" id="tab-convert" aria-controls="panel-convert" aria-selected="false" tabindex="-1">Convert</button>
+        </div>
+        <div id="panel-wind" role="tabpanel" aria-labelledby="tab-wind">
+          <div class="inputs">
+            <div>
+              <label for="course">True course, °</label>
+              <input id="course" type="number" step="any" min="0" max="360" value="080" autocomplete="off" aria-describedby="wind-problem">
+            </div>
+            <div>
+              <label for="tas">True airspeed, kt</label>
+              <input id="tas" type="number" step="any" min="30" max="500" value="117" autocomplete="off" aria-describedby="wind-problem">
+            </div>
+            <div>
+              <label for="from">Wind from, ° true</label>
+              <input id="from" type="number" step="any" min="0" max="360" value="130" autocomplete="off" aria-describedby="wind-problem">
+            </div>
+            <div>
+              <label for="speed">Wind speed, kt</label>
+              <input id="speed" type="number" step="any" min="0" max="250" value="18" autocomplete="off" aria-describedby="wind-problem">
+            </div>
+            <div class="pair">
+              <label for="variation">Variation, °</label>
+              <input id="variation" type="number" step="any" min="0" max="180" value="10" autocomplete="off" aria-describedby="wind-problem">
+              <select id="side" aria-label="Side of the variation"><option selected>W</option><option>E</option></select>
+            </div>
+          </div>
+          <p class="problem" id="wind-problem" role="status"></p>
+          <div class="result triangle">
+            <figure>
+              <svg viewBox="-120 -120 240 240" width="240" height="240" aria-hidden="true">
+                <circle r="112"/>
+                <path class="ticks-30" d="M53.5 -92.7L56.0 -97.0M92.7 -53.5L97.0 -56.0M107.0 -0.0L112.0 -0.0M92.7 53.5L97.0 56.0M53.5 92.7L56.0 97.0M0.0 107.0L0.0 112.0M-53.5 92.7L-56.0 97.0M-92.7 53.5L-97.0 56.0M-107.0 0.0L-112.0 0.0M-92.7 -53.5L-97.0 -56.0M-53.5 -92.7L-56.0 -97.0"/>
+                <text y="-94" text-anchor="middle">N</text>
+                <path class="line of-heading" id="line-heading" d="M-83.0 12.9L83.0 3.5M73.1 -1.2L83.0 3.5L73.7 9.3"/>
+                <path class="line of-course" id="line-course" d="M-83.0 12.9L63.4 -12.9M53.0 -16.4L63.4 -12.9L54.8 -6.0"/>
+                <path class="line of-wind" id="line-wind" d="M83.0 3.5L63.4 -12.9M67.4 -2.7L63.4 -12.9L74.2 -10.7"/>
+              </svg>
+              <figcaption><span class="of-heading">Heading</span> <span class="of-course">Course</span> <span class="of-wind">Wind</span></figcaption>
+            </figure>
+            <div>
+              <div class="numbers" aria-live="polite" aria-atomic="true">
+                <div>
+                  <p class="name">Heading</p>
+                  <p class="big" id="heading">097°</p>
+                  <p id="heading-note">magnetic (087° true)</p>
+                </div>
+                <div>
+                  <p class="name">Wind correction</p>
+                  <p class="big" id="correction">7° right</p>
+                </div>
+                <div>
+                  <p class="name">Ground speed</p>
+                  <p class="big" id="gs">105 kt</p>
+                </div>
+              </div>
+              <button class="btn btn-sign" id="use-gs" type="button" value="105">Use 105 kt for leg time</button>
+            </div>
+          </div>
+        </div>
+        <div id="panel-time" role="tabpanel" aria-labelledby="tab-time" hidden>
+          <div class="inputs">
+            <div class="wide">
+              <p class="label" id="find-label">Find</p>
+              <div class="choice" id="find" role="group" aria-labelledby="find-label">
+                <button type="button" value="time" aria-pressed="true">Time</button>
+                <button type="button" value="ground-speed" aria-pressed="false">Speed</button>
+                <button type="button" value="distance" aria-pressed="false">Distance</button>
+              </div>
+            </div>
+            <div>
+              <label for="distance">Distance, nm</label>
+              <input id="distance" type="number" step="any" min="0.1" max="9999" value="85" autocomplete="off" aria-describedby="time-problem">
+            </div>
+            <div>
+              <label for="ground-speed">Ground speed, kt</label>
+              <input id="ground-speed" type="number" step="any" min="1" max="999" value="105" autocomplete="off" aria-describedby="time-problem">
+            </div>
+            <div hidden>
+              <label for="time">Time, h:mm</label>
+              <input id="time" type="text" inputmode="numeric" maxlength="6" value="0:49" autocomplete="off" aria-describedby="time-problem">
+            </div>
+          </div>
+          <p class="problem" id="time-problem" role="status"></p>
+          <div class="result">
+            <div class="numbers" aria-live="polite" aria-atomic="true">
+              <div>
+                <p class="name" id="found-name">Time</p>
+                <p class="big" id="found">0:49</p>
+              </div>
+            </div>
+            <button class="btn btn-sign" id="use-time" type="button" value="0:49">Use 0:49 for fuel</button>
+          </div>
+        </div>
+        <div id="panel-fuel" role="tabpanel" aria-labelledby="tab-fuel" hidden>
+          <div class="inputs">
+            <div>
+              <label for="fuel-time">Flight time, h:mm</label>
+              <input id="fuel-time" type="text" inputmode="numeric" maxlength="6" value="0:49" autocomplete="off" aria-describedby="fuel-problem">
+            </div>
+            <div>
+              <label for="flow">Fuel flow, gal/h</label>
+              <input id="flow" type="number" step="any" min="0.1" max="9999" value="9" autocomplete="off" aria-describedby="fuel-problem">
+            </div>
+            <div>
+              <label for="taxi">Taxi and climb, gal</label>
+              <input id="taxi" type="number" step="any" min="0" max="99999" value="1.5" autocomplete="off" aria-describedby="fuel-problem">
+            </div>
+            <div>
+              <label for="reserve">Reserve</label>
+              <select id="reserve"><option value="30">30 min</option><option value="45" selected>45 min</option><option value="60">60 min</option></select>
+            </div>
+            <div>
+              <label for="on-board">Fuel on board, gal</label>
+              <input id="on-board" type="number" step="any" min="0.1" max="99999" value="40" autocomplete="off" aria-describedby="fuel-problem">
+            </div>
+          </div>
+          <p class="problem" id="fuel-problem" role="status"></p>
+          <div class="result">
+            <div class="numbers" aria-live="polite" aria-atomic="true">
+              <div>
+                <p class="name">Trip fuel</p>
+                <p class="big" id="trip">7.4 gal</p>
+              </div>
+              <div>
+                <p class="name">Fuel needed</p>
+                <p class="big" id="needed">15.7 gal</p>
+                <p id="spare">24.3 gal spare</p>
+              </div>
+              <div>
+                <p class="name">Endurance</p>
+                <p class="big" id="endurance">4:26</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="panel-airspeed" role="tabpanel" aria-labelledby="tab-airspeed" hidden>
+          <div class="inputs">
+            <div>
+              <label for="altitude">Altitude, ft</label>
+              <input id="altitude" type="number" step="any" min="-1500" max="30000" value="6500" autocomplete="off" aria-describedby="airspeed-problem">
+            </div>
+            <div>
+              <label for="altimeter">Altimeter, inHg or hPa</label>
+              <input id="altimeter" type="number" step="any" min="25" max="1100" value="30.10" autocomplete="off" aria-describedby="airspeed-problem">
+            </div>
+            <div>
+              <label for="temperature">Outside air temp, °C</label>
+              <input id="temperature" type="number" step="any" min="-100" max="60" value="10" autocomplete="off" aria-describedby="airspeed-problem">
+            </div>
+            <div>
+              <label for="cas">Calibrated airspeed, kt</label>
+              <input id="cas" type="number" step="any" min="30" max="400" value="105" autocomplete="off" aria-describedby="airspeed-problem">
+            </div>
+          </div>
+          <p class="problem" id="airspeed-problem" role="status"></p>
+          <div class="result">
+            <div class="numbers" aria-live="polite" aria-atomic="true">
+              <div>
+                <p class="name">True airspeed</p>
+                <p class="big" id="tas-found">117 kt</p>
+              </div>
+              <div>
+                <p class="name">Density altitude</p>
+                <p class="big" id="da">7,220 ft</p>
+              </div>
+              <div>
+                <p class="name">Pressure altitude</p>
+                <p class="big" id="pa">6,340 ft</p>
+              </div>
+            </div>
+            <button class="btn btn-sign" id="use-tas" type="button" value="117">Use 117 kt in the wind triangle</button>
+          </div>
+        </div>
+        <div id="panel-crosswind" role="tabpanel" aria-labelledby="tab-crosswind" hidden>
+          <div class="inputs">
+            <div>
+              <label for="runway">Runway or heading</label>
+              <input id="runway" type="text" maxlength="3" value="270" autocapitalize="characters" spellcheck="false" autocomplete="off" aria-describedby="crosswind-problem">
+            </div>
+            <div>
+              <label for="runway-from">Wind from, ° magnetic</label>
+              <input id="runway-from" type="number" step="any" min="0" max="360" value="320" autocomplete="off" aria-describedby="crosswind-problem">
+            </div>
+            <div>
+              <label for="runway-speed">Wind speed, kt</label>
+              <input id="runway-speed" type="number" step="any" min="0" max="250" value="12" autocomplete="off" aria-describedby="crosswind-problem">
+            </div>
+          </div>
+          <p class="problem" id="crosswind-problem" role="status"></p>
+          <div class="result">
+            <div class="numbers" aria-live="polite" aria-atomic="true">
+              <div>
+                <p class="name">Crosswind</p>
+                <p class="big" id="cross">9.2 kt</p>
+                <p id="cross-note">from the right</p>
+              </div>
+              <div>
+                <p class="name" id="head-name">Headwind</p>
+                <p class="big" id="head">7.7 kt</p>
+              </div>
+            </div>
+            <a class="btn btn-ghost" href="/tools/crosswind-calculator.html">Gusts and real runways</a>
+          </div>
+        </div>
+        <div id="panel-convert" role="tabpanel" aria-labelledby="tab-convert" hidden>
+          <div class="inputs">
+            <div>
+              <label for="value">Amount</label>
+              <input id="value" type="number" step="any" value="40" autocomplete="off" aria-describedby="convert-problem">
+            </div>
+            <div>
+              <label for="unit">Convert from</label>
+              <select id="unit">
+                <optgroup label="100LL, 6.0 lb/gal"><option value="avgas gal" selected>US gallons of 100LL</option><option value="avgas L">Liters of 100LL</option><option value="avgas lb">Pounds of 100LL</option><option value="avgas kg">Kilograms of 100LL</option></optgroup>
+                <optgroup label="Jet A, 6.7 lb/gal"><option value="jet gal">US gallons of Jet A</option><option value="jet L">Liters of Jet A</option><option value="jet lb">Pounds of Jet A</option><option value="jet kg">Kilograms of Jet A</option></optgroup>
+                <optgroup label="Distance"><option value="distance nm">Nautical miles, nm</option><option value="distance sm">Statute miles, sm</option><option value="distance km">Kilometers, km</option></optgroup>
+                <optgroup label="Height"><option value="height ft">Feet, ft</option><option value="height m">Meters, m</option></optgroup>
+                <optgroup label="Speed"><option value="speed kt">Knots, kt</option><option value="speed mph">Miles per hour, mph</option><option value="speed km/h">Kilometers per hour, km/h</option></optgroup>
+                <optgroup label="Temperature"><option value="temperature °C">Celsius, °C</option><option value="temperature °F">Fahrenheit, °F</option></optgroup>
+                <optgroup label="Pressure"><option value="pressure inHg">Inches of mercury, inHg</option><option value="pressure hPa">Hectopascals, hPa</option></optgroup>
+              </select>
+            </div>
+          </div>
+          <p class="problem" id="convert-problem" role="status"></p>
+          <div class="result">
+            <div class="numbers" id="converted" aria-live="polite" aria-atomic="true">
+              <div>
+                <p class="name">Liters</p>
+                <p class="big">151.4 L</p>
+              </div>
+              <div>
+                <p class="name">Pounds</p>
+                <p class="big">240 lb</p>
+              </div>
+              <div>
+                <p class="name">Kilograms</p>
+                <p class="big">108.9 kg</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <noscript><p class="problem">The flight computer needs JavaScript to change these numbers.</p></noscript>
+      </div>
+
+      <div class="prose">
+        <section class="in-app">
+          <div>
+            <h2>The same E6B on your iPhone</h2>
+            <p>Aviation Weather decodes the METAR and TAF for your departure and destination. Pick a general aviation aircraft and its E6B is free too: wind correction, time, speed and distance, fuel, true airspeed, density altitude and wind components.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/e6b.webp" alt="Tools in the Aviation Weather app: logbook, weight and balance, true airspeed, wind correction, time, speed and distance, fuel, density altitude, wind components" width="330" height="717" loading="lazy"></div>
+        </section>
+
+        <section class="steps">
+          <h2>How to use an E6B flight computer</h2>
+          <p>Work the leg in this order, because each answer goes into the next step. The numbers are the ones the calculator opens with.</p>
+          <ol>
+            <li><b>True airspeed.</b> TAS = calibrated airspeed ÷ √(air density ÷ sea level density). At 6,500 ft with 30.10 set and 10 °C outside, 105 kt calibrated is 117 kt true. Use the temperature at your cruising altitude, not the one at the field. The altimeter part is worked through in <a href="/blog/how-to-calculate-pressure-altitude.html">how to calculate pressure altitude</a>.</li>
+            <li><b>Wind correction and ground speed.</b> The sine of the correction angle = wind speed × sin(wind angle) ÷ TAS. Ground speed = TAS × cos(correction) − wind speed × cos(wind angle). On a course of 080° with the wind from 130° at 18 kt, the angle is 50°. You hold 7° to the right, fly 087° true and make 105 kt. Add a west variation or subtract an east one: 10° W makes the heading 097° magnetic. Take the wind at your altitude from the <a href="/tools/winds-aloft.html">winds aloft forecast</a>.</li>
+            <li><b>Leg time.</b> Time = distance ÷ ground speed × 60. For 85 nm at 105 kt that is 49 minutes.</li>
+            <li><b>Fuel.</b> Trip fuel = fuel flow × minutes ÷ 60. At 9 gal/h, 49 minutes takes 7.4 gal. Add 1.5 gal for taxi and climb and 6.8 gal for a 45 minute reserve, and you need 15.7 gal.</li>
+          </ol>
+          <p>Work fuel from ground speed, never from airspeed: a headwind makes the leg longer and burns more. Take the fuel flow and the taxi and climb fuel from the POH of your own airplane.</p>
+          <p>For takeoff performance at the field, use the <a href="/tools/density-altitude-calculator.html">density altitude calculator</a>. It reads the last METAR and counts humidity.</p>
+        </section>
+      </div>
+    </div>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <h2 id="faq-title">E6B questions</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Is E6B wind direction true or magnetic?</summary>
+            <p>True, for the wind triangle: the course you measure on the chart is true, and so is the wind in a winds aloft forecast, a METAR or a TAF. The ATIS and the tower give a magnetic wind. Runway numbers are magnetic too, so that is the wind to use for a crosswind.</p>
+          </details>
+          <details>
+            <summary>Do pilots still use E6B flight computers?</summary>
+            <p>Yes, for training and for filling in a navigation log. An electronic E6B does the same wind, time and fuel math as the slide rule.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="wrap">
+        <h2 id="related-title">More free tools</h2>
+        <div class="tool-cards">
+          <a class="tool-card" href="/tools/crosswind-calculator.html"><b>Crosswind calculator</b> Crosswind and headwind with gusts and your own limit, or every runway of an airport in the last METAR.</a>
+          <a class="tool-card" href="/tools/density-altitude-calculator.html"><b>Density altitude calculator</b> Pressure altitude, ISA deviation and density altitude from elevation, altimeter and temperature, or the last METAR.</a>
+          <a class="tool-card" href="/tools/winds-aloft.html"><b>Winds aloft forecast</b> Wind and temperature from 3,000 ft to FL300 over any airport.</a>
+          <a class="tool-card" href="/tools/weight-and-balance.html"><b>Weight and balance calculator</b> Zero fuel, takeoff and landing weight and CG against the envelope, for any aircraft.</a>
+        </div>
+        <a class="btn btn-ghost" href="/tools/">All free tools</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,66 @@
+/* Pilot apps table, on top of home.css and tool.css. */
+.pa-sprite { position: absolute; }
+
+/* The filters keep their place until the script turns them on, so the table does not jump. */
+.pa-filters { display: grid; gap: 12px; }
+.pa-filters[hidden] { display: grid; visibility: hidden; }
+.pa-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.pa-chips button { min-height: 44px; padding: 0 16px; font-size: 16px; font-weight: 600; background: var(--night); border: 1px solid #4a6078; border-radius: 10px; }
+.pa-chips button:hover { border-color: var(--text); }
+.pa-chips [aria-pressed="true"], .pa-chips [aria-pressed="true"]:hover { background: var(--sign); border-color: var(--sign); color: var(--ink); }
+.pa-count { display: flex; align-items: center; gap: 16px; min-height: 44px; margin-top: 8px; color: var(--muted); font-size: 16px; }
+.pa-clear { min-height: 44px; padding: 0; font-size: 16px; text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; }
+.pa-empty { padding: 24px 0 8px; border-top: 1px solid var(--line); }
+
+.pa-table { width: 100%; border-collapse: collapse; font-size: 17px; line-height: 1.35; }
+.pa-table th, .pa-table td { padding: 12px 20px 12px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: middle; }
+.pa-table th:last-child, .pa-table td:last-child { padding-right: 0; }
+.pa-table thead th { padding-top: 4px; border: 0; font-size: 15px; font-weight: 400; color: var(--muted); }
+.pa-table tbody th { width: 27%; font-weight: 600; }
+.pa-table tr[hidden] { display: none; }
+.pa-table th a { display: flex; align-items: center; gap: 12px; min-height: 32px; text-decoration: none; }
+.pa-table th a:hover span:last-child { text-decoration: underline; text-underline-offset: 3px; }
+.pa-table img, .pa-letter { flex: none; width: 24px; height: 24px; border-radius: 6px; }
+.pa-table img { background: #eef3f9; }
+.pa-letter { display: grid; place-items: center; font-size: 14px; background: #33475f; }
+.pa-cat span { display: inline-block; padding: 3px 9px; font-size: 14px; white-space: nowrap; color: #c3d0de; background: var(--night); border-radius: 6px; }
+.pa-os { white-space: nowrap; }
+.pa-os span { display: inline-block; margin-right: 6px; vertical-align: middle; }
+.pa-os svg { display: block; width: 21px; height: 21px; fill: none; stroke: #c3d0de; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.pa-price { width: 17%; }
+.pa-price b { display: block; font-weight: 600; }
+.pa-price span { font-size: 15px; color: var(--muted); }
+.pa-best { width: 27%; color: #c3d0de; }
+
+.prose { padding-bottom: 72px; }
+.related { padding-top: 72px; border-top: 1px solid var(--line); }
+.pa-splits { width: 100%; margin: 20px 0 56px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.pa-splits th, .pa-splits td { padding: 11px 16px 11px 0; border-top: 1px solid var(--line); text-align: left; }
+.pa-splits thead th { border: 0; font-size: 15px; font-weight: 400; color: var(--muted); vertical-align: bottom; }
+.pa-splits a { color: var(--sign); font-weight: 600; }
+.related .tool-list { margin: 0 0 56px; }
+
+@media (min-width: 861px) {
+  .pa-filters { grid-template-columns: minmax(220px, 1fr) auto; }
+  .pa-chips + .pa-chips { grid-column: 1 / -1; }
+}
+
+/* Each row becomes a card: name and price, what it is best for, then category and platforms. */
+@media (max-width: 860px) {
+  .pa-table, .pa-table tbody { display: block; }
+  .pa-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .pa-table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; padding: 16px 0; border-top: 1px solid var(--line); }
+  .pa-table tbody th, .pa-table tbody td { width: auto; padding: 0; border: 0; }
+  .pa-table .pa-price { grid-area: 1 / 2; max-width: 9.5em; text-align: right; align-self: start; }
+  .pa-price span { display: block; font-size: 14px; }
+  .pa-best { grid-area: 2 / 1 / auto / -1; }
+  .pa-cat { grid-area: 3 / 1; }
+  .pa-os { grid-area: 3 / 2; justify-self: end; }
+  .pa-os span { margin: 0 0 0 6px; }
+}
+@media (max-width: 700px) {
+  .pa-chips button { padding: 0 12px; font-size: 15px; }
+  .pa-splits { font-size: 16px; }
+  .pa-splits th, .pa-splits td { padding-right: 8px; }
+  .pa-splits thead th { font-size: 13px; line-height: 1.3; }
+}

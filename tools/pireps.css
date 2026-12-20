@@ -77,9 +77,6 @@
 .after .in-app p { margin-top: 14px; color: #c3d0de; }
 .after .phone { width: 240px; }
 .faq details p code { font-family: var(--mono); font-size: 0.86em; color: var(--text); overflow-wrap: anywhere; }
-.related { padding: 0 0 72px; }
-.related h2 { font-size: clamp(27px, 3vw, 36px); }
-.related .btn { margin-top: 24px; }
 
 @media (max-width: 900px) {
   .controls { grid-template-columns: auto 1fr; }
