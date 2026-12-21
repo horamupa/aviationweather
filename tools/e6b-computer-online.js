@@ -1,14 +1,11 @@
 // E6B flight computer: wind triangle, time and distance, fuel, true airspeed, runway wind and unit conversions, all from the numbers typed.
 
-import {
-  altimeterHPa, densityAltitudeFt, nearest10, pressureAltitudeFt, pressureRatio, QNH_HPA, SEA_LEVEL_K, TEMPERATURE_C, thousands, upTo10,
-} from "./atmosphere.js";
+import { trueAirspeed } from "./airspeed.js";
+import { altimeterHPa, QNH_HPA, TEMPERATURE_C, thousands } from "./atmosphere.js";
 
 // MARK: Math, the same rules as the app's PilotCore (WindTriangle, CruiseSpeed, FuelReserve) and its E6B screens
 
 const RAD = Math.PI / 180;
-/// Speed of sound at the ISA sea level, kt.
-const SEA_LEVEL_SOUND_KT = 661.4786;
 
 /// To the next or the previous multiple of 1/`parts`, past floating point noise.
 const up = (value, parts = 1) => Math.ceil(value * parts - 1e-9) / parts + 0;
@@ -59,18 +56,6 @@ export function fuelPlan({ minutes, flow, taxi, reserve, onBoard }) {
   const needed = trip + up(taxi, 10) + up(flow * reserve / 60, 10);
   const tanks = down(onBoard, 10);
   return { trip, needed, spare: down(tanks - needed, 10), endurance: down(tanks / flow * 60) };
-}
-
-/// Subsonic compressible flow from calibrated airspeed, with the density and pressure altitude of the same air.
-export function trueAirspeed({ altitude, altimeter, temperature, cas }) {
-  const pa = pressureAltitudeFt(altitude, altimeterHPa(altimeter));
-  const impact = (1 + 0.2 * (cas / SEA_LEVEL_SOUND_KT) ** 2) ** 3.5 - 1;
-  const mach = Math.sqrt(5 * ((impact / pressureRatio(pa) + 1) ** (2 / 7) - 1));
-  return {
-    tas: Math.round(mach * SEA_LEVEL_SOUND_KT * Math.sqrt((temperature + 273.15) / SEA_LEVEL_K)),
-    densityAltitude: upTo10(densityAltitudeFt(pa, temperature)),
-    pressureAltitude: nearest10(pa),
-  };
 }
 
 /// Magnetic heading of a runway "27" or "17L", or of three digits "268". `null` when empty, NaN for anything else.

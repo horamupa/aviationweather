@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>True Airspeed Calculator: CAS to TAS and TAS to CAS</title>
+  <meta name="description" content="True airspeed calculator: TAS and density altitude from calibrated airspeed, altitude, altimeter setting and temperature, or the CAS for a target TAS.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/true-airspeed-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="True airspeed calculator">
+  <meta property="og:description" content="TAS and density altitude from calibrated airspeed, altitude, altimeter setting and temperature, or the calibrated airspeed for a true airspeed.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/true-airspeed-calculator.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/true-airspeed-calculator.css">
+  <link rel="modulepreload" href="/tools/atmosphere.js">
+  <link rel="modulepreload" href="/tools/airspeed.js">
+  <script type="module" src="/tools/true-airspeed-calculator.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="tool-head">
+      <div class="wrap">
+        <h1>True airspeed calculator</h1>
+        <p class="lede">Type the altitude, altimeter setting, outside air temperature at that altitude and calibrated airspeed, or switch to find the CAS for a true airspeed.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="tool">
+        <div class="finds">
+          <p class="label" id="find-label">Find</p>
+          <div class="choice" id="find" role="group" aria-labelledby="find-label">
+            <button type="button" value="tas" aria-pressed="true">True airspeed</button>
+            <button type="button" value="cas" aria-pressed="false">Calibrated airspeed</button>
+          </div>
+        </div>
+        <div class="inputs">
+          <div>
+            <label for="altitude">Altitude, ft</label>
+            <input id="altitude" type="number" step="any" min="-1500" max="30000" value="8000" autocomplete="off" aria-describedby="problem">
+          </div>
+          <div>
+            <label for="altimeter">Altimeter, inHg or hPa</label>
+            <input id="altimeter" type="number" inputmode="decimal" step="any" min="25" max="1100" value="29.92" autocomplete="off" aria-describedby="problem">
+          </div>
+          <div>
+            <label for="temperature">Outside air temp at altitude, °C</label>
+            <input id="temperature" type="number" inputmode="decimal" step="any" min="-100" max="60" value="0" autocomplete="off" aria-describedby="problem">
+          </div>
+          <div>
+            <label for="speed" id="speed-label">Calibrated airspeed, kt</label>
+            <input id="speed" type="number" step="any" min="30" max="400" value="110" autocomplete="off" aria-describedby="problem">
+          </div>
+        </div>
+
+        <p class="problem" id="problem" role="status"></p>
+        <div class="result" id="result">
+          <div class="numbers" aria-live="polite" aria-atomic="true">
+            <div>
+              <p class="name" id="found-name">True airspeed</p>
+              <p class="big" id="found">124 kt</p>
+            </div>
+            <div>
+              <p class="name">Density altitude</p>
+              <p class="big" id="da">8,110 ft</p>
+            </div>
+            <div>
+              <p class="name">ISA deviation</p>
+              <p class="big" id="isa">+1 °C</p>
+            </div>
+            <noscript><p>The calculator needs JavaScript to change these numbers.</p></noscript>
+          </div>
+        </div>
+      </div>
+
+      <div class="prose">
+        <section class="in-app">
+          <div>
+            <h2>True airspeed in the app's free E6B</h2>
+            <p>Aviation Weather for iPhone decodes the METAR and TAF for your departure and destination. Its free E6B for general aviation aircraft has a True Airspeed tool with the same altitude, QNH, temperature and airspeed inputs.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/e6b.webp" alt="Tools in the Aviation Weather app: logbook, weight and balance, true airspeed, wind correction, time, speed and distance, fuel, density altitude, wind components" width="330" height="717" loading="lazy"></div>
+        </section>
+
+        <section>
+          <h2>How to calculate true airspeed</h2>
+          <p class="notam">TAS = CAS ÷ √σ, σ = (P ÷ P₀) ÷ (T ÷ T₀)</p>
+          <p>True airspeed is calibrated airspeed corrected for the density of the air: σ is the density at your pressure altitude and temperature divided by standard sea level density. The calculator solves compressible flow, so its answer also holds at turboprop and jet speeds, where the simple formula reads too fast. The formula worked step by step, the E6B method and the 2% rule of thumb are in <a href="/blog/how-to-calculate-true-airspeed.html">how to calculate true airspeed</a>.</p>
+        </section>
+      </div>
+    </div>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <h2 id="faq-title">True airspeed questions</h2>
+        <div class="faq-list">
+          <details>
+            <summary>How much does true airspeed increase per 1,000 feet?</summary>
+            <p>The rule of thumb says 2% of CAS. In standard air below 10,000 ft it is closer to 1.5%, and warm air adds more. At 8,000 ft and 0 °C the rule turns 110 kt CAS into 128 kt; the formula gives 124 kt.</p>
+          </details>
+          <details>
+            <summary>Can I use indicated airspeed instead of calibrated?</summary>
+            <p>In cruise, yes: IAS and CAS are about the same there. The installation error is largest at low speed, so for climb or approach speeds convert IAS to CAS with the airspeed calibration table in your POH first.</p>
+          </details>
+          <details>
+            <summary>Which temperature do I use for true airspeed?</summary>
+            <p>The outside air temperature at the altitude you fly, not at the airport. Before the flight take it from the <a href="/tools/winds-aloft.html">winds aloft forecast</a>; in flight, read the OAT gauge. At 8,000 ft, 20 °C instead of 0 °C turns 124 kt into 129 kt.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="wrap">
+        <h2 id="related-title">More free tools</h2>
+        <div class="tool-cards">
+          <a class="tool-card" href="/tools/e6b-computer-online.html"><b>E6B computer online</b> Wind correction, ground speed, leg time, fuel with reserve and true airspeed in the browser.</a>
+          <a class="tool-card" href="/tools/density-altitude-calculator.html"><b>Density altitude calculator</b> Pressure altitude, ISA deviation and density altitude from elevation, altimeter and temperature, or the last METAR.</a>
+          <a class="tool-card" href="/tools/pressure-altitude-calculator.html"><b>Pressure altitude calculator</b> Pressure altitude from field elevation or indicated altitude and the altimeter setting, or the last METAR.</a>
+          <a class="tool-card" href="/tools/winds-aloft.html"><b>Winds aloft forecast</b> Wind and temperature from 3,000 ft to FL300 over any airport.</a>
+        </div>
+        <a class="btn btn-ghost" href="/tools/">All free tools</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>
