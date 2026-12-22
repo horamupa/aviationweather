@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TEMPO in METAR: Temporary Change in the Trend</title>
+  <meta name="description" content="TEMPO in a METAR trend means a temporary change expected within the next two hours. How to read it, how TEMPO in a TAF differs, and a real decoded report.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/metar-codes/tempo.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TEMPO in METAR">
+  <meta property="og:description" content="TEMPO in a METAR trend means a temporary change expected within the next two hours. How to read it, how TEMPO in a TAF differs, and a real decoded report.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/metar-codes/tempo.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/metar-codes.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" class="mc">
+    <div class="tool-head is-list">
+      <div class="wrap">
+        <h1>TEMPO in METAR</h1>
+        <p class="lede">TEMPO at the end of a METAR means the conditions after it are expected for a while within the next two hours, then go back.</p>
+      </div>
+    </div>
+
+    <div class="prose">
+        <section>
+          <h2>What TEMPO means</h2>
+          <p><code>TEMPO</code> opens a trend with a temporary change. The groups after it, such as visibility, weather and cloud, are the conditions expected during it. In a TAF, TEMPO has a set meaning: changes expected for less than an hour each time, and for less than half of the period in total.</p>
+          <p class="mc-format"><span>Format</span> end of the body: <code>TEMPO 4500 BKN005</code>; with times <code>FM</code>, <code>TL</code>, <code>AT</code></p>
+        </section>
+        <section>
+          <h2>TEMPO in a real METAR</h2>
+          <figure class="mc-report">
+            <figcaption><span><b>EDDH</b> Hamburg · 21 December 2026, 17:20 UTC</span><span class="cat cat-lifr" title="Flight category by AIM 7-1-7">LIFR</span></figcaption>
+            <p class="mc-raw">EDDH 211720Z AUTO 16004KT 5000 BR BKN004 06/06 Q1004 TEMPO 4500 BKN005</p>
+            <table class="mc-rows"><tbody>
+              <tr><th scope="row">EDDH</th><td>Station: ICAO airport identifier</td></tr>
+              <tr><th scope="row">211720Z</th><td>Observed on the 21st at 17:20 UTC</td></tr>
+              <tr><th scope="row">AUTO</th><td>Fully automated report, no human observer</td></tr>
+              <tr><th scope="row">16004KT</th><td>Wind from 160° true at 4 kt</td></tr>
+              <tr><th scope="row">5000</th><td>Visibility 5,000 m</td></tr>
+              <tr><th scope="row">BR</th><td>Mist</td></tr>
+              <tr><th scope="row">BKN004</th><td>Broken clouds (5 to 7 eighths) at 400 ft: the ceiling</td></tr>
+              <tr><th scope="row">06/06</th><td>Temperature 6 °C, dew point 6 °C</td></tr>
+              <tr><th scope="row">Q1004</th><td>QNH 1004 hPa</td></tr>
+              <tr><th scope="row">TEMPO</th><td>Trend: temporary change expected within the next 2 hours, to:</td></tr>
+              <tr><th scope="row">4500</th><td>Visibility 4,500 m</td></tr>
+              <tr><th scope="row">BKN005</th><td>Broken clouds (5 to 7 eighths) at 500 ft: the ceiling</td></tr>
+            </tbody></table>
+          </figure>
+        </section>
+        <section class="in-app">
+          <div>
+            <h2>Every METAR decoded in the app</h2>
+            <p>Aviation Weather for iPhone decodes every group of the report, METAR and TAF, for your departure, your destination and the route between them. METAR and TAF are free, with no account.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/airport.webp" alt="Airport screen for KSMO in Aviation Weather: wind calm, 10 statute miles, clear below 12,000 ft, QNH 29.96, with the raw METAR below" width="330" height="717" loading="lazy"></div>
+        </section>
+        <section>
+          <h2>When TEMPO is reported</h2>
+          <ul><li>A METAR trend covers the next two hours.</li><li>US NWS METARs have no trend; US TAFs use TEMPO.</li></ul>
+        </section>
+        <section>
+          <h2>US and ICAO differences</h2>
+          <ul><li>TEMPO appears at the end of ICAO METARs, not in US METARs. In the US you meet it in the TAF.</li></ul>
+        </section>
+        <section>
+          <h2>Codes that look like TEMPO</h2>
+          <ul><li><a href="/tools/metar-codes/becmg.html"><code>BECMG</code></a>: a gradual, lasting change.</li><li><a href="/tools/metar-codes/nosig.html"><code>NOSIG</code></a>: no significant change.</li><li><code>PROB30</code>: a probability in a TAF.</li><li><code>FM</code>: in a trend, from a time; in a TAF, a significant change from a time.</li></ul>
+        </section>
+        <section>
+          <h2>What it means for your flight</h2>
+          <p>Hamburg is LIFR now with a broken ceiling at 400 ft, and the trend expects spells of 4,500 m with a ceiling at 500 ft. Plan on the worse of the two for the next two hours.</p>
+        </section>
+        <section class="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">FAQ</h2>
+          <details>
+            <summary>What does TEMPO mean in a METAR?</summary>
+            <p>A temporary change in the conditions expected within the next two hours.</p>
+          </details>
+          <details>
+            <summary>What is the difference between TEMPO and BECMG?</summary>
+            <p>TEMPO is a temporary change; BECMG is a gradual change that lasts.</p>
+          </details>
+          <details>
+            <summary>How long does a TEMPO last in a TAF?</summary>
+            <p>Less than an hour each time, and less than half of the TEMPO period in total.</p>
+          </details>
+        </section>
+        <section>
+          <h2>More METAR codes</h2>
+          <p class="mc-links"><a href="/tools/metar-codes.html">All METAR codes</a><a href="/tools/metar-codes/becmg.html">BECMG in METAR</a><a href="/tools/metar-codes/nosig.html">NOSIG in METAR</a><a href="/tools/metar-codes/cavok.html">CAVOK in METAR</a><a href="/tools/metar-codes/shra.html">SHRA in METAR</a><a href="/blog/tafs.html">How to read a TAF</a></p>
+        </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

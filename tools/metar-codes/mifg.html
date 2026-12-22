@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MIFG in METAR: Shallow Fog Explained</title>
+  <meta name="description" content="MIFG in a METAR means shallow fog. How it differs from FG, BCFG and BR, why it can be reported with good visibility, and a real decoded report.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/metar-codes/mifg.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MIFG in METAR">
+  <meta property="og:description" content="MIFG in a METAR means shallow fog. How it differs from FG, BCFG and BR, why it can be reported with good visibility, and a real decoded report.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/metar-codes/mifg.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/metar-codes.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" class="mc">
+    <div class="tool-head is-list">
+      <div class="wrap">
+        <h1>MIFG in METAR</h1>
+        <p class="lede">MIFG is shallow fog: MI is the descriptor for shallow, and it is used only with fog.</p>
+      </div>
+    </div>
+
+    <div class="prose">
+        <section>
+          <h2>What MIFG means</h2>
+          <p><code>MI</code> means shallow. The descriptors shallow (<code>MI</code>), partial (<code>PR</code>) and patches (<code>BC</code>) are coded only with fog, so <code>MIFG</code> is shallow fog.</p>
+          <p class="mc-format"><span>Format</span> <code>MIFG</code> in the weather group: <code>0800 MIFG</code></p>
+        </section>
+        <section>
+          <h2>MIFG in a real METAR</h2>
+          <figure class="mc-report">
+            <figcaption><span><b>VILK</b> Lucknow · 21 December 2026, 22:00 UTC</span><span class="cat cat-lifr" title="Flight category by AIM 7-1-7">LIFR</span></figcaption>
+            <p class="mc-raw">VILK 212200Z 00000KT 0800 R27/1400 MIFG NSC 12/11 Q1015 NOSIG</p>
+            <table class="mc-rows"><tbody>
+              <tr><th scope="row">VILK</th><td>Station: ICAO airport identifier</td></tr>
+              <tr><th scope="row">212200Z</th><td>Observed on the 21st at 22:00 UTC</td></tr>
+              <tr><th scope="row">00000KT</th><td>Wind calm</td></tr>
+              <tr><th scope="row">0800</th><td>Visibility 800 m</td></tr>
+              <tr><th scope="row">R27/1400</th><td>Runway visual range on runway 27: 1,400 m</td></tr>
+              <tr><th scope="row">MIFG</th><td>Shallow fog</td></tr>
+              <tr><th scope="row">NSC</th><td>No significant cloud: none below 5,000 ft</td></tr>
+              <tr><th scope="row">12/11</th><td>Temperature 12 °C, dew point 11 °C</td></tr>
+              <tr><th scope="row">Q1015</th><td>QNH 1015 hPa</td></tr>
+              <tr><th scope="row">NOSIG</th><td>Trend: no significant change expected in the next 2 hours</td></tr>
+            </tbody></table>
+          </figure>
+          <p>The RVR group has no FT, so it is in metres: 1,400 m on runway 27, while the prevailing visibility is 800 m.</p>
+        </section>
+        <section class="in-app">
+          <div>
+            <h2>Every METAR decoded in the app</h2>
+            <p>Aviation Weather for iPhone decodes every group of the report, METAR and TAF, for your departure, your destination and the route between them. METAR and TAF are free, with no account.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/airport.webp" alt="Airport screen for KSMO in Aviation Weather: wind calm, 10 statute miles, clear below 12,000 ft, QNH 29.96, with the raw METAR below" width="330" height="717" loading="lazy"></div>
+        </section>
+        <section>
+          <h2>When MIFG is reported</h2>
+          <ul><li>Shallow fog is an exception to the rule that obscurations are coded only below 7 SM, so MIFG can appear with good visibility.</li><li>MI is coded only with FG.</li></ul>
+        </section>
+        <section>
+          <h2>Codes that look like MIFG</h2>
+          <ul><li><a href="/tools/metar-codes/fg.html"><code>FG</code></a>: fog, visibility below 5/8 SM.</li><li><a href="/tools/metar-codes/bcfg.html"><code>BCFG</code></a>: patches of fog.</li><li><code>PRFG</code>: partial fog.</li><li><a href="/tools/metar-codes/br.html"><code>BR</code></a>: mist.</li></ul>
+        </section>
+        <section>
+          <h2>What it means for your flight</h2>
+          <p>Lucknow's 800 m is about 0.5 SM: LIFR by AIM 7-1-7. The runway visual range of 1,400 m is better than the prevailing visibility here.</p>
+        </section>
+        <section class="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">FAQ</h2>
+          <details>
+            <summary>What does MIFG mean in a METAR?</summary>
+            <p>Shallow fog.</p>
+          </details>
+          <details>
+            <summary>Can MIFG appear with good visibility?</summary>
+            <p>Yes. Shallow fog is coded even when the visibility is 7 SM or more, unlike most obscurations.</p>
+          </details>
+          <details>
+            <summary>What does MI mean?</summary>
+            <p>Shallow, a descriptor used only with fog.</p>
+          </details>
+        </section>
+        <section>
+          <h2>More METAR codes</h2>
+          <p class="mc-links"><a href="/tools/metar-codes.html">All METAR codes</a><a href="/tools/metar-codes/fg.html">FG in METAR</a><a href="/tools/metar-codes/bcfg.html">BCFG in METAR</a><a href="/tools/metar-codes/br.html">BR in METAR</a><a href="/tools/metar-codes/rvr.html">RVR in METAR</a><a href="/tools/metar-codes/vv.html">VV in METAR</a></p>
+        </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

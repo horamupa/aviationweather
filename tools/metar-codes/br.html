@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BR in METAR: Mist and How It Differs From Fog</title>
+  <meta name="description" content="BR in a METAR means mist: an obscuration with visibility of 5/8 SM up to 6 SM. Mist vs fog thresholds, a real decoded report and the flight category effect.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/metar-codes/br.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BR in METAR">
+  <meta property="og:description" content="BR in a METAR means mist: an obscuration with visibility of 5/8 SM up to 6 SM. Mist vs fog thresholds, a real decoded report and the flight category effect.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/metar-codes/br.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/metar-codes.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" class="mc">
+    <div class="tool-head is-list">
+      <div class="wrap">
+        <h1>BR in METAR</h1>
+        <p class="lede">BR is mist. In a US METAR it is reported when the visibility is 5/8 SM or more; below 5/8 SM the same obscuration is reported as FG, fog.</p>
+      </div>
+    </div>
+
+    <div class="prose">
+        <section>
+          <h2>What BR means</h2>
+          <p><code>BR</code> is the code for mist, an obscuration: something other than precipitation that reduces the horizontal visibility. The AIM gives its range as visibility 5/8 SM to 6 SM.</p>
+          <p>Mist is not coded with any descriptor, so there is no <code>MIBR</code> or <code>FZBR</code>.</p>
+          <p class="mc-format"><span>Format</span> visibility, then <code>BR</code>: <code>3/4SM BR</code></p>
+        </section>
+        <section>
+          <h2>BR in a real METAR</h2>
+          <figure class="mc-report">
+            <figcaption><span><b>KPWG</b> McGregor Executive, Waco · 21 December 2026, 12:56 UTC</span><span class="cat cat-lifr" title="Flight category by AIM 7-1-7">LIFR</span></figcaption>
+            <p class="mc-raw">KPWG 211256Z AUTO 17003KT 3/4SM BR OVC002 16/16 A3000 RMK AO2 SLP157 T01560156</p>
+            <table class="mc-rows"><tbody>
+              <tr><th scope="row">KPWG</th><td>Station: ICAO airport identifier</td></tr>
+              <tr><th scope="row">211256Z</th><td>Observed on the 21st at 12:56 UTC</td></tr>
+              <tr><th scope="row">AUTO</th><td>Fully automated report, no human observer</td></tr>
+              <tr><th scope="row">17003KT</th><td>Wind from 170° true at 3 kt</td></tr>
+              <tr><th scope="row">3/4SM</th><td>Visibility 3/4 statute mile</td></tr>
+              <tr><th scope="row">BR</th><td>Mist</td></tr>
+              <tr><th scope="row">OVC002</th><td>Overcast (8 eighths) at 200 ft: the ceiling</td></tr>
+              <tr><th scope="row">16/16</th><td>Temperature 16 °C, dew point 16 °C</td></tr>
+              <tr><th scope="row">A3000</th><td>Altimeter 30.00 inHg</td></tr>
+              <tr><th scope="row">RMK</th><td>Remarks follow</td></tr>
+              <tr><th scope="row">AO2</th><td>Automated station with a precipitation discriminator: it tells liquid from frozen or freezing precipitation</td></tr>
+              <tr><th scope="row">SLP157</th><td>Sea level pressure 1015.7 hPa</td></tr>
+              <tr><th scope="row">T01560156</th><td>Temperature 15.6 °C, dew point 15.6 °C, to the tenth</td></tr>
+            </tbody></table>
+          </figure>
+        </section>
+        <section class="in-app">
+          <div>
+            <h2>Every METAR decoded in the app</h2>
+            <p>Aviation Weather for iPhone decodes every group of the report, METAR and TAF, for your departure, your destination and the route between them. METAR and TAF are free, with no account.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/airport.webp" alt="Airport screen for KSMO in Aviation Weather: wind calm, 10 statute miles, clear below 12,000 ft, QNH 29.96, with the raw METAR below" width="330" height="717" loading="lazy"></div>
+        </section>
+        <section>
+          <h2>When BR is reported</h2>
+          <ul><li>Visibility 5/8 SM or more, up to 6 SM. At less than 5/8 SM it is fog, <code>FG</code>.</li><li>An obscuration goes in the body when the surface visibility is less than 7 SM, or when it is operationally significant.</li></ul>
+        </section>
+        <section>
+          <h2>Codes that look like BR</h2>
+          <ul><li><a href="/tools/metar-codes/fg.html"><code>FG</code></a>: fog: visibility less than 5/8 SM.</li><li><a href="/tools/metar-codes/hz.html"><code>HZ</code></a>: haze, another obscuration with no visibility band in the AIM key.</li><li><a href="/tools/metar-codes/fu.html"><code>FU</code></a>: smoke.</li><li><a href="/tools/metar-codes/bcfg.html"><code>BCFG</code></a>: patches of fog. Shallow, partial and patchy fog are always <code>FG</code>, never <code>BR</code>.</li><li><code>BRHZ</code>: mist and haze together, visibility 5/8 SM or greater.</li></ul>
+        </section>
+        <section>
+          <h2>What it means for your flight</h2>
+          <p>McGregor's 3/4 SM sits just above the 5/8 SM line, so the observation is mist, not fog. The flight category comes from the numbers: 3/4 SM is below 1 SM and the overcast is at 200 ft, and either one makes it LIFR.</p>
+          <p>Because BR covers 5/8 SM to 6 SM, a report with BR can be anything from LIFR to VFR. <code>6SM BR</code> with no ceiling at or below 3,000 ft is VFR.</p>
+        </section>
+        <section class="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">FAQ</h2>
+          <details>
+            <summary>What is the difference between mist and fog in a METAR?</summary>
+            <p>Visibility. Fog (<code>FG</code>) is reported only when the visibility is less than 5/8 SM. At 5/8 SM or more it is mist (<code>BR</code>).</p>
+          </details>
+          <details>
+            <summary>Why does BR appear with 6SM?</summary>
+            <p>An obscuration is coded when the visibility is less than 7 SM, so 6 SM with mist reports BR as the cause.</p>
+          </details>
+          <details>
+            <summary>Is BR IFR?</summary>
+            <p>Not by itself. The category comes from the visibility and the ceiling: with BR, below 1 SM is LIFR, 1 to under 3 SM IFR, 3 to 5 SM MVFR, and more than 5 SM VFR if there is no ceiling at or below 3,000 ft.</p>
+          </details>
+        </section>
+        <section>
+          <h2>More METAR codes</h2>
+          <p class="mc-links"><a href="/tools/metar-codes.html">All METAR codes</a><a href="/tools/metar-codes/fg.html">FG in METAR</a><a href="/tools/metar-codes/hz.html">HZ in METAR</a><a href="/tools/metar-codes/fu.html">FU in METAR</a><a href="/tools/metar-codes/mifg.html">MIFG in METAR</a><a href="/tools/metar-codes/bcfg.html">BCFG in METAR</a><a href="/tools/metar-codes/vv.html">VV in METAR</a><a href="/blog/cloud-ceiling.html">Cloud ceiling in a METAR or TAF</a></p>
+        </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

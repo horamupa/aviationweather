@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BECMG in METAR: Becoming, a Gradual Change</title>
+  <meta name="description" content="BECMG in a METAR trend means conditions are expected to change gradually within two hours. BECMG vs TEMPO, FM, TL and AT times, and a real decoded report.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/metar-codes/becmg.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BECMG in METAR">
+  <meta property="og:description" content="BECMG in a METAR trend means conditions are expected to change gradually within two hours. BECMG vs TEMPO, FM, TL and AT times, and a real decoded report.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/metar-codes/becmg.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/metar-codes.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" class="mc">
+    <div class="tool-head is-list">
+      <div class="wrap">
+        <h1>BECMG in METAR</h1>
+        <p class="lede">BECMG means becoming: the conditions after it are expected to set in gradually within the next two hours and stay.</p>
+      </div>
+    </div>
+
+    <div class="prose">
+        <section>
+          <h2>What BECMG means</h2>
+          <p><code>BECMG</code> opens a trend with a gradual change. The groups after it are the conditions expected once the change is done. A time can be added: <code>FM</code> from, <code>TL</code> until, <code>AT</code> at, as in <code>BECMG FM1100</code>.</p>
+          <p class="mc-format"><span>Format</span> end of the body: <code>BECMG 5000 BR</code>, <code>BECMG FM1100 23035G50KT 3000 SHRA</code></p>
+        </section>
+        <section>
+          <h2>BECMG in a real METAR</h2>
+          <figure class="mc-report">
+            <figcaption><span><b>LROP</b> Bucharest Henri Coandă · 21 December 2026, 18:00 UTC</span><span class="cat cat-vfr" title="Flight category by AIM 7-1-7">VFR</span></figcaption>
+            <p class="mc-raw">LROP 211800Z VRB01KT CAVOK 06/06 Q1013 BECMG 5000 BR</p>
+            <table class="mc-rows"><tbody>
+              <tr><th scope="row">LROP</th><td>Station: ICAO airport identifier</td></tr>
+              <tr><th scope="row">211800Z</th><td>Observed on the 21st at 18:00 UTC</td></tr>
+              <tr><th scope="row">VRB01KT</th><td>Wind variable in direction at 1 kt</td></tr>
+              <tr><th scope="row">CAVOK</th><td>Ceiling and visibility OK: visibility 10 km or more, no cloud below 5,000 ft or the highest minimum sector altitude, no weather significant to aviation</td></tr>
+              <tr><th scope="row">06/06</th><td>Temperature 6 °C, dew point 6 °C</td></tr>
+              <tr><th scope="row">Q1013</th><td>QNH 1013 hPa</td></tr>
+              <tr><th scope="row">BECMG</th><td>Trend: gradual change (becoming) expected within the next 2 hours, to:</td></tr>
+              <tr><th scope="row">5000</th><td>Visibility 5,000 m</td></tr>
+              <tr><th scope="row">BR</th><td>Mist</td></tr>
+            </tbody></table>
+          </figure>
+        </section>
+        <section class="in-app">
+          <div>
+            <h2>Every METAR decoded in the app</h2>
+            <p>Aviation Weather for iPhone decodes every group of the report, METAR and TAF, for your departure, your destination and the route between them. METAR and TAF are free, with no account.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/airport.webp" alt="Airport screen for KSMO in Aviation Weather: wind calm, 10 statute miles, clear below 12,000 ft, QNH 29.96, with the raw METAR below" width="330" height="717" loading="lazy"></div>
+        </section>
+        <section>
+          <h2>When BECMG is reported</h2>
+          <ul><li>A METAR trend covers the next two hours.</li><li>NWS TAFs in the US exclude BECMG groups, and NWS METARs have no trend.</li></ul>
+        </section>
+        <section>
+          <h2>US and ICAO differences</h2>
+          <ul><li>BECMG appears in ICAO METARs and TAFs. US NWS TAFs leave it out.</li></ul>
+        </section>
+        <section>
+          <h2>Codes that look like BECMG</h2>
+          <ul><li><a href="/tools/metar-codes/tempo.html"><code>TEMPO</code></a>: a temporary change.</li><li><a href="/tools/metar-codes/nosig.html"><code>NOSIG</code></a>: no significant change.</li><li><code>FM</code>: from a time.</li></ul>
+        </section>
+        <section>
+          <h2>What it means for your flight</h2>
+          <p>Bucharest is VFR at 18:00 UTC with CAVOK. The trend expects 5,000 m in mist, about 3.1 SM, within two hours: MVFR. Plan the arrival on the trend, not on the CAVOK.</p>
+        </section>
+        <section class="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">FAQ</h2>
+          <details>
+            <summary>What does BECMG mean in a METAR?</summary>
+            <p>Becoming: a gradual change to the conditions that follow, expected within the next two hours.</p>
+          </details>
+          <details>
+            <summary>What do FM, TL and AT mean after BECMG?</summary>
+            <p>From, until and at a time in UTC: <code>FM1100</code> is from 11:00 UTC.</p>
+          </details>
+          <details>
+            <summary>Do US TAFs use BECMG?</summary>
+            <p>NWS TAFs exclude BECMG groups.</p>
+          </details>
+        </section>
+        <section>
+          <h2>More METAR codes</h2>
+          <p class="mc-links"><a href="/tools/metar-codes.html">All METAR codes</a><a href="/tools/metar-codes/tempo.html">TEMPO in METAR</a><a href="/tools/metar-codes/nosig.html">NOSIG in METAR</a><a href="/tools/metar-codes/cavok.html">CAVOK in METAR</a><a href="/tools/metar-codes/br.html">BR in METAR</a><a href="/blog/tafs.html">How to read a TAF</a></p>
+        </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

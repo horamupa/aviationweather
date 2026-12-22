@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SLP in METAR: Sea Level Pressure Remark Decoded</title>
+  <meta name="description" content="SLP in a METAR is sea level pressure in hPa: SLP132 is 1013.2 hPa and SLP993 is 999.3 hPa. How to add the missing digits, with a real decoded report.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/metar-codes/slp.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SLP in METAR">
+  <meta property="og:description" content="SLP in a METAR is sea level pressure in hPa: SLP132 is 1013.2 hPa and SLP993 is 999.3 hPa. How to add the missing digits, with a real decoded report.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/metar-codes/slp.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/metar-codes.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" class="mc">
+    <div class="tool-head is-list">
+      <div class="wrap">
+        <h1>SLP in METAR</h1>
+        <p class="lede">SLP993 near the end of a US METAR is the sea level pressure, 999.3 hPa. The group leaves out the first digits, so you add them back.</p>
+      </div>
+    </div>
+
+    <div class="prose">
+        <section>
+          <h2>What SLP means</h2>
+          <p>At designated stations the remarks give the sea level pressure: <code>SLP</code> and three digits, the pressure in hectopascals (millibars) and tenths. The hundreds and thousands are not coded and have to be inferred: 998.2 hPa is <code>SLP982</code>, 1,013.2 hPa is <code>SLP132</code>.</p>
+          <ol>
+            <li>Put a decimal point before the last digit: <code>993</code> is 99.3.</li>
+            <li>Add 9 or 10 in front so the value lands near the altimeter setting. <code>A2944</code> is 29.44 inHg, about 997 hPa, so <code>SLP993</code> is 999.3 hPa, not 1099.3.</li>
+            <li>The usual reading: 500 to 999 takes a 9 (950.0 to 999.9 hPa), 000 to 499 takes a 10 (1000.0 to 1049.9 hPa).</li>
+          </ol>
+          <p class="mc-format"><span>Format</span> <code>SLP</code>ppp, after <code>RMK</code>; <code>SLPNO</code> when it is not available</p>
+        </section>
+        <section>
+          <h2>SLP in a real METAR</h2>
+          <figure class="mc-report">
+            <figcaption><span><b>KGXY</b> Greeley–Weld County · 22 December 2026, 01:56 UTC</span><span class="cat cat-vfr" title="Flight category by AIM 7-1-7">VFR</span></figcaption>
+            <p class="mc-raw">KGXY 220156Z AUTO 17004KT 10SM CLR 04/M08 A2944 RMK AO2 SLP993 T00441083</p>
+            <table class="mc-rows"><tbody>
+              <tr><th scope="row">KGXY</th><td>Station: ICAO airport identifier</td></tr>
+              <tr><th scope="row">220156Z</th><td>Observed on the 22nd at 01:56 UTC</td></tr>
+              <tr><th scope="row">AUTO</th><td>Fully automated report, no human observer</td></tr>
+              <tr><th scope="row">17004KT</th><td>Wind from 170° true at 4 kt</td></tr>
+              <tr><th scope="row">10SM</th><td>Visibility 10 statute miles or more</td></tr>
+              <tr><th scope="row">CLR</th><td>No clouds detected at or below 12,000 ft (automated station)</td></tr>
+              <tr><th scope="row">04/M08</th><td>Temperature 4 °C, dew point −8 °C</td></tr>
+              <tr><th scope="row">A2944</th><td>Altimeter 29.44 inHg</td></tr>
+              <tr><th scope="row">RMK</th><td>Remarks follow</td></tr>
+              <tr><th scope="row">AO2</th><td>Automated station with a precipitation discriminator: it tells liquid from frozen or freezing precipitation</td></tr>
+              <tr><th scope="row">SLP993</th><td>Sea level pressure 999.3 hPa</td></tr>
+              <tr><th scope="row">T00441083</th><td>Temperature 4.4 °C, dew point −8.3 °C, to the tenth</td></tr>
+            </tbody></table>
+          </figure>
+        </section>
+        <section class="in-app">
+          <div>
+            <h2>Every METAR decoded in the app</h2>
+            <p>Aviation Weather for iPhone decodes every group of the report, METAR and TAF, for your departure, your destination and the route between them. METAR and TAF are free, with no account.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/airport.webp" alt="Airport screen for KSMO in Aviation Weather: wind calm, 10 statute miles, clear below 12,000 ft, QNH 29.96, with the raw METAR below" width="330" height="717" loading="lazy"></div>
+        </section>
+        <section>
+          <h2>When SLP is reported</h2>
+          <ul><li>Only at designated stations, in the remarks, after <code>RMK</code>.</li><li>It is number 22 in the FAA order of remarks, after the pressure tendency remarks <code>PRESFR</code> and <code>PRESRR</code>.</li><li>A METAR codes <code>SLPNO</code> when the sea level pressure is not available.</li></ul>
+        </section>
+        <section>
+          <h2>US and ICAO differences</h2>
+          <ul><li>SLP is a US remark. The Met Office decode guide has no SLP group: ICAO reports give the QNH in the body, as in <code>Q0995</code>.</li></ul>
+        </section>
+        <section>
+          <h2>Codes that look like SLP</h2>
+          <ul><li><code>A2944</code>: the altimeter setting in inches of mercury, in the body. This is what you set on the altimeter.</li><li><code>Q1007</code>: QNH in hectopascals, used outside the US.</li><li><code>SLPNO</code>: sea level pressure not available.</li><li><code>T00441083</code>: temperature and dew point to a tenth of a degree: 4.4 °C and −8.3 °C.</li><li><code>PRESFR</code>: pressure falling rapidly: at least 0.06 inch per hour, totalling 0.02 inch or more. <code>PRESRR</code> is rising rapidly.</li></ul>
+        </section>
+        <section>
+          <h2>What it means for your flight</h2>
+          <p>Set your altimeter from the <code>A</code> group, not from SLP. In the Greeley report <code>A2944</code> converts to about 997 hPa while SLP says 999.3 hPa: they are different numbers, so do not swap one for the other.</p>
+          <p>SLP has no effect on the flight category, which comes from ceiling and visibility only. Greeley, with 10 SM and clear below 12,000 ft, is VFR.</p>
+        </section>
+        <section class="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">FAQ</h2>
+          <details>
+            <summary>What does SLP mean in a METAR?</summary>
+            <p>Sea level pressure, in hectopascals and tenths with the first one or two digits left out. It is a remark from designated US stations.</p>
+          </details>
+          <details>
+            <summary>How do you decode SLP132?</summary>
+            <p>Put the decimal before the last digit and add 10: 1013.2 hPa. <code>SLP982</code> takes a 9: 998.2 hPa.</p>
+          </details>
+          <details>
+            <summary>Is SLP the same as the altimeter setting?</summary>
+            <p>No. The altimeter setting is the <code>A</code> group in inches of mercury, and the two values differ. Set the altimeter from the <code>A</code> group.</p>
+          </details>
+          <details>
+            <summary>What does SLPNO mean?</summary>
+            <p>Sea level pressure is not available for this METAR.</p>
+          </details>
+        </section>
+        <section>
+          <h2>More METAR codes</h2>
+          <p class="mc-links"><a href="/tools/metar-codes.html">All METAR codes</a><a href="/tools/metar-codes/rmk.html">RMK in METAR</a><a href="/tools/metar-codes/ao2.html">AO2 in METAR</a><a href="/tools/metar-codes/speci.html">SPECI in METAR</a><a href="/tools/metar-codes/vrb.html">VRB in METAR</a></p>
+        </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RMK in METAR: How to Read the Remarks Section</title>
+  <meta name="description" content="RMK in a METAR starts the remarks: station type, peak wind, pressure trend, sea level pressure and more. A real report with every remark decoded.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/metar-codes/rmk.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="RMK in METAR">
+  <meta property="og:description" content="RMK in a METAR starts the remarks: station type, peak wind, pressure trend, sea level pressure and more. A real report with every remark decoded.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/metar-codes/rmk.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/metar-codes.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" class="mc">
+    <div class="tool-head is-list">
+      <div class="wrap">
+        <h1>RMK in METAR</h1>
+        <p class="lede">Everything after RMK is a remark: details that add to the body of the report, from the station type to a peak wind or lightning in the distance.</p>
+      </div>
+    </div>
+
+    <div class="prose">
+        <section>
+          <h2>What RMK means</h2>
+          <p>Remarks are separated from the body by <code>RMK</code>. When no remarks are needed, <code>RMK</code> is left out. They fall into two groups: automated, manual and plain language remarks, and additive and automated maintenance data.</p>
+          <p class="mc-format"><span>Format</span> body <code>RMK</code> remarks, in the FAA order: station type, peak wind, wind shift, visibility, lightning, precipitation times, … sea level pressure, sensor status</p>
+        </section>
+        <section>
+          <h2>RMK in a real METAR</h2>
+          <figure class="mc-report">
+            <figcaption><span><b>KSPW</b> Spencer Municipal · 21 December 2026, 19:53 UTC</span><span class="cat cat-vfr" title="Flight category by AIM 7-1-7">VFR</span></figcaption>
+            <p class="mc-raw">KSPW 211953Z AUTO 12019G30KT 10SM CLR 04/M04 A2956 RMK AO2 PK WND 13032/1930 PRESFR SLP021 T00441044</p>
+            <table class="mc-rows"><tbody>
+              <tr><th scope="row">KSPW</th><td>Station: ICAO airport identifier</td></tr>
+              <tr><th scope="row">211953Z</th><td>Observed on the 21st at 19:53 UTC</td></tr>
+              <tr><th scope="row">AUTO</th><td>Fully automated report, no human observer</td></tr>
+              <tr><th scope="row">12019G30KT</th><td>Wind from 120° true at 19 kt, gusting to 30 kt</td></tr>
+              <tr><th scope="row">10SM</th><td>Visibility 10 statute miles or more</td></tr>
+              <tr><th scope="row">CLR</th><td>No clouds detected at or below 12,000 ft (automated station)</td></tr>
+              <tr><th scope="row">04/M04</th><td>Temperature 4 °C, dew point −4 °C</td></tr>
+              <tr><th scope="row">A2956</th><td>Altimeter 29.56 inHg</td></tr>
+              <tr><th scope="row">RMK</th><td>Remarks follow</td></tr>
+              <tr><th scope="row">AO2</th><td>Automated station with a precipitation discriminator: it tells liquid from frozen or freezing precipitation</td></tr>
+              <tr><th scope="row">PK WND 13032/1930</th><td>Peak wind 32 kt from 130° at 19:30 UTC</td></tr>
+              <tr><th scope="row">PRESFR</th><td>Pressure falling rapidly</td></tr>
+              <tr><th scope="row">SLP021</th><td>Sea level pressure 1002.1 hPa</td></tr>
+              <tr><th scope="row">T00441044</th><td>Temperature 4.4 °C, dew point −4.4 °C, to the tenth</td></tr>
+            </tbody></table>
+          </figure>
+        </section>
+        <section class="in-app">
+          <div>
+            <h2>Every METAR decoded in the app</h2>
+            <p>Aviation Weather for iPhone decodes every group of the report, METAR and TAF, for your departure, your destination and the route between them. METAR and TAF are free, with no account.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/airport.webp" alt="Airport screen for KSMO in Aviation Weather: wind calm, 10 statute miles, clear below 12,000 ft, QNH 29.96, with the raw METAR below" width="330" height="717" loading="lazy"></div>
+        </section>
+        <section>
+          <h2>Common remarks</h2>
+          <ul><li><code>AO1</code>, <code>AO2</code>: automated station type.</li><li><code>PK WND 28045/15</code>: peak wind 45 kt from 280° at 15 minutes past the hour.</li><li><code>WSHFT 30 FROPA</code>: wind shift at 30 past the hour, from a frontal passage.</li><li><code>TWR VIS 1 1/2</code>, <code>VIS 1/2V2</code>, <code>VIS NE 2 1/2</code>: tower, variable and sector visibility.</li><li><code>LTG DSNT W</code>: lightning more than 10 miles to the west.</li><li><code>RAB05E30</code>, <code>TSB25</code>: rain began at 05 and ended at 30; thunderstorm began at 25.</li><li><code>CIG 005V010</code>, <code>CIG 002 RWY11</code>: variable ceiling, and a lower ceiling at a second sensor.</li><li><code>PRESFR</code>, <code>PRESRR</code>: pressure falling or rising rapidly.</li><li><code>SLP132</code>: sea level pressure 1013.2 hPa. <code>T01820159</code>: 18.2 °C, dew point 15.9 °C.</li><li><code>RVRNO</code>, <code>PWINO</code>, <code>PNO</code>, <code>FZRANO</code>, <code>TSNO</code>: a sensor is missing or not operating.</li></ul>
+        </section>
+        <section>
+          <h2>US and ICAO differences</h2>
+          <ul><li>These remark codes are from the FAA handbook. Other countries add their own remarks or none; the Met Office decode guide describes no remarks section.</li><li>ICAO reports can end with a trend such as <code>NOSIG</code> or <code>TEMPO</code> before any remarks. US NWS METARs have no trend.</li></ul>
+        </section>
+        <section>
+          <h2>Codes that look like RMK</h2>
+          <ul><li><a href="/tools/metar-codes/nosig.html"><code>NOSIG</code></a>: a trend group at the end of an ICAO report, part of the body.</li><li><a href="/tools/metar-codes/ao2.html"><code>AO2</code></a>: usually the first remark of a US automated station.</li><li><code>SLP021</code>: sea level pressure, 1002.1 hPa.</li></ul>
+        </section>
+        <section>
+          <h2>What it means for your flight</h2>
+          <p>Remarks carry details that change a decision. Spencer's body says 19 kt gusting 30, and the remarks add a peak wind of 32 kt at 19:30 and pressure falling rapidly. A second-site remark such as <code>CIG 002 RWY11</code> shows a ceiling lower than the one in the body.</p>
+        </section>
+        <section class="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">FAQ</h2>
+          <details>
+            <summary>What does RMK mean in a METAR?</summary>
+            <p>Remarks follow. Everything after it adds to the body of the report.</p>
+          </details>
+          <details>
+            <summary>What does PRESFR mean?</summary>
+            <p>Pressure falling rapidly: at least 0.06 inch per hour and a change of 0.02 inch or more by the time of the observation.</p>
+          </details>
+          <details>
+            <summary>What does PK WND mean?</summary>
+            <p>Peak wind since the last METAR: direction and speed, then the time. <code>PK WND 13032/1930</code> is 32 kt from 130° at 19:30 UTC.</p>
+          </details>
+          <details>
+            <summary>What is the T group in the remarks?</summary>
+            <p>Temperature and dew point to the tenth: <code>T00441044</code> is 4.4 °C and −4.4 °C. A 1 after T or before the dew point means below zero.</p>
+          </details>
+        </section>
+        <section>
+          <h2>More METAR codes</h2>
+          <p class="mc-links"><a href="/tools/metar-codes.html">All METAR codes</a><a href="/tools/metar-codes/ao2.html">AO2 in METAR</a><a href="/tools/metar-codes/slp.html">SLP in METAR</a><a href="/tools/metar-codes/speci.html">SPECI in METAR</a><a href="/tools/metar-codes/vcts.html">VCTS in METAR</a><a href="/tools/metar-codes/pl.html">PL in METAR</a></p>
+        </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NCD in METAR: No Cloud Detected Explained</title>
+  <meta name="description" content="NCD in a METAR means no cloud detected, from an automated station. How NCD differs from NSC, CLR and CAVOK, with a real decoded report from Gatwick.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/metar-codes/ncd.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NCD in METAR">
+  <meta property="og:description" content="NCD in a METAR means no cloud detected, from an automated station. How NCD differs from NSC, CLR and CAVOK, with a real decoded report from Gatwick.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/metar-codes/ncd.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/metar-codes.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" class="mc">
+    <div class="tool-head is-list">
+      <div class="wrap">
+        <h1>NCD in METAR</h1>
+        <p class="lede">NCD means no cloud detected. It comes from an automated station, so it says what the sensor found, not what an observer saw.</p>
+      </div>
+    </div>
+
+    <div class="prose">
+        <section>
+          <h2>What NCD means</h2>
+          <p><code>NCD</code> is used in <code>AUTO</code> METARs when the cloud sensor detects no cloud. The Met Office advises treating automated reports of visibility, present weather and cloud with caution, because of the limits of the sensors and the small area they sample.</p>
+          <p class="mc-format"><span>Format</span> <code>AUTO</code> report, visibility, then <code>NCD</code>: <code>AUTO 32013KT 9999 NCD</code></p>
+        </section>
+        <section>
+          <h2>NCD in a real METAR</h2>
+          <figure class="mc-report">
+            <figcaption><span><b>EGKK</b> London Gatwick · 22 December 2026, 02:20 UTC</span><span class="cat cat-vfr" title="Flight category by AIM 7-1-7">VFR</span></figcaption>
+            <p class="mc-raw">EGKK 220220Z AUTO 32013KT 9999 NCD 06/04 Q1000</p>
+            <table class="mc-rows"><tbody>
+              <tr><th scope="row">EGKK</th><td>Station: ICAO airport identifier</td></tr>
+              <tr><th scope="row">220220Z</th><td>Observed on the 22nd at 02:20 UTC</td></tr>
+              <tr><th scope="row">AUTO</th><td>Fully automated report, no human observer</td></tr>
+              <tr><th scope="row">32013KT</th><td>Wind from 320° true at 13 kt</td></tr>
+              <tr><th scope="row">9999</th><td>Visibility 10 km or more</td></tr>
+              <tr><th scope="row">NCD</th><td>No cloud detected (automated report)</td></tr>
+              <tr><th scope="row">06/04</th><td>Temperature 6 °C, dew point 4 °C</td></tr>
+              <tr><th scope="row">Q1000</th><td>QNH 1000 hPa</td></tr>
+            </tbody></table>
+          </figure>
+        </section>
+        <section class="in-app">
+          <div>
+            <h2>Every METAR decoded in the app</h2>
+            <p>Aviation Weather for iPhone decodes every group of the report, METAR and TAF, for your departure, your destination and the route between them. METAR and TAF are free, with no account.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/airport.webp" alt="Airport screen for KSMO in Aviation Weather: wind calm, 10 statute miles, clear below 12,000 ft, QNH 29.96, with the raw METAR below" width="330" height="717" loading="lazy"></div>
+        </section>
+        <section>
+          <h2>When NCD is reported</h2>
+          <ul><li>Automated reports only, with <code>AUTO</code> after the time.</li><li>In the UK, AUTO METARs are sent only when an aerodrome is closed, or at H24 aerodromes while the accredited observer is on an approved overnight duty or break.</li></ul>
+        </section>
+        <section>
+          <h2>US and ICAO differences</h2>
+          <ul><li>US automated stations report <code>CLR</code> instead: no clouds detected at or below 12,000 ft.</li></ul>
+        </section>
+        <section>
+          <h2>Codes that look like NCD</h2>
+          <ul><li><a href="/tools/metar-codes/nsc.html"><code>NSC</code></a>: no significant cloud, none below 5,000 ft.</li><li><code>CLR</code>: US automated: no clouds at or below 12,000 ft.</li><li><a href="/tools/metar-codes/cavok.html"><code>CAVOK</code></a>: ceiling and visibility OK, from any report.</li><li><code>SKC</code>: sky clear, from an observer.</li></ul>
+        </section>
+        <section>
+          <h2>What it means for your flight</h2>
+          <p>Gatwick's 9999 and no cloud make it VFR. Automated cloud reports are limited by the sensors and the small area they sample, so compare NCD with the TAF and pilot reports before you rely on it.</p>
+        </section>
+        <section class="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">FAQ</h2>
+          <details>
+            <summary>What does NCD mean in a METAR?</summary>
+            <p>No cloud detected, in an automated report.</p>
+          </details>
+          <details>
+            <summary>Is NCD the same as CLR?</summary>
+            <p>Both come from automated stations. CLR is the US form and means no clouds at or below 12,000 ft.</p>
+          </details>
+          <details>
+            <summary>Why is a report with NCD marked AUTO?</summary>
+            <p>NCD is used only in fully automated reports, with no observer.</p>
+          </details>
+        </section>
+        <section>
+          <h2>More METAR codes</h2>
+          <p class="mc-links"><a href="/tools/metar-codes.html">All METAR codes</a><a href="/tools/metar-codes/nsc.html">NSC in METAR</a><a href="/tools/metar-codes/cavok.html">CAVOK in METAR</a><a href="/tools/metar-codes/ao2.html">AO2 in METAR</a><a href="/tools/metar-codes/nosig.html">NOSIG in METAR</a><a href="/blog/cloud-ceiling.html">Cloud ceiling in a METAR or TAF</a></p>
+        </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

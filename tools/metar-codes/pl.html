@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PL in METAR: Ice Pellets Code Explained</title>
+  <meta name="description" content="PL in a METAR means ice pellets. How -PL, PL and +PL are judged, the SPECI rule for ice pellets, the look-alikes GS and GR, and a real decoded report.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/metar-codes/pl.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PL in METAR">
+  <meta property="og:description" content="PL in a METAR means ice pellets. How -PL, PL and +PL are judged, the SPECI rule for ice pellets, the look-alikes GS and GR, and a real decoded report.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/metar-codes/pl.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/metar-codes.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" class="mc">
+    <div class="tool-head is-list">
+      <div class="wrap">
+        <h1>PL in METAR</h1>
+        <p class="lede">PL is ice pellets. A minus or plus sign in front gives the intensity, and a change in it is reason enough for a special report.</p>
+      </div>
+    </div>
+
+    <div class="prose">
+        <section>
+          <h2>What PL means</h2>
+          <p><code>PL</code> is ice pellets, one of the nine precipitation types. The AIM judges the intensity this way:</p>
+          <ul>
+            <li><code>-PL</code> light: scattered pellets that do not completely cover an exposed surface, whatever the duration. Visibility is not affected.</li>
+            <li><code>PL</code> moderate: slow accumulation on the ground; visibility reduced by ice pellets to less than 7 SM.</li>
+            <li><code>+PL</code> heavy: rapid accumulation; visibility reduced to less than 3 SM.</li>
+          </ul>
+          <p class="mc-format"><span>Format</span> intensity and <code>PL</code> in the weather group: <code>-PL</code>, <code>-FZRAPL</code>, <code>SHPL</code>, <code>TSPL</code></p>
+        </section>
+        <section>
+          <h2>PL in a real METAR</h2>
+          <figure class="mc-report">
+            <figcaption><span><b>KU16</b> · 21 December 2026, 18:08 UTC</span><span class="cat cat-vfr" title="Flight category by AIM 7-1-7">VFR</span></figcaption>
+            <p class="mc-raw">KU16 211808Z AUTO 31013KT 9SM -PL FEW027 FEW035 BKN044 OVC055 02/M04 A2977 RMK AO2 PLB08 PRESRR SLP074</p>
+            <table class="mc-rows"><tbody>
+              <tr><th scope="row">KU16</th><td>Station: ICAO airport identifier</td></tr>
+              <tr><th scope="row">211808Z</th><td>Observed on the 21st at 18:08 UTC</td></tr>
+              <tr><th scope="row">AUTO</th><td>Fully automated report, no human observer</td></tr>
+              <tr><th scope="row">31013KT</th><td>Wind from 310° true at 13 kt</td></tr>
+              <tr><th scope="row">9SM</th><td>Visibility 9 statute miles</td></tr>
+              <tr><th scope="row">-PL</th><td>Light ice pellets</td></tr>
+              <tr><th scope="row">FEW027</th><td>Few clouds (1 to 2 eighths of the sky) at 2,700 ft</td></tr>
+              <tr><th scope="row">FEW035</th><td>Few clouds (1 to 2 eighths of the sky) at 3,500 ft</td></tr>
+              <tr><th scope="row">BKN044</th><td>Broken clouds (5 to 7 eighths) at 4,400 ft: the ceiling</td></tr>
+              <tr><th scope="row">OVC055</th><td>Overcast (8 eighths) at 5,500 ft</td></tr>
+              <tr><th scope="row">02/M04</th><td>Temperature 2 °C, dew point −4 °C</td></tr>
+              <tr><th scope="row">A2977</th><td>Altimeter 29.77 inHg</td></tr>
+              <tr><th scope="row">RMK</th><td>Remarks follow</td></tr>
+              <tr><th scope="row">AO2</th><td>Automated station with a precipitation discriminator: it tells liquid from frozen or freezing precipitation</td></tr>
+              <tr><th scope="row">PLB08</th><td>Ice pellets began at 8 minutes past the hour</td></tr>
+              <tr><th scope="row">PRESRR</th><td>Pressure rising rapidly</td></tr>
+              <tr><th scope="row">SLP074</th><td>Sea level pressure 1007.4 hPa</td></tr>
+            </tbody></table>
+          </figure>
+          <p>The remark <code>PLB08</code> gives the time the ice pellets began: 8 minutes past the hour.</p>
+        </section>
+        <section class="in-app">
+          <div>
+            <h2>Every METAR decoded in the app</h2>
+            <p>Aviation Weather for iPhone decodes every group of the report, METAR and TAF, for your departure, your destination and the route between them. METAR and TAF are free, with no account.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/airport.webp" alt="Airport screen for KSMO in Aviation Weather: wind calm, 10 statute miles, clear below 12,000 ft, QNH 29.96, with the raw METAR below" width="330" height="717" loading="lazy"></div>
+        </section>
+        <section>
+          <h2>When PL is reported</h2>
+          <ul><li>A SPECI is issued when ice pellets begin, end or change intensity.</li><li>Intensities are not added up: <code>-FZRAPL</code> is light freezing rain and light ice pellets.</li><li>Ice pellets can come as showers (<code>SHPL</code>) or with a thunderstorm (<code>TSPL</code>).</li></ul>
+        </section>
+        <section>
+          <h2>Codes that look like PL</h2>
+          <ul><li><code>GS</code>: small hail or snow pellets.</li><li><code>GR</code>: hail, 1/4 inch or greater.</li><li><code>SN</code>: snow.</li><li><a href="/tools/metar-codes/fzra.html"><code>FZRA</code></a>: freezing rain.</li><li><code>UP</code>: unknown precipitation from an automated station that cannot tell the type.</li></ul>
+        </section>
+        <section>
+          <h2>What it means for your flight</h2>
+          <p>The flight category comes from the visibility and the ceiling: 9 SM and a broken layer at 4,400 ft make this report VFR. Ice pellets matter through what they do to the visibility, below 7 SM when moderate and below 3 SM when heavy.</p>
+          <p>Ice pellets need a station that can tell precipitation types apart: <code>AO2</code> in the remarks says this one can.</p>
+        </section>
+        <section class="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">FAQ</h2>
+          <details>
+            <summary>What does -PL mean in a METAR?</summary>
+            <p>Light ice pellets: scattered pellets that do not cover an exposed surface, with no effect on visibility.</p>
+          </details>
+          <details>
+            <summary>What is the difference between PL and GS?</summary>
+            <p>PL is ice pellets. GS is small hail or snow pellets, a separate precipitation code.</p>
+          </details>
+          <details>
+            <summary>Do ice pellets trigger a SPECI?</summary>
+            <p>Yes. A SPECI is issued when ice pellets begin, end or change intensity.</p>
+          </details>
+        </section>
+        <section>
+          <h2>More METAR codes</h2>
+          <p class="mc-links"><a href="/tools/metar-codes.html">All METAR codes</a><a href="/tools/metar-codes/fzra.html">FZRA in METAR</a><a href="/tools/metar-codes/ao2.html">AO2 in METAR</a><a href="/tools/metar-codes/rmk.html">RMK in METAR</a><a href="/tools/metar-codes/speci.html">SPECI in METAR</a><a href="/tools/metar-codes/shra.html">SHRA in METAR</a></p>
+        </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

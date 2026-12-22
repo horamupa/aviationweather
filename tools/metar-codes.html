@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>METAR Codes: Weather, Cloud and Remark Abbreviations</title>
+  <meta name="description" content="METAR codes for weather, cloud cover, visibility, RVR, trends and common remarks, with what each means and real decoded reports for the most-used codes.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/metar-codes.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="METAR codes">
+  <meta property="og:description" content="METAR codes for weather, cloud cover, visibility, RVR, trends and common remarks, with what each means and real decoded reports for the most-used codes.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/metar-codes.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/metar-codes.css">
+  <script type="module" src="/tools/metar-codes.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" class="mc">
+    <div class="tool-head is-list">
+      <div class="wrap">
+        <h1>METAR codes</h1>
+        <p class="lede">The METAR and SPECI codes for weather, clouds, visibility, RVR, report types, trends and the common remarks. A linked code opens its own page with the rules and a real report decoded group by group.</p>
+        <div class="mc-search">
+          <label for="mc-search">Find a code or a word</label>
+          <input id="mc-search" type="search" placeholder="RVR, fog, BKN, gust" autocomplete="off">
+        </div>
+      </div>
+    </div>
+
+    <div class="prose">
+        <section class="mc-group" aria-labelledby="g-weather">
+          <h2 id="g-weather">Weather</h2>
+          <div class="scroll"><table class="codes mc-key"><thead><tr><th scope="col">Code</th><th scope="col">Meaning</th></tr></thead><tbody>
+            <tr><th scope="row"><code>-</code></th><td>Light (intensity of the precipitation)</td></tr>
+            <tr><th scope="row"><code>+</code></th><td>Heavy (intensity of the precipitation); +FC is a tornado or waterspout</td></tr>
+            <tr><th scope="row"><code>VC</code></th><td>In the vicinity: 5 to 10 SM from the station in a US METAR, within 8,000 m elsewhere</td></tr>
+            <tr><th scope="row"><code>RE</code></th><td>Recent: weather in the recent past, as in RETSRA</td></tr>
+            <tr><th scope="row"><code>MI</code></th><td>Shallow, used only with fog</td></tr>
+            <tr><th scope="row"><code>PR</code></th><td>Partial, used only with fog</td></tr>
+            <tr><th scope="row"><code>BC</code></th><td>Patches, used only with fog</td></tr>
+            <tr><th scope="row"><code>DR</code></th><td>Low drifting dust, sand or snow, less than 6 ft above the ground</td></tr>
+            <tr><th scope="row"><code>BL</code></th><td>Blowing dust, sand, snow or spray</td></tr>
+            <tr><th scope="row"><code>SH</code></th><td>Showers, with rain, snow, ice pellets or hail</td></tr>
+            <tr><th scope="row"><code>TS</code></th><td>Thunderstorm, alone or with precipitation</td></tr>
+            <tr><th scope="row"><code>FZ</code></th><td>Freezing, used with fog, drizzle or rain</td></tr>
+            <tr><th scope="row"><code>DZ</code></th><td>Drizzle</td></tr>
+            <tr><th scope="row"><code>RA</code></th><td>Rain</td></tr>
+            <tr><th scope="row"><code>SN</code></th><td>Snow</td></tr>
+            <tr><th scope="row"><code>SG</code></th><td>Snow grains</td></tr>
+            <tr><th scope="row"><code>IC</code></th><td>Ice crystals (diamond dust)</td></tr>
+            <tr><th scope="row"><a href="/tools/metar-codes/pl.html"><code>PL</code></a></th><td>Ice pellets</td></tr>
+            <tr><th scope="row"><code>GR</code></th><td>Hail, 1/4 inch or greater</td></tr>
+            <tr><th scope="row"><code>GS</code></th><td>Small hail or snow pellets</td></tr>
+            <tr><th scope="row"><code>UP</code></th><td>Unknown precipitation, automated stations only</td></tr>
+            <tr><th scope="row"><a href="/tools/metar-codes/br.html"><code>BR</code></a></th><td>Mist, visibility 5/8 SM or more</td></tr>
+            <tr><th scope="row"><a href="/tools/metar-codes/fg.html"><code>FG</code></a></th><td>Fog, visibility less than 5/8 SM</td></tr>
+            <tr><th scope="row"><a href="/tools/metar-codes/fu.html"><code>FU</code></a></th><td>Smoke</td></tr>
+            <tr><th scope="row"><a href="/tools/metar-codes/hz.html"><code>HZ</code></a></th><td>Haze</td></tr>
+            <tr><th scope="row"><code>VA</code></th><td>Volcanic ash, always reported when observed</td></tr>
+            <tr><th scope="row"><code>DU</code></th><td>Widespread dust</td></tr>
+            <tr><th scope="row"><code>SA</code></th><td>Sand</td></tr>
+            <tr><th scope="row"><code>PY</code></th><td>Spray, coded only as BLPY</td></tr>
+            <tr><th scope="row"><code>PO</code></th><td>Well-developed dust or sand whirls</td></tr>
+            <tr><th scope="row"><code>SQ</code></th><td>Squall</td></tr>
+            <tr><th scope="row"><code>FC</code></th><td>Funnel cloud; +FC is a tornado or waterspout</td></tr>
+            <tr><th scope="row"><code>SS</code></th><td>Sandstorm</td></tr>
+            <tr><th scope="row"><code>DS</code></th><td>Duststorm</td></tr>
+            <tr><th scope="row"><a href="/tools/metar-codes/tsra.html"><code>TSRA</code></a></th><td>Thunderstorm with moderate rain</td></tr>
+            <tr><th scope="row"><a href="/tools/metar-codes/vcts.html"><code>VCTS</code></a></th><td>Thunderstorm in the vicinity</td></tr>
+            <tr><th scope="row"><a href="/tools/metar-codes/shra.html"><code>SHRA</code></a></th><td>Rain showers</td></tr>
+            <tr><th scope="row"><code>VCSH</code></th><td>Showers in the vicinity</td></tr>
+            <tr><th scope="row"><a href="/tools/metar-codes/fzra.html"><code>FZRA</code></a></th><td>Freezing rain</td></tr>
+            <tr><th scope="row"><code>FZDZ</code></th><td>Freezing drizzle</td></tr>
+            <tr><th scope="row"><code>FZFG</code></th><td>Freezing fog</td></tr>
+            <tr><th scope="row"><a href="/tools/metar-codes/mifg.html"><code>MIFG</code></a></th><td>Shallow fog</td></tr>
+            <tr><th scope="row"><a href="/tools/metar-codes/bcfg.html"><code>BCFG</code></a></th><td>Patches of fog</td></tr>
+            <tr><th scope="row"><code>BLSN</code></th><td>Blowing snow</td></tr>
+            <tr><th scope="row"><code>NSW</code></th><td>No significant weather, in a trend or TAF</td></tr>
+          </tbody></table></div>
+        </section>
+        <section class="mc-group" aria-labelledby="g-sky">
+          <h2 id="g-sky">Sky and clouds</h2>
+          <div class="scroll"><table class="codes mc-key"><thead><tr><th scope="col">Code</th><th scope="col">Meaning</th></tr></thead><tbody>
+            <tr><th scope="row"><code>SKC</code></th><td>Sky clear, from a human observer</td></tr>
+            <tr><th scope="row"><code>CLR</code></th><td>No clouds detected at or below 12,000 ft, automated station</td></tr>
+            <tr><th scope="row"><code>FEW</code></th><td>Few: more than 0 to 2 eighths of the sky</td></tr>
+            <tr><th scope="row"><code>SCT</code></th><td>Scattered: 3 to 4 eighths</td></tr>
+            <tr><th scope="row"><a href="/tools/metar-codes/bkn.html"><code>BKN</code></a></th><td>Broken: 5 to 7 eighths; the lowest one is the ceiling</td></tr>
+            <tr><th scope="row"><a href="/tools/metar-codes/ovc.html"><code>OVC</code></a></th><td>Overcast: 8 eighths; a ceiling</td></tr>
+            <tr><th scope="row"><a href="/tools/metar-codes/vv.html"><code>VV</code></a></th><td>Vertical visibility into an obscured sky: an indefinite ceiling</td></tr>
+            <tr><th scope="row"><a href="/tools/metar-codes/vv.html"><code>VV///</code></a></th><td>Sky obscured, vertical visibility not given</td></tr>
+            <tr><th scope="row"><a href="/tools/metar-codes/cb.html"><code>CB</code></a></th><td>Cumulonimbus, after the height of its base</td></tr>
+            <tr><th scope="row"><a href="/tools/metar-codes/tcu.html"><code>TCU</code></a></th><td>Towering cumulus, after the height of its base</td></tr>
+            <tr><th scope="row"><a href="/tools/metar-codes/nsc.html"><code>NSC</code></a></th><td>No significant cloud: none below 5,000 ft</td></tr>
+            <tr><th scope="row"><a href="/tools/metar-codes/ncd.html"><code>NCD</code></a></th><td>No cloud detected, automated report</td></tr>
+            <tr><th scope="row"><a href="/tools/metar-codes/cavok.html"><code>CAVOK</code></a></th><td>Ceiling and visibility OK: 10 km or more, no cloud below 5,000 ft or the MSA, no significant weather</td></tr>
+            <tr><th scope="row"><code>BKN000</code></th><td>Sky partially obscured by a phenomenon at the surface</td></tr>
+          </tbody></table></div>
+        </section>
+        <section class="mc-group" aria-labelledby="g-visibility">
+          <h2 id="g-visibility">Visibility and RVR</h2>
+          <div class="scroll"><table class="codes mc-key"><thead><tr><th scope="col">Code</th><th scope="col">Meaning</th></tr></thead><tbody>
+            <tr><th scope="row"><code>SM</code></th><td>Statute miles: 1/2SM is half a mile, 1 1/2SM one and a half</td></tr>
+            <tr><th scope="row"><code>M1/4SM</code></th><td>Visibility less than 1/4 SM, automated stations</td></tr>
+            <tr><th scope="row"><code>10SM</code></th><td>Visibility 10 SM or more at ASOS and AWOS stations</td></tr>
+            <tr><th scope="row"><code>P6SM</code></th><td>Visibility more than 6 SM, in a US TAF</td></tr>
+            <tr><th scope="row"><code>9999</code></th><td>Visibility 10 km or more</td></tr>
+            <tr><th scope="row"><code>0000</code></th><td>Visibility less than 50 m</td></tr>
+            <tr><th scope="row"><code>1200SW</code></th><td>Minimum visibility 1,200 m, to the south-west</td></tr>
+            <tr><th scope="row"><code>NDV</code></th><td>No directional variation, AUTO reports</td></tr>
+            <tr><th scope="row"><a href="/tools/metar-codes/rvr.html"><code>R28L/2400FT</code></a></th><td>Runway visual range: runway 28L, 2,400 ft</td></tr>
+            <tr><th scope="row"><a href="/tools/metar-codes/rvr.html"><code>P (in RVR)</code></a></th><td>RVR above the highest value the system reports</td></tr>
+            <tr><th scope="row"><a href="/tools/metar-codes/rvr.html"><code>M (in RVR)</code></a></th><td>RVR below the lowest value the system reports</td></tr>
+            <tr><th scope="row"><a href="/tools/metar-codes/rvr.html"><code>V (in RVR)</code></a></th><td>RVR varying between two values</td></tr>
+            <tr><th scope="row"><a href="/tools/metar-codes/rvr.html"><code>U, D, N</code></a></th><td>RVR tendency: up, down, no change</td></tr>
+          </tbody></table></div>
+        </section>
+        <section class="mc-group" aria-labelledby="g-report">
+          <h2 id="g-report">Report, wind and trend</h2>
+          <div class="scroll"><table class="codes mc-key"><thead><tr><th scope="col">Code</th><th scope="col">Meaning</th></tr></thead><tbody>
+            <tr><th scope="row"><code>METAR</code></th><td>Routine report, made near the top of the hour</td></tr>
+            <tr><th scope="row"><a href="/tools/metar-codes/speci.html"><code>SPECI</code></a></th><td>Special report, issued between routine reports when the weather changes</td></tr>
+            <tr><th scope="row"><code>AUTO</code></th><td>Fully automated report with no human intervention</td></tr>
+            <tr><th scope="row"><code>COR</code></th><td>Corrected report</td></tr>
+            <tr><th scope="row"><code>Z</code></th><td>UTC: 171553Z is the 17th at 15:53 UTC</td></tr>
+            <tr><th scope="row"><code>KT</code></th><td>Knots; MPS is metres per second, KMH kilometres per hour</td></tr>
+            <tr><th scope="row"><code>G</code></th><td>Gust: 27020G35KT is 20 kt gusting to 35 kt</td></tr>
+            <tr><th scope="row"><a href="/tools/metar-codes/vrb.html"><code>VRB</code></a></th><td>Variable wind direction</td></tr>
+            <tr><th scope="row"><a href="/tools/metar-codes/vrb.html"><code>180V250</code></a></th><td>Wind direction varying between 180° and 250°</td></tr>
+            <tr><th scope="row"><code>00000KT</code></th><td>Wind calm</td></tr>
+            <tr><th scope="row"><code>A2992</code></th><td>Altimeter setting, 29.92 inHg</td></tr>
+            <tr><th scope="row"><code>Q1013</code></th><td>QNH, 1013 hPa</td></tr>
+            <tr><th scope="row"><a href="/tools/metar-codes/nosig.html"><code>NOSIG</code></a></th><td>Trend: no significant change in the next 2 hours</td></tr>
+            <tr><th scope="row"><a href="/tools/metar-codes/tempo.html"><code>TEMPO</code></a></th><td>Trend: temporary change</td></tr>
+            <tr><th scope="row"><a href="/tools/metar-codes/becmg.html"><code>BECMG</code></a></th><td>Trend: gradual change, becoming</td></tr>
+            <tr><th scope="row"><code>FM, TL, AT</code></th><td>From, until and at a time, in a trend</td></tr>
+            <tr><th scope="row"><code>PROB30</code></th><td>Probability 30 or 40 percent, in a TAF</td></tr>
+          </tbody></table></div>
+        </section>
+        <section class="mc-group" aria-labelledby="g-remarks">
+          <h2 id="g-remarks">Remarks</h2>
+          <div class="scroll"><table class="codes mc-key"><thead><tr><th scope="col">Code</th><th scope="col">Meaning</th></tr></thead><tbody>
+            <tr><th scope="row"><a href="/tools/metar-codes/rmk.html"><code>RMK</code></a></th><td>Remarks follow</td></tr>
+            <tr><th scope="row"><a href="/tools/metar-codes/ao2.html"><code>AO1</code></a></th><td>Automated station without a precipitation discriminator</td></tr>
+            <tr><th scope="row"><a href="/tools/metar-codes/ao2.html"><code>AO2</code></a></th><td>Automated station with a precipitation discriminator</td></tr>
+            <tr><th scope="row"><a href="/tools/metar-codes/slp.html"><code>SLP</code></a></th><td>Sea level pressure: SLP132 is 1013.2 hPa</td></tr>
+            <tr><th scope="row"><a href="/tools/metar-codes/slp.html"><code>SLPNO</code></a></th><td>Sea level pressure not available</td></tr>
+            <tr><th scope="row"><code>T01820159</code></th><td>Temperature 18.2 °C, dew point 15.9 °C</td></tr>
+            <tr><th scope="row"><code>PK WND</code></th><td>Peak wind: PK WND 28045/15 is 45 kt from 280° at 15 past the hour</td></tr>
+            <tr><th scope="row"><code>WSHFT</code></th><td>Wind shift and the time it began; FROPA adds a frontal passage</td></tr>
+            <tr><th scope="row"><code>TWR VIS, SFC VIS</code></th><td>Tower or surface visibility</td></tr>
+            <tr><th scope="row"><code>VIS 1/2V2</code></th><td>Visibility varying between 1/2 and 2 SM</td></tr>
+            <tr><th scope="row"><code>CIG 005V010</code></th><td>Ceiling varying between 500 and 1,000 ft</td></tr>
+            <tr><th scope="row"><code>LTG DSNT</code></th><td>Lightning more than 10 miles away, with a direction</td></tr>
+            <tr><th scope="row"><code>TSB25</code></th><td>Thunderstorm began at 25 minutes past the hour; E is for ended</td></tr>
+            <tr><th scope="row"><code>RAB05E30</code></th><td>Rain began at 05 and ended at 30 minutes past the hour</td></tr>
+            <tr><th scope="row"><code>PRESFR, PRESRR</code></th><td>Pressure falling or rising rapidly</td></tr>
+            <tr><th scope="row"><code>RVRNO</code></th><td>RVR missing, though it would normally be reported</td></tr>
+            <tr><th scope="row"><code>PWINO</code></th><td>Present weather sensor not operating</td></tr>
+            <tr><th scope="row"><code>FZRANO</code></th><td>Freezing rain sensor not operating</td></tr>
+            <tr><th scope="row"><code>TSNO</code></th><td>Lightning detection not operating</td></tr>
+            <tr><th scope="row"><code>PNO</code></th><td>Rain gauge not operating</td></tr>
+            <tr><th scope="row"><code>$</code></th><td>Maintenance indicator: the automated system needs maintenance</td></tr>
+            <tr><th scope="row"><code>NOSPECI</code></th><td>No SPECI reports are taken at this manual station</td></tr>
+            <tr><th scope="row"><code>SNINCR</code></th><td>Snow increasing rapidly: SNINCR 2/10 is 2 inches in the past hour, 10 on the ground</td></tr>
+            <tr><th scope="row"><code>VIRGA</code></th><td>Virga, with a direction from the station</td></tr>
+          </tbody></table></div>
+        </section>
+        <p id="mc-empty" hidden>No code matches. Try a word such as fog, wind or ceiling.</p>
+        <section class="in-app">
+          <div>
+            <h2>Every METAR decoded in the app</h2>
+            <p>Aviation Weather for iPhone decodes every group of the report, METAR and TAF, for your departure, your destination and the route between them. METAR and TAF are free, with no account.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/airport.webp" alt="Airport screen for KSMO in Aviation Weather: wind calm, 10 statute miles, clear below 12,000 ft, QNH 29.96, with the raw METAR below" width="330" height="717" loading="lazy"></div>
+        </section>
+        <section>
+          <h2>How a METAR is read, in order</h2>
+          <p>The groups always come in the same order, and a group that does not occur is left out (AIM 7-1-29).</p>
+          <ol>
+            <li>Type of report: <code>METAR</code> or <code>SPECI</code></li>
+            <li>Station identifier, ICAO</li>
+            <li>Date and time, UTC</li>
+            <li>Modifier, as required: <code>AUTO</code> or <code>COR</code></li>
+            <li>Wind</li>
+            <li>Visibility</li>
+            <li>Runway visual range</li>
+            <li>Weather phenomena</li>
+            <li>Sky condition</li>
+            <li>Temperature and dew point</li>
+            <li>Altimeter</li>
+            <li>Remarks, after <code>RMK</code></li>
+          </ol>
+          <figure class="mc-report">
+            <figcaption><span><b>KAUS</b> Austin-Bergstrom International · 21 December 2026, 12:53 UTC</span><span class="cat cat-lifr" title="Flight category by AIM 7-1-7">LIFR</span></figcaption>
+            <p class="mc-raw">METAR KAUS 211253Z 17004KT 1SM R36R/2200V3500FT BR OVC002 16/16 A2998 RMK AO2 SLP150 T01560156</p>
+            <table class="mc-rows"><tbody>
+              <tr><th scope="row">METAR</th><td>Routine report</td></tr>
+              <tr><th scope="row">KAUS</th><td>Station: ICAO airport identifier</td></tr>
+              <tr><th scope="row">211253Z</th><td>Observed on the 21st at 12:53 UTC</td></tr>
+              <tr><th scope="row">17004KT</th><td>Wind from 170° true at 4 kt</td></tr>
+              <tr><th scope="row">1SM</th><td>Visibility 1 statute mile</td></tr>
+              <tr><th scope="row">R36R/2200V3500FT</th><td>Runway visual range on runway 36R: varying from 2,200 ft to 3,500 ft</td></tr>
+              <tr><th scope="row">BR</th><td>Mist</td></tr>
+              <tr><th scope="row">OVC002</th><td>Overcast (8 eighths) at 200 ft: the ceiling</td></tr>
+              <tr><th scope="row">16/16</th><td>Temperature 16 °C, dew point 16 °C</td></tr>
+              <tr><th scope="row">A2998</th><td>Altimeter 29.98 inHg</td></tr>
+              <tr><th scope="row">RMK</th><td>Remarks follow</td></tr>
+              <tr><th scope="row">AO2</th><td>Automated station with a precipitation discriminator: it tells liquid from frozen or freezing precipitation</td></tr>
+              <tr><th scope="row">SLP150</th><td>Sea level pressure 1015.0 hPa</td></tr>
+              <tr><th scope="row">T01560156</th><td>Temperature 15.6 °C, dew point 15.6 °C, to the tenth</td></tr>
+            </tbody></table>
+          </figure>
+        </section>
+        <section>
+          <h2>Flight categories</h2>
+          <p>AIM 7-1-7 sorts a report by its ceiling and visibility; the worse of the two decides.</p>
+          <div class="scroll"><table class="codes"><thead><tr><th scope="col">Category</th><th scope="col">Ceiling</th><th scope="col">Visibility</th></tr></thead><tbody>
+            <tr><th scope="row"><span class="cat cat-lifr">LIFR</span></th><td>below 500 ft</td><td>below 1 SM</td></tr>
+            <tr><th scope="row"><span class="cat cat-ifr">IFR</span></th><td>500 to below 1,000 ft</td><td>1 to below 3 SM</td></tr>
+            <tr><th scope="row"><span class="cat cat-mvfr">MVFR</span></th><td>1,000 to 3,000 ft</td><td>3 to 5 SM</td></tr>
+            <tr><th scope="row"><span class="cat cat-vfr">VFR</span></th><td>above 3,000 ft</td><td>above 5 SM</td></tr>
+          </tbody></table></div>
+          <p>The ceiling is the lowest broken or overcast layer, or the vertical visibility into an obscured sky. More in <a href="/blog/cloud-ceiling.html">cloud ceiling in a METAR or TAF</a>; for the forecast, see <a href="/blog/tafs.html">how to read a TAF</a>.</p>
+        </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

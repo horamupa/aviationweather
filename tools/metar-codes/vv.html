@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VV in METAR: Vertical Visibility and VV///</title>
+  <meta name="description" content="VV in a METAR means the sky is obscured: VV003 is a vertical visibility of 300 ft, an indefinite ceiling. What VV/// means and how VV sets the category.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/metar-codes/vv.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="VV in METAR">
+  <meta property="og:description" content="VV in a METAR means the sky is obscured: VV003 is a vertical visibility of 300 ft, an indefinite ceiling. What VV/// means and how VV sets the category.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/metar-codes/vv.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/metar-codes.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" class="mc">
+    <div class="tool-head is-list">
+      <div class="wrap">
+        <h1>VV in METAR</h1>
+        <p class="lede">VV003 means the sky is hidden by fog, snow or another obscuration, and you can see 300 ft up into it. That height is an indefinite ceiling.</p>
+      </div>
+    </div>
+
+    <div class="prose">
+        <section>
+          <h2>What VV means</h2>
+          <p><code>VV</code> and three digits is the vertical visibility, in hundreds of feet, into a total obscuration. The FAA calls it an indefinite ceiling: the vertical visibility upward into a surface-based obscuration. <code>VV001</code> is 100 ft.</p>
+          <p><code>VV///</code> is an obscured sky with no height given in the three digits.</p>
+          <p class="mc-format"><span>Format</span> <code>VV</code>hhh in place of the cloud groups: <code>1/2SM FG VV003</code></p>
+        </section>
+        <section>
+          <h2>VV in a real METAR</h2>
+          <figure class="mc-report">
+            <figcaption><span><b>KHDO</b> South Texas Regional at Hondo · 21 December 2026, 12:43 UTC</span><span class="cat cat-lifr" title="Flight category by AIM 7-1-7">LIFR</span></figcaption>
+            <p class="mc-raw">KHDO 211243Z AUTO 00000KT 1/2SM FG VV003 15/15 A2999 RMK AO2 T01500150</p>
+            <table class="mc-rows"><tbody>
+              <tr><th scope="row">KHDO</th><td>Station: ICAO airport identifier</td></tr>
+              <tr><th scope="row">211243Z</th><td>Observed on the 21st at 12:43 UTC</td></tr>
+              <tr><th scope="row">AUTO</th><td>Fully automated report, no human observer</td></tr>
+              <tr><th scope="row">00000KT</th><td>Wind calm</td></tr>
+              <tr><th scope="row">1/2SM</th><td>Visibility 1/2 statute mile</td></tr>
+              <tr><th scope="row">FG</th><td>Fog</td></tr>
+              <tr><th scope="row">VV003</th><td>Sky obscured, vertical visibility 300 ft: an indefinite ceiling</td></tr>
+              <tr><th scope="row">15/15</th><td>Temperature 15 °C, dew point 15 °C</td></tr>
+              <tr><th scope="row">A2999</th><td>Altimeter 29.99 inHg</td></tr>
+              <tr><th scope="row">RMK</th><td>Remarks follow</td></tr>
+              <tr><th scope="row">AO2</th><td>Automated station with a precipitation discriminator: it tells liquid from frozen or freezing precipitation</td></tr>
+              <tr><th scope="row">T01500150</th><td>Temperature 15.0 °C, dew point 15.0 °C, to the tenth</td></tr>
+            </tbody></table>
+          </figure>
+        </section>
+        <section class="in-app">
+          <div>
+            <h2>Every METAR decoded in the app</h2>
+            <p>Aviation Weather for iPhone decodes every group of the report, METAR and TAF, for your departure, your destination and the route between them. METAR and TAF are free, with no account.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/airport.webp" alt="Airport screen for KSMO in Aviation Weather: wind calm, 10 statute miles, clear below 12,000 ft, QNH 29.96, with the raw METAR below" width="330" height="717" loading="lazy"></div>
+        </section>
+        <section>
+          <h2>When VV is reported</h2>
+          <ul><li>The sky is totally obscured: the layer counts as 8 eighths.</li><li>A ground-based phenomenon that hides only part of the sky is reported as <code>FEW000</code>, <code>SCT000</code> or <code>BKN000</code> instead.</li></ul>
+        </section>
+        <section>
+          <h2>Codes that look like VV</h2>
+          <ul><li><a href="/tools/metar-codes/ovc.html"><code>OVC</code></a>: an overcast cloud layer with a measured base. VV is an obscuration with no base.</li><li><code>BKN000</code>: the sky partially obscured by something at the surface.</li><li><code>VC</code>: in the vicinity, a weather qualifier, not vertical.</li><li><a href="/tools/metar-codes/fg.html"><code>FG</code></a>: fog, the usual cause of a VV group.</li></ul>
+        </section>
+        <section>
+          <h2>What it means for your flight</h2>
+          <p>Vertical visibility counts as the ceiling: the AIM and 14 CFR 1.1 both include obscuration in the definition. VV003 is a 300 ft ceiling, so Hondo is LIFR on both ceiling and visibility.</p>
+          <p>An indefinite ceiling is worse than a cloud base at the same height. The FAA handbook explains that an obscuration limits slant range visibility: at minimums a pilot may see the ground below but not the runway ahead, and the approach cannot be continued.</p>
+        </section>
+        <section class="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">FAQ</h2>
+          <details>
+            <summary>What is VV/// in a METAR?</summary>
+            <p>The sky is obscured, but the vertical visibility is not given: the three digits are slashes.</p>
+          </details>
+          <details>
+            <summary>Is VV a ceiling?</summary>
+            <p>Yes. The ceiling is the lowest broken or overcast layer, or the vertical visibility into an obscuration.</p>
+          </details>
+          <details>
+            <summary>What is VV001?</summary>
+            <p>An indefinite ceiling with a vertical visibility of 100 ft above the ground.</p>
+          </details>
+        </section>
+        <section>
+          <h2>More METAR codes</h2>
+          <p class="mc-links"><a href="/tools/metar-codes.html">All METAR codes</a><a href="/tools/metar-codes/fg.html">FG in METAR</a><a href="/tools/metar-codes/ovc.html">OVC in METAR</a><a href="/tools/metar-codes/bkn.html">BKN in METAR</a><a href="/tools/metar-codes/br.html">BR in METAR</a><a href="/tools/metar-codes/rvr.html">RVR in METAR</a><a href="/blog/cloud-ceiling.html">Cloud ceiling in a METAR or TAF</a></p>
+        </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

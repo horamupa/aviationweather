@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CB in METAR: Cumulonimbus Cloud Code Explained</title>
+  <meta name="description" content="CB in a METAR marks cumulonimbus at a cloud layer, as in FEW026CB. What CB means in the body and in remarks, CB vs TCU, and a real decoded report.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/metar-codes/cb.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CB in METAR">
+  <meta property="og:description" content="CB in a METAR marks cumulonimbus at a cloud layer, as in FEW026CB. What CB means in the body and in remarks, CB vs TCU, and a real decoded report.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/metar-codes/cb.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/metar-codes.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" class="mc">
+    <div class="tool-head is-list">
+      <div class="wrap">
+        <h1>CB in METAR</h1>
+        <p class="lede">CB after a cloud layer means cumulonimbus. FEW026CB is a few cumulonimbus with their base at 2,600 ft.</p>
+      </div>
+    </div>
+
+    <div class="prose">
+        <section>
+          <h2>What CB means</h2>
+          <p><code>CB</code> is cumulonimbus, coded right after the height of its base: <code>SCT008 OVC012CB</code> is “eight hundred scattered, ceiling one thousand two hundred overcast, cumulonimbus clouds”. In the remarks, <code>CB W MOV E</code> is cumulonimbus to the west moving east, and <code>CB DSNT S</code> more than 10 miles south.</p>
+          <p class="mc-format"><span>Format</span> cover and height, then <code>CB</code>: <code>FEW026CB</code>, <code>OVC010CB</code></p>
+        </section>
+        <section>
+          <h2>CB in a real METAR</h2>
+          <figure class="mc-report">
+            <figcaption><span><b>DAAG</b> Algiers Houari Boumediene · 21 December 2026, 16:00 UTC</span><span class="cat cat-vfr" title="Flight category by AIM 7-1-7">VFR</span></figcaption>
+            <p class="mc-raw">DAAG 211600Z 28012G22KT 9999 FEW020 FEW026CB SCT083 15/06 Q1019</p>
+            <table class="mc-rows"><tbody>
+              <tr><th scope="row">DAAG</th><td>Station: ICAO airport identifier</td></tr>
+              <tr><th scope="row">211600Z</th><td>Observed on the 21st at 16:00 UTC</td></tr>
+              <tr><th scope="row">28012G22KT</th><td>Wind from 280° true at 12 kt, gusting to 22 kt</td></tr>
+              <tr><th scope="row">9999</th><td>Visibility 10 km or more</td></tr>
+              <tr><th scope="row">FEW020</th><td>Few clouds (1 to 2 eighths of the sky) at 2,000 ft</td></tr>
+              <tr><th scope="row">FEW026CB</th><td>Few clouds (1 to 2 eighths of the sky) of cumulonimbus at 2,600 ft</td></tr>
+              <tr><th scope="row">SCT083</th><td>Scattered clouds (3 to 4 eighths) at 8,300 ft</td></tr>
+              <tr><th scope="row">15/06</th><td>Temperature 15 °C, dew point 6 °C</td></tr>
+              <tr><th scope="row">Q1019</th><td>QNH 1019 hPa</td></tr>
+            </tbody></table>
+          </figure>
+        </section>
+        <section class="in-app">
+          <div>
+            <h2>Every METAR decoded in the app</h2>
+            <p>Aviation Weather for iPhone decodes every group of the report, METAR and TAF, for your departure, your destination and the route between them. METAR and TAF are free, with no account.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/airport.webp" alt="Airport screen for KSMO in Aviation Weather: wind calm, 10 statute miles, clear below 12,000 ft, QNH 29.96, with the raw METAR below" width="330" height="717" loading="lazy"></div>
+        </section>
+        <section>
+          <h2>When CB is reported</h2>
+          <ul><li>At manual stations, CB is added to the layer it belongs to.</li><li>At manual stations, cumulonimbus not associated with a thunderstorm is also described in the remarks, with direction and movement.</li><li>A TAF carries only CB, not TCU.</li></ul>
+        </section>
+        <section>
+          <h2>Codes that look like CB</h2>
+          <ul><li><a href="/tools/metar-codes/tcu.html"><code>TCU</code></a>: towering cumulus.</li><li><code>TS</code>: thunderstorm, a weather code. Algiers reports CB with no thunderstorm.</li><li><code>CBMAM</code>: cumulonimbus mammatus, in the remarks.</li><li><a href="/tools/metar-codes/vcts.html"><code>VCTS</code></a>: thunderstorm in the vicinity.</li></ul>
+        </section>
+        <section>
+          <h2>What it means for your flight</h2>
+          <p>The flight category ignores cloud type: Algiers is VFR with the CB at FEW026. The hazard is the cloud itself. The AIM lists turbulence, hail, rain, snow, lightning, updrafts, downdrafts and icing in thunderstorms, and advises avoiding a severe thunderstorm by at least 20 miles, especially under the anvil of a large cumulonimbus.</p>
+        </section>
+        <section class="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">FAQ</h2>
+          <details>
+            <summary>What does FEW026CB mean?</summary>
+            <p>A few cumulonimbus clouds, one to two eighths of the sky, with their base at 2,600 ft.</p>
+          </details>
+          <details>
+            <summary>Is CB a thunderstorm?</summary>
+            <p>Not in the code. CB is the cloud; a thunderstorm is <code>TS</code> in the weather group. A report can have CB without TS.</p>
+          </details>
+          <details>
+            <summary>What is the difference between CB and TCU?</summary>
+            <p>CB is cumulonimbus and TCU towering cumulus. Both follow the layer height in a METAR; a TAF uses only CB.</p>
+          </details>
+        </section>
+        <section>
+          <h2>More METAR codes</h2>
+          <p class="mc-links"><a href="/tools/metar-codes.html">All METAR codes</a><a href="/tools/metar-codes/tcu.html">TCU in METAR</a><a href="/tools/metar-codes/tsra.html">TSRA in METAR</a><a href="/tools/metar-codes/vcts.html">VCTS in METAR</a><a href="/tools/metar-codes/shra.html">SHRA in METAR</a><a href="/tools/metar-codes/bkn.html">BKN in METAR</a></p>
+        </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

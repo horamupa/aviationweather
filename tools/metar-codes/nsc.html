@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NSC in METAR: No Significant Cloud Meaning</title>
+  <meta name="description" content="NSC in a METAR means no significant cloud: none below 5,000 ft. How NSC differs from NCD, CAVOK, SKC and CLR, with a real decoded report from Turkey.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/metar-codes/nsc.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NSC in METAR">
+  <meta property="og:description" content="NSC in a METAR means no significant cloud: none below 5,000 ft. How NSC differs from NCD, CAVOK, SKC and CLR, with a real decoded report from Turkey.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/metar-codes/nsc.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/metar-codes.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" class="mc">
+    <div class="tool-head is-list">
+      <div class="wrap">
+        <h1>NSC in METAR</h1>
+        <p class="lede">NSC means no significant cloud: there is no cloud below 5,000 ft. It is used outside the US, and the visibility is still reported on its own.</p>
+      </div>
+    </div>
+
+    <div class="prose">
+        <section>
+          <h2>What NSC means</h2>
+          <p><code>NSC</code> stands in place of the cloud groups when there is no cloud below 5,000 ft. Unlike <code>CAVOK</code>, it says nothing about visibility or weather, so a report can read <code>4000 BR NSC</code>.</p>
+          <p class="mc-format"><span>Format</span> visibility and weather, then <code>NSC</code>: <code>4000 BR NSC</code></p>
+        </section>
+        <section>
+          <h2>NSC in a real METAR</h2>
+          <figure class="mc-report">
+            <figcaption><span><b>LTDA</b> Hatay · 21 December 2026, 20:50 UTC</span><span class="cat cat-ifr" title="Flight category by AIM 7-1-7">IFR</span></figcaption>
+            <p class="mc-raw">LTDA 212050Z VRB02KT 4000 BR NSC 03/02 Q1028 NOSIG</p>
+            <table class="mc-rows"><tbody>
+              <tr><th scope="row">LTDA</th><td>Station: ICAO airport identifier</td></tr>
+              <tr><th scope="row">212050Z</th><td>Observed on the 21st at 20:50 UTC</td></tr>
+              <tr><th scope="row">VRB02KT</th><td>Wind variable in direction at 2 kt</td></tr>
+              <tr><th scope="row">4000</th><td>Visibility 4,000 m</td></tr>
+              <tr><th scope="row">BR</th><td>Mist</td></tr>
+              <tr><th scope="row">NSC</th><td>No significant cloud: none below 5,000 ft</td></tr>
+              <tr><th scope="row">03/02</th><td>Temperature 3 °C, dew point 2 °C</td></tr>
+              <tr><th scope="row">Q1028</th><td>QNH 1028 hPa</td></tr>
+              <tr><th scope="row">NOSIG</th><td>Trend: no significant change expected in the next 2 hours</td></tr>
+            </tbody></table>
+          </figure>
+        </section>
+        <section class="in-app">
+          <div>
+            <h2>Every METAR decoded in the app</h2>
+            <p>Aviation Weather for iPhone decodes every group of the report, METAR and TAF, for your departure, your destination and the route between them. METAR and TAF are free, with no account.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/airport.webp" alt="Airport screen for KSMO in Aviation Weather: wind calm, 10 statute miles, clear below 12,000 ft, QNH 29.96, with the raw METAR below" width="330" height="717" loading="lazy"></div>
+        </section>
+        <section>
+          <h2>When NSC is reported</h2>
+          <ul><li>No cloud below 5,000 ft.</li><li>Visibility and present weather are reported in their own groups.</li></ul>
+        </section>
+        <section>
+          <h2>US and ICAO differences</h2>
+          <ul><li>US METARs do not use NSC. They report <code>SKC</code> from an observer or <code>CLR</code> from an automated station, which means no clouds detected at or below 12,000 ft.</li></ul>
+        </section>
+        <section>
+          <h2>Codes that look like NSC</h2>
+          <ul><li><a href="/tools/metar-codes/ncd.html"><code>NCD</code></a>: no cloud detected, from an automated station.</li><li><a href="/tools/metar-codes/cavok.html"><code>CAVOK</code></a>: no cloud below 5,000 ft or the MSA, plus 10 km visibility and no significant weather.</li><li><code>SKC</code>: sky clear, US observer.</li><li><code>CLR</code>: no clouds at or below 12,000 ft, US automated station.</li><li><code>NSW</code>: no significant weather, in a trend or TAF.</li></ul>
+        </section>
+        <section>
+          <h2>What it means for your flight</h2>
+          <p>NSC rules out a ceiling below 5,000 ft, so the category depends on the visibility. Hatay's 4,000 m is about 2.5 SM: IFR by AIM 7-1-7, under a sky with no significant cloud.</p>
+        </section>
+        <section class="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">FAQ</h2>
+          <details>
+            <summary>What is the difference between NSC and NCD?</summary>
+            <p>NSC is no significant cloud, none below 5,000 ft. NCD is no cloud detected, used in automated reports.</p>
+          </details>
+          <details>
+            <summary>Does NSC mean clear sky?</summary>
+            <p>No. Cloud at or above 5,000 ft can still be present.</p>
+          </details>
+          <details>
+            <summary>Is NSC used in US METARs?</summary>
+            <p>No. US reports use SKC or CLR.</p>
+          </details>
+        </section>
+        <section>
+          <h2>More METAR codes</h2>
+          <p class="mc-links"><a href="/tools/metar-codes.html">All METAR codes</a><a href="/tools/metar-codes/ncd.html">NCD in METAR</a><a href="/tools/metar-codes/cavok.html">CAVOK in METAR</a><a href="/tools/metar-codes/br.html">BR in METAR</a><a href="/tools/metar-codes/nosig.html">NOSIG in METAR</a><a href="/blog/cloud-ceiling.html">Cloud ceiling in a METAR or TAF</a></p>
+        </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

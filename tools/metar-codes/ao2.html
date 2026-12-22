@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AO2 in METAR: Automated Station Type Explained</title>
+  <meta name="description" content="AO2 in a METAR remark means an automated station with a precipitation discriminator; AO1 has none. How AO2 relates to AUTO, with a real decoded report.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/metar-codes/ao2.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AO2 in METAR">
+  <meta property="og:description" content="AO2 in a METAR remark means an automated station with a precipitation discriminator; AO1 has none. How AO2 relates to AUTO, with a real decoded report.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/metar-codes/ao2.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/metar-codes.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" class="mc">
+    <div class="tool-head is-list">
+      <div class="wrap">
+        <h1>AO2 in METAR</h1>
+        <p class="lede">AO2 is the first remark of most US reports. It says the report comes from an automated station that can tell rain from snow.</p>
+      </div>
+    </div>
+
+    <div class="prose">
+        <section>
+          <h2>What AO2 means</h2>
+          <p><code>AO1</code> or <code>AO2</code> is coded in every METAR and SPECI from an automated station. <code>AO2</code> stations have a precipitation discriminator, which can tell liquid from frozen or freezing precipitation. <code>AO1</code> stations do not.</p>
+          <p class="mc-format"><span>Format</span> <code>RMK AO2</code>, the first remark after <code>RMK</code> on an automated station</p>
+        </section>
+        <section>
+          <h2>AO2 in a real METAR</h2>
+          <figure class="mc-report">
+            <figcaption><span><b>KCNI</b> Cherokee County Regional · 21 December 2026, 02:55 UTC</span><span class="cat cat-vfr" title="Flight category by AIM 7-1-7">VFR</span></figcaption>
+            <p class="mc-raw">KCNI 210255Z AUTO 00000KT 10SM CLR 03/M02 A3013 RMK AO2 T00331022</p>
+            <table class="mc-rows"><tbody>
+              <tr><th scope="row">KCNI</th><td>Station: ICAO airport identifier</td></tr>
+              <tr><th scope="row">210255Z</th><td>Observed on the 21st at 02:55 UTC</td></tr>
+              <tr><th scope="row">AUTO</th><td>Fully automated report, no human observer</td></tr>
+              <tr><th scope="row">00000KT</th><td>Wind calm</td></tr>
+              <tr><th scope="row">10SM</th><td>Visibility 10 statute miles or more</td></tr>
+              <tr><th scope="row">CLR</th><td>No clouds detected at or below 12,000 ft (automated station)</td></tr>
+              <tr><th scope="row">03/M02</th><td>Temperature 3 °C, dew point −2 °C</td></tr>
+              <tr><th scope="row">A3013</th><td>Altimeter 30.13 inHg</td></tr>
+              <tr><th scope="row">RMK</th><td>Remarks follow</td></tr>
+              <tr><th scope="row">AO2</th><td>Automated station with a precipitation discriminator: it tells liquid from frozen or freezing precipitation</td></tr>
+              <tr><th scope="row">T00331022</th><td>Temperature 3.3 °C, dew point −2.2 °C, to the tenth</td></tr>
+            </tbody></table>
+          </figure>
+        </section>
+        <section class="in-app">
+          <div>
+            <h2>Every METAR decoded in the app</h2>
+            <p>Aviation Weather for iPhone decodes every group of the report, METAR and TAF, for your departure, your destination and the route between them. METAR and TAF are free, with no account.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/airport.webp" alt="Airport screen for KSMO in Aviation Weather: wind calm, 10 statute miles, clear below 12,000 ft, QNH 29.96, with the raw METAR below" width="330" height="717" loading="lazy"></div>
+        </section>
+        <section>
+          <h2>When AO2 is reported</h2>
+          <ul><li>In every report from an automated station, in the remarks.</li><li>When <code>AUTO</code> is in the body, the type of sensor equipment is coded in the remarks as AO1 or AO2.</li><li>With no <code>AUTO</code> in the body, the report was made by an observer or the automated report had human augmentation or backup. AO2 can still appear in such a report.</li></ul>
+        </section>
+        <section>
+          <h2>Codes that look like AO2</h2>
+          <ul><li><code>AO1</code>: automated station without a precipitation discriminator.</li><li><code>AUTO</code>: fully automated report with no human intervention, in the body.</li><li><code>FZRANO</code>: freezing rain sensor not operating. <code>PWINO</code> is the present weather sensor, <code>TSNO</code> lightning detection.</li></ul>
+        </section>
+        <section>
+          <h2>What it means for your flight</h2>
+          <p>AO2 does not change the flight category. It tells you how far to trust the weather group: an AO2 station can report freezing rain or ice pellets, an AO1 station cannot tell them from rain.</p>
+          <p>Lightning seen by an automated system is reported as <code>TS</code> within 5 NM, <code>VCTS</code> from 5 to 10 NM and <code>LTG DSNT</code> in the remarks from 10 to 30 NM.</p>
+        </section>
+        <section class="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">FAQ</h2>
+          <details>
+            <summary>What does AO2 mean in a METAR?</summary>
+            <p>Automated station with a precipitation discriminator.</p>
+          </details>
+          <details>
+            <summary>What is the difference between AO1 and AO2?</summary>
+            <p>AO2 can tell liquid from frozen or freezing precipitation. AO1 cannot.</p>
+          </details>
+          <details>
+            <summary>Does AO2 mean the report is automated?</summary>
+            <p>It means the station is automated. <code>AUTO</code> in the body says the report itself had no human intervention.</p>
+          </details>
+        </section>
+        <section>
+          <h2>More METAR codes</h2>
+          <p class="mc-links"><a href="/tools/metar-codes.html">All METAR codes</a><a href="/tools/metar-codes/rmk.html">RMK in METAR</a><a href="/tools/metar-codes/slp.html">SLP in METAR</a><a href="/tools/metar-codes/fzra.html">FZRA in METAR</a><a href="/tools/metar-codes/pl.html">PL in METAR</a><a href="/tools/metar-codes/ncd.html">NCD in METAR</a><a href="/tools/metar-codes/speci.html">SPECI in METAR</a></p>
+        </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

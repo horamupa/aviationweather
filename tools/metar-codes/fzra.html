@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FZRA in METAR: Freezing Rain Explained</title>
+  <meta name="description" content="FZRA in a METAR means freezing rain: rain that freezes on contact. -FZRA, FZRA and +FZRA, the SPECI rule, FZRANO, and a real decoded report.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/metar-codes/fzra.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FZRA in METAR">
+  <meta property="og:description" content="FZRA in a METAR means freezing rain: rain that freezes on contact. -FZRA, FZRA and +FZRA, the SPECI rule, FZRANO, and a real decoded report.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/metar-codes/fzra.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/metar-codes.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" class="mc">
+    <div class="tool-head is-list">
+      <div class="wrap">
+        <h1>FZRA in METAR</h1>
+        <p class="lede">FZRA is freezing rain: supercooled rain that freezes when it touches the ground or an aircraft.</p>
+      </div>
+    </div>
+
+    <div class="prose">
+        <section>
+          <h2>What FZRA means</h2>
+          <p>Freezing rain is rain at air temperatures below 0 °C that stays liquid and freezes on contact with objects on the ground or in the air. Rain drops are larger than 0.5 mm; freezing drizzle, <code>FZDZ</code>, has smaller drops.</p>
+          <p><code>FZ</code> is coded only with fog, drizzle or rain, and never with showers.</p>
+          <p class="mc-format"><span>Format</span> [<code>-</code>|<code>+</code>]<code>FZRA</code> in the weather group: <code>-FZRA</code></p>
+        </section>
+        <section>
+          <h2>FZRA in a real METAR</h2>
+          <figure class="mc-report">
+            <figcaption><span><b>EFKS</b> Kuusamo · 21 December 2026, 11:50 UTC</span><span class="cat cat-lifr" title="Flight category by AIM 7-1-7">LIFR</span></figcaption>
+            <p class="mc-raw">EFKS 211150Z AUTO 18008KT 4200 -FZRA OVC002 M00/M01 Q1003</p>
+            <table class="mc-rows"><tbody>
+              <tr><th scope="row">EFKS</th><td>Station: ICAO airport identifier</td></tr>
+              <tr><th scope="row">211150Z</th><td>Observed on the 21st at 11:50 UTC</td></tr>
+              <tr><th scope="row">AUTO</th><td>Fully automated report, no human observer</td></tr>
+              <tr><th scope="row">18008KT</th><td>Wind from 180° true at 8 kt</td></tr>
+              <tr><th scope="row">4200</th><td>Visibility 4,200 m</td></tr>
+              <tr><th scope="row">-FZRA</th><td>Light freezing rain</td></tr>
+              <tr><th scope="row">OVC002</th><td>Overcast (8 eighths) at 200 ft: the ceiling</td></tr>
+              <tr><th scope="row">M00/M01</th><td>Temperature just below 0 °C, dew point −1 °C</td></tr>
+              <tr><th scope="row">Q1003</th><td>QNH 1003 hPa</td></tr>
+            </tbody></table>
+          </figure>
+        </section>
+        <section class="in-app">
+          <div>
+            <h2>Every METAR decoded in the app</h2>
+            <p>Aviation Weather for iPhone decodes every group of the report, METAR and TAF, for your departure, your destination and the route between them. METAR and TAF are free, with no account.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/airport.webp" alt="Airport screen for KSMO in Aviation Weather: wind calm, 10 statute miles, clear below 12,000 ft, QNH 29.96, with the raw METAR below" width="330" height="717" loading="lazy"></div>
+        </section>
+        <section>
+          <h2>When FZRA is reported</h2>
+          <ul><li>A SPECI is issued when freezing precipitation begins, ends or changes intensity.</li><li>An automated station needs a precipitation discriminator (<code>AO2</code>) to report it. <code>FZRANO</code> in the remarks means the freezing rain sensor is not operating.</li><li><code>REFZRA</code> is freezing rain in the recent past.</li></ul>
+        </section>
+        <section>
+          <h2>Codes that look like FZRA</h2>
+          <ul><li><code>FZDZ</code>: freezing drizzle, drops of 0.05 to 0.5 mm.</li><li><a href="/tools/metar-codes/pl.html"><code>PL</code></a>: ice pellets.</li><li><code>FZFG</code>: freezing fog.</li><li><code>RA</code>: rain.</li><li><code>REFZRA</code>: recent freezing rain.</li></ul>
+        </section>
+        <section>
+          <h2>What it means for your flight</h2>
+          <p>Kuusamo's overcast at 200 ft makes it LIFR. The bigger issue is the rain itself: freezing rain is an icing hazard, because supercooled drops freeze after contact with aircraft surfaces. Treat FZRA at the field or on the route as icing, and check the icing forecast before you go.</p>
+        </section>
+        <section class="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">FAQ</h2>
+          <details>
+            <summary>What does -FZRA mean?</summary>
+            <p>Light freezing rain.</p>
+          </details>
+          <details>
+            <summary>What is the difference between FZRA and FZDZ?</summary>
+            <p>Drop size. Rain drops are larger than 0.5 mm; drizzle drops are between 0.05 and 0.5 mm.</p>
+          </details>
+          <details>
+            <summary>What does FZRANO mean?</summary>
+            <p>The freezing rain sensor of an automated station is not operating.</p>
+          </details>
+        </section>
+        <section>
+          <h2>More METAR codes</h2>
+          <p class="mc-links"><a href="/tools/metar-codes.html">All METAR codes</a><a href="/tools/metar-codes/pl.html">PL in METAR</a><a href="/tools/metar-codes/fg.html">FG in METAR</a><a href="/tools/metar-codes/ao2.html">AO2 in METAR</a><a href="/tools/metar-codes/speci.html">SPECI in METAR</a><a href="/tools/metar-codes/rmk.html">RMK in METAR</a></p>
+        </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

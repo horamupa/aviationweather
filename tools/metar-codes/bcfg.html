@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BCFG in METAR: Fog Patches Explained</title>
+  <meta name="description" content="BCFG in a METAR means patches of fog. How BCFG differs from FG, MIFG and PRFG, with a real report from Wrocław that also gives a minimum visibility.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/metar-codes/bcfg.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BCFG in METAR">
+  <meta property="og:description" content="BCFG in a METAR means patches of fog. How BCFG differs from FG, MIFG and PRFG, with a real report from Wrocław that also gives a minimum visibility.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/metar-codes/bcfg.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/metar-codes.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" class="mc">
+    <div class="tool-head is-list">
+      <div class="wrap">
+        <h1>BCFG in METAR</h1>
+        <p class="lede">BCFG is fog in patches: BC is the descriptor for patches, and it is used only with fog.</p>
+      </div>
+    </div>
+
+    <div class="prose">
+        <section>
+          <h2>What BCFG means</h2>
+          <p><code>BC</code> means patches, and like <code>MI</code> and <code>PR</code> it is coded only with fog. <code>BCFG</code> is patches of fog.</p>
+          <p class="mc-format"><span>Format</span> <code>BCFG</code> in the weather group: <code>3000 0500W BCFG BR</code></p>
+        </section>
+        <section>
+          <h2>BCFG in a real METAR</h2>
+          <figure class="mc-report">
+            <figcaption><span><b>EPWR</b> Wrocław · 21 December 2026, 17:00 UTC</span><span class="cat cat-ifr" title="Flight category by AIM 7-1-7">IFR</span></figcaption>
+            <p class="mc-raw">EPWR 211700Z VRB01KT 3000 0500W BCFG BR NSC 03/03 Q1007</p>
+            <table class="mc-rows"><tbody>
+              <tr><th scope="row">EPWR</th><td>Station: ICAO airport identifier</td></tr>
+              <tr><th scope="row">211700Z</th><td>Observed on the 21st at 17:00 UTC</td></tr>
+              <tr><th scope="row">VRB01KT</th><td>Wind variable in direction at 1 kt</td></tr>
+              <tr><th scope="row">3000</th><td>Visibility 3,000 m</td></tr>
+              <tr><th scope="row">0500W</th><td>Minimum visibility 500 m to the west</td></tr>
+              <tr><th scope="row">BCFG</th><td>Patches of fog</td></tr>
+              <tr><th scope="row">BR</th><td>Mist</td></tr>
+              <tr><th scope="row">NSC</th><td>No significant cloud: none below 5,000 ft</td></tr>
+              <tr><th scope="row">03/03</th><td>Temperature 3 °C, dew point 3 °C</td></tr>
+              <tr><th scope="row">Q1007</th><td>QNH 1007 hPa</td></tr>
+            </tbody></table>
+          </figure>
+          <p><code>0500W</code> is a minimum visibility: 500 m to the west, with 3,000 m prevailing. It is added when the visibility in one direction is below 1,500 m or below half the prevailing visibility.</p>
+        </section>
+        <section class="in-app">
+          <div>
+            <h2>Every METAR decoded in the app</h2>
+            <p>Aviation Weather for iPhone decodes every group of the report, METAR and TAF, for your departure, your destination and the route between them. METAR and TAF are free, with no account.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/airport.webp" alt="Airport screen for KSMO in Aviation Weather: wind calm, 10 statute miles, clear below 12,000 ft, QNH 29.96, with the raw METAR below" width="330" height="717" loading="lazy"></div>
+        </section>
+        <section>
+          <h2>When BCFG is reported</h2>
+          <ul><li>Fog patches are an exception to the rule that obscurations are coded only below 7 SM.</li><li>BC is coded only with FG.</li></ul>
+        </section>
+        <section>
+          <h2>Codes that look like BCFG</h2>
+          <ul><li><a href="/tools/metar-codes/fg.html"><code>FG</code></a>: fog.</li><li><a href="/tools/metar-codes/mifg.html"><code>MIFG</code></a>: shallow fog.</li><li><code>PRFG</code>: partial fog.</li><li><a href="/tools/metar-codes/br.html"><code>BR</code></a>: mist, often reported with BCFG.</li></ul>
+        </section>
+        <section>
+          <h2>What it means for your flight</h2>
+          <p>Wrocław's 3,000 m prevailing visibility is about 1.9 SM: IFR. The patch to the west is down to 500 m, so the runway you use may be in much worse visibility than the prevailing value.</p>
+        </section>
+        <section class="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">FAQ</h2>
+          <details>
+            <summary>What does BCFG mean in a METAR?</summary>
+            <p>Patches of fog.</p>
+          </details>
+          <details>
+            <summary>What is the difference between BCFG and MIFG?</summary>
+            <p>BCFG is fog in patches across the area; MIFG is shallow fog.</p>
+          </details>
+          <details>
+            <summary>What does 0500W mean next to BCFG?</summary>
+            <p>A minimum visibility of 500 m to the west.</p>
+          </details>
+        </section>
+        <section>
+          <h2>More METAR codes</h2>
+          <p class="mc-links"><a href="/tools/metar-codes.html">All METAR codes</a><a href="/tools/metar-codes/mifg.html">MIFG in METAR</a><a href="/tools/metar-codes/fg.html">FG in METAR</a><a href="/tools/metar-codes/br.html">BR in METAR</a><a href="/tools/metar-codes/vv.html">VV in METAR</a><a href="/tools/metar-codes/rvr.html">RVR in METAR</a></p>
+        </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

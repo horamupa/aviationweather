@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HZ in METAR: Haze Code and Visibility</title>
+  <meta name="description" content="HZ in a METAR means haze, an obscuration reported when visibility is below 7 miles. How HZ differs from BR, FU and DU, with a real decoded haze report.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/metar-codes/hz.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="HZ in METAR">
+  <meta property="og:description" content="HZ in a METAR means haze, an obscuration reported when visibility is below 7 miles. How HZ differs from BR, FU and DU, with a real decoded haze report.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/metar-codes/hz.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/metar-codes.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" class="mc">
+    <div class="tool-head is-list">
+      <div class="wrap">
+        <h1>HZ in METAR</h1>
+        <p class="lede">HZ is haze: an obscuration that reduces the visibility. A US report names it when the visibility is below 7 statute miles.</p>
+      </div>
+    </div>
+
+    <div class="prose">
+        <section>
+          <h2>What HZ means</h2>
+          <p><code>HZ</code> is haze, one of the obscurations: phenomena other than precipitation that reduce the horizontal visibility. When the visibility is less than 7 SM, the report names what obscures it, such as fog, haze or smoke.</p>
+          <p class="mc-format"><span>Format</span> visibility, then <code>HZ</code>: <code>4SM HZ</code></p>
+        </section>
+        <section>
+          <h2>HZ in a real METAR</h2>
+          <figure class="mc-report">
+            <figcaption><span><b>KMWK</b> Mount Airy/Surry County · 22 December 2026, 02:15 UTC</span><span class="cat cat-mvfr" title="Flight category by AIM 7-1-7">MVFR</span></figcaption>
+            <p class="mc-raw">KMWK 220215Z AUTO 05002KT 4SM HZ CLR 05/00 A3012 RMK AO2</p>
+            <table class="mc-rows"><tbody>
+              <tr><th scope="row">KMWK</th><td>Station: ICAO airport identifier</td></tr>
+              <tr><th scope="row">220215Z</th><td>Observed on the 22nd at 02:15 UTC</td></tr>
+              <tr><th scope="row">AUTO</th><td>Fully automated report, no human observer</td></tr>
+              <tr><th scope="row">05002KT</th><td>Wind from 050° true at 2 kt</td></tr>
+              <tr><th scope="row">4SM</th><td>Visibility 4 statute miles</td></tr>
+              <tr><th scope="row">HZ</th><td>Haze</td></tr>
+              <tr><th scope="row">CLR</th><td>No clouds detected at or below 12,000 ft (automated station)</td></tr>
+              <tr><th scope="row">05/00</th><td>Temperature 5 °C, dew point 0 °C</td></tr>
+              <tr><th scope="row">A3012</th><td>Altimeter 30.12 inHg</td></tr>
+              <tr><th scope="row">RMK</th><td>Remarks follow</td></tr>
+              <tr><th scope="row">AO2</th><td>Automated station with a precipitation discriminator: it tells liquid from frozen or freezing precipitation</td></tr>
+            </tbody></table>
+          </figure>
+        </section>
+        <section class="in-app">
+          <div>
+            <h2>Every METAR decoded in the app</h2>
+            <p>Aviation Weather for iPhone decodes every group of the report, METAR and TAF, for your departure, your destination and the route between them. METAR and TAF are free, with no account.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/airport.webp" alt="Airport screen for KSMO in Aviation Weather: wind calm, 10 statute miles, clear below 12,000 ft, QNH 29.96, with the raw METAR below" width="330" height="717" loading="lazy"></div>
+        </section>
+        <section>
+          <h2>When HZ is reported</h2>
+          <ul><li>Surface visibility less than 7 SM, or the haze is operationally significant.</li><li>Up to three present weather groups can stand together, such as <code>-RA HZ</code>.</li></ul>
+        </section>
+        <section>
+          <h2>Codes that look like HZ</h2>
+          <ul><li><a href="/tools/metar-codes/br.html"><code>BR</code></a>: mist, visibility 5/8 SM to 6 SM.</li><li><a href="/tools/metar-codes/fu.html"><code>FU</code></a>: smoke.</li><li><code>DU</code>: widespread dust.</li><li><code>SA</code>: sand.</li><li><code>BRHZ</code>: mist and haze together.</li></ul>
+        </section>
+        <section>
+          <h2>What it means for your flight</h2>
+          <p>Mount Airy reports 4 SM in haze with no clouds detected: MVFR on visibility alone, since 3 to 5 SM is the MVFR band in AIM 7-1-7. The AIM uses haze as an example cause: “MVFR CIG HZ FU” is marginal VFR from both ceiling and visibility, restricted by haze and smoke.</p>
+        </section>
+        <section class="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">FAQ</h2>
+          <details>
+            <summary>What does HZ mean in a METAR?</summary>
+            <p>Haze, an obscuration that reduces the visibility.</p>
+          </details>
+          <details>
+            <summary>What is the difference between HZ and BR?</summary>
+            <p>Both are obscurations. BR (mist) has a visibility band in the AIM key, 5/8 SM to 6 SM, and turns into fog below it. HZ has no band and is reported whenever it is the cause of a visibility below 7 SM.</p>
+          </details>
+          <details>
+            <summary>Is haze VFR?</summary>
+            <p>It depends on the visibility it leaves: more than 5 SM can be VFR, 3 to 5 SM is MVFR, below 3 SM IFR.</p>
+          </details>
+        </section>
+        <section>
+          <h2>More METAR codes</h2>
+          <p class="mc-links"><a href="/tools/metar-codes.html">All METAR codes</a><a href="/tools/metar-codes/br.html">BR in METAR</a><a href="/tools/metar-codes/fu.html">FU in METAR</a><a href="/tools/metar-codes/fg.html">FG in METAR</a><a href="/tools/metar-codes/bcfg.html">BCFG in METAR</a></p>
+        </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

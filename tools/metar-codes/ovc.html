@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OVC in METAR: Overcast Cloud Layer Explained</title>
+  <meta name="description" content="OVC in a METAR means overcast: 8 eighths of the sky covered. OVC029 is an overcast ceiling at 2,900 ft. How OVC sets the ceiling and flight category.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/metar-codes/ovc.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OVC in METAR">
+  <meta property="og:description" content="OVC in a METAR means overcast: 8 eighths of the sky covered. OVC029 is an overcast ceiling at 2,900 ft. How OVC sets the ceiling and flight category.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/metar-codes/ovc.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/metar-codes.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" class="mc">
+    <div class="tool-head is-list">
+      <div class="wrap">
+        <h1>OVC in METAR</h1>
+        <p class="lede">OVC is overcast: the whole sky covered. OVC029 is an overcast layer at 2,900 ft above the ground, and it is a ceiling.</p>
+      </div>
+    </div>
+
+    <div class="prose">
+        <section>
+          <h2>What OVC means</h2>
+          <p><code>OVC</code> and three digits is an overcast layer, 8 eighths of the sky, with its base in hundreds of feet above ground level. The sky condition is coded from the lowest layer up and ends at the first overcast layer.</p>
+          <p>Each layer counts the sky covered by it and every layer below it, so <code>FEW020 OVC029</code> means the sky is fully covered from 2,900 ft.</p>
+          <p class="mc-format"><span>Format</span> <code>OVC</code>hhh: <code>OVC029</code>, <code>OVC010CB</code></p>
+        </section>
+        <section>
+          <h2>OVC in a real METAR</h2>
+          <figure class="mc-report">
+            <figcaption><span><b>KXNA</b> Northwest Arkansas National · 22 December 2026, 01:53 UTC</span><span class="cat cat-mvfr" title="Flight category by AIM 7-1-7">MVFR</span></figcaption>
+            <p class="mc-raw">KXNA 220153Z 18015KT 10SM FEW020 OVC029 14/12 A2978 RMK AO2 SLP080 T01440117</p>
+            <table class="mc-rows"><tbody>
+              <tr><th scope="row">KXNA</th><td>Station: ICAO airport identifier</td></tr>
+              <tr><th scope="row">220153Z</th><td>Observed on the 22nd at 01:53 UTC</td></tr>
+              <tr><th scope="row">18015KT</th><td>Wind from 180° true at 15 kt</td></tr>
+              <tr><th scope="row">10SM</th><td>Visibility 10 statute miles or more</td></tr>
+              <tr><th scope="row">FEW020</th><td>Few clouds (1 to 2 eighths of the sky) at 2,000 ft</td></tr>
+              <tr><th scope="row">OVC029</th><td>Overcast (8 eighths) at 2,900 ft: the ceiling</td></tr>
+              <tr><th scope="row">14/12</th><td>Temperature 14 °C, dew point 12 °C</td></tr>
+              <tr><th scope="row">A2978</th><td>Altimeter 29.78 inHg</td></tr>
+              <tr><th scope="row">RMK</th><td>Remarks follow</td></tr>
+              <tr><th scope="row">AO2</th><td>Automated station with a precipitation discriminator: it tells liquid from frozen or freezing precipitation</td></tr>
+              <tr><th scope="row">SLP080</th><td>Sea level pressure 1008.0 hPa</td></tr>
+              <tr><th scope="row">T01440117</th><td>Temperature 14.4 °C, dew point 11.7 °C, to the tenth</td></tr>
+            </tbody></table>
+          </figure>
+        </section>
+        <section class="in-app">
+          <div>
+            <h2>Every METAR decoded in the app</h2>
+            <p>Aviation Weather for iPhone decodes every group of the report, METAR and TAF, for your departure, your destination and the route between them. METAR and TAF are free, with no account.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/airport.webp" alt="Airport screen for KSMO in Aviation Weather: wind calm, 10 statute miles, clear below 12,000 ft, QNH 29.96, with the raw METAR below" width="330" height="717" loading="lazy"></div>
+        </section>
+        <section>
+          <h2>When OVC is reported</h2>
+          <ul><li>8 eighths of the sky covered.</li><li>Heights step by 100 ft up to 5,000 ft, by 500 ft to 10,000 ft and by 1,000 ft above.</li><li>A ceiling change through 3,000, 1,500, 1,000 or 500 ft, or the lowest approach minimum, triggers a SPECI.</li></ul>
+        </section>
+        <section>
+          <h2>Codes that look like OVC</h2>
+          <ul><li><a href="/tools/metar-codes/bkn.html"><code>BKN</code></a>: broken, 5 to 7 eighths: also a ceiling.</li><li><a href="/tools/metar-codes/vv.html"><code>VV</code></a>: an obscured sky with a vertical visibility, not a cloud base.</li><li><code>SCT</code>: scattered, 3 to 4 eighths: not a ceiling.</li></ul>
+        </section>
+        <section>
+          <h2>What it means for your flight</h2>
+          <p>The ceiling is the lowest broken or overcast layer. Northwest Arkansas has no broken layer, so OVC029 is the ceiling: 2,900 ft, within the MVFR band of 1,000 to 3,000 ft, while 10 SM visibility alone would be VFR.</p>
+        </section>
+        <section class="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">FAQ</h2>
+          <details>
+            <summary>What does OVC mean in a METAR?</summary>
+            <p>Overcast: 8 eighths of the sky covered at the height that follows.</p>
+          </details>
+          <details>
+            <summary>Is overcast always a ceiling?</summary>
+            <p>Yes. A broken or overcast layer is a ceiling; the lowest one sets it.</p>
+          </details>
+          <details>
+            <summary>Can there be clouds above OVC?</summary>
+            <p>The report does not say: the sky condition ends at the first overcast layer.</p>
+          </details>
+        </section>
+        <section>
+          <h2>More METAR codes</h2>
+          <p class="mc-links"><a href="/tools/metar-codes.html">All METAR codes</a><a href="/tools/metar-codes/bkn.html">BKN in METAR</a><a href="/tools/metar-codes/vv.html">VV in METAR</a><a href="/tools/metar-codes/cb.html">CB in METAR</a><a href="/tools/metar-codes/tcu.html">TCU in METAR</a><a href="/tools/metar-codes/speci.html">SPECI in METAR</a><a href="/blog/cloud-ceiling.html">Cloud ceiling in a METAR or TAF</a></p>
+        </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FG in METAR: Fog, Visibility Below 5/8 Mile</title>
+  <meta name="description" content="FG in a METAR means fog: visibility below 5/8 statute mile. How FG differs from BR mist, FZFG, MIFG and BCFG, with a real decoded fog report.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/metar-codes/fg.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FG in METAR">
+  <meta property="og:description" content="FG in a METAR means fog: visibility below 5/8 statute mile. How FG differs from BR mist, FZFG, MIFG and BCFG, with a real decoded fog report.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/metar-codes/fg.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/metar-codes.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" class="mc">
+    <div class="tool-head is-list">
+      <div class="wrap">
+        <h1>FG in METAR</h1>
+        <p class="lede">FG is fog. In a US METAR it appears only when the visibility is less than 5/8 SM; at 5/8 SM or more the same obscuration is BR, mist.</p>
+      </div>
+    </div>
+
+    <div class="prose">
+        <section>
+          <h2>What FG means</h2>
+          <p><code>FG</code> is fog, an obscuration reported when the visibility is less than 5/8 statute mile. It is the only phenomenon that takes the descriptors shallow (<code>MIFG</code>), partial (<code>PRFG</code>) and patches (<code>BCFG</code>). It can also be freezing (<code>FZFG</code>) or in the vicinity (<code>VCFG</code>, 5 to 10 SM away).</p>
+          <p class="mc-format"><span>Format</span> visibility, then <code>FG</code>: <code>1/2SM FG</code>, often with <code>VV</code> for an obscured sky</p>
+        </section>
+        <section>
+          <h2>FG in a real METAR</h2>
+          <figure class="mc-report">
+            <figcaption><span><b>KERV</b> Kerrville Municipal · 21 December 2026, 09:35 UTC</span><span class="cat cat-lifr" title="Flight category by AIM 7-1-7">LIFR</span></figcaption>
+            <p class="mc-raw">KERV 210935Z AUTO 15004KT 1/2SM FG OVC002 14/14 A3001 RMK AO2 T01430140</p>
+            <table class="mc-rows"><tbody>
+              <tr><th scope="row">KERV</th><td>Station: ICAO airport identifier</td></tr>
+              <tr><th scope="row">210935Z</th><td>Observed on the 21st at 09:35 UTC</td></tr>
+              <tr><th scope="row">AUTO</th><td>Fully automated report, no human observer</td></tr>
+              <tr><th scope="row">15004KT</th><td>Wind from 150° true at 4 kt</td></tr>
+              <tr><th scope="row">1/2SM</th><td>Visibility 1/2 statute mile</td></tr>
+              <tr><th scope="row">FG</th><td>Fog</td></tr>
+              <tr><th scope="row">OVC002</th><td>Overcast (8 eighths) at 200 ft: the ceiling</td></tr>
+              <tr><th scope="row">14/14</th><td>Temperature 14 °C, dew point 14 °C</td></tr>
+              <tr><th scope="row">A3001</th><td>Altimeter 30.01 inHg</td></tr>
+              <tr><th scope="row">RMK</th><td>Remarks follow</td></tr>
+              <tr><th scope="row">AO2</th><td>Automated station with a precipitation discriminator: it tells liquid from frozen or freezing precipitation</td></tr>
+              <tr><th scope="row">T01430140</th><td>Temperature 14.3 °C, dew point 14.0 °C, to the tenth</td></tr>
+            </tbody></table>
+          </figure>
+        </section>
+        <section class="in-app">
+          <div>
+            <h2>Every METAR decoded in the app</h2>
+            <p>Aviation Weather for iPhone decodes every group of the report, METAR and TAF, for your departure, your destination and the route between them. METAR and TAF are free, with no account.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/airport.webp" alt="Airport screen for KSMO in Aviation Weather: wind calm, 10 statute miles, clear below 12,000 ft, QNH 29.96, with the raw METAR below" width="330" height="717" loading="lazy"></div>
+        </section>
+        <section>
+          <h2>When FG is reported</h2>
+          <ul><li>Visibility less than 5/8 SM. Otherwise the obscuration is <code>BR</code>.</li><li>Shallow, partial and patchy fog are exceptions to the rule that obscurations are coded only below 7 SM.</li><li>A SPECI follows when the visibility drops below 3, 2, 1, 1/2 or 1/4 SM, or below the lowest standard approach minimum.</li></ul>
+        </section>
+        <section>
+          <h2>Codes that look like FG</h2>
+          <ul><li><a href="/tools/metar-codes/br.html"><code>BR</code></a>: mist: the same obscuration at 5/8 SM or more.</li><li><a href="/tools/metar-codes/mifg.html"><code>MIFG</code></a>: shallow fog.</li><li><a href="/tools/metar-codes/bcfg.html"><code>BCFG</code></a>: patches of fog.</li><li><code>FZFG</code>: freezing fog.</li><li><code>VCFG</code>: fog 5 to 10 SM from the station, not at it.</li><li><code>VV006</code>: an obscured sky with 600 ft vertical visibility, as in the AIM example <code>1/8SM FG VV006</code>.</li></ul>
+        </section>
+        <section>
+          <h2>What it means for your flight</h2>
+          <p>Plain <code>FG</code> in a US report means LIFR on visibility alone: below 5/8 SM is below the 1 SM limit of AIM 7-1-7. Kerrville adds an overcast at 200 ft.</p>
+          <p>At 1 SM or less a station with RVR equipment reports the <a href="/tools/metar-codes/rvr.html">runway visual range</a>, which approach minimums often use.</p>
+        </section>
+        <section class="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">FAQ</h2>
+          <details>
+            <summary>What visibility is fog in a METAR?</summary>
+            <p>Less than 5/8 statute mile. At 5/8 SM or more the report says <code>BR</code>, mist.</p>
+          </details>
+          <details>
+            <summary>What is FZFG?</summary>
+            <p>Freezing fog: the descriptor <code>FZ</code> with fog. FZ is used only with fog, drizzle and rain.</p>
+          </details>
+          <details>
+            <summary>Is FG always IFR?</summary>
+            <p>Plain FG in a US METAR means LIFR, since it is reported only below 5/8 SM and LIFR starts below 1 SM. MIFG, BCFG and PRFG can come with better visibility.</p>
+          </details>
+        </section>
+        <section>
+          <h2>More METAR codes</h2>
+          <p class="mc-links"><a href="/tools/metar-codes.html">All METAR codes</a><a href="/tools/metar-codes/br.html">BR in METAR</a><a href="/tools/metar-codes/mifg.html">MIFG in METAR</a><a href="/tools/metar-codes/bcfg.html">BCFG in METAR</a><a href="/tools/metar-codes/vv.html">VV in METAR</a><a href="/tools/metar-codes/rvr.html">RVR in METAR</a><a href="/tools/metar-codes/hz.html">HZ in METAR</a><a href="/blog/cloud-ceiling.html">Cloud ceiling in a METAR or TAF</a></p>
+        </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

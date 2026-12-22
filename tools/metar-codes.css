@@ -1,0 +1,44 @@
+/* METAR codes hub and code pages, on top of tool.css: one centred reading column. */
+.mc .tool-head .wrap, .mc .prose { width: min(46em, 100% - 32px); margin-inline: auto; }
+.mc .prose > section, .mc .prose > .in-app { max-width: none !important; min-width: 0; }
+
+/* A real report, decoded group by group */
+.mc-report { margin: 22px 0 0; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 22px 24px 12px; }
+.mc-report figcaption { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 16px; color: var(--muted); }
+.mc-report figcaption b { font-weight: 600; color: var(--text); }
+.mc-raw { margin: 14px 0 6px !important; font: 400 clamp(17px, 2vw, 21px)/1.45 var(--mono); color: var(--text) !important; overflow-wrap: anywhere; }
+.mc-rows { width: 100%; border-collapse: collapse; font-size: 17px; }
+.mc-rows th, .mc-rows td { text-align: left; vertical-align: top; padding: 9px 0; border-top: 1px solid var(--line); }
+.mc-rows th { width: 9.5em; padding-right: 16px; font: 400 16px/1.5 var(--mono); color: var(--sign); overflow-wrap: anywhere; }
+.mc-rows td { color: #c3d0de; }
+.cat-vfr { background: var(--vfr); color: var(--ink); }
+.cat-ifr { background: #c8372d; }
+.cat-lifr { background: #9c3bb0; }
+
+.mc-format { padding: 12px 16px; background: var(--panel); border-radius: 12px; }
+.mc-format span { display: block; font-size: 14px; color: var(--muted); }
+.mc .prose ol { margin: 0; padding-left: 22px; }
+.mc-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+
+/* FAQ inside the reading column */
+.mc .faq { padding: 0; border: 0; }
+.mc .faq h2 { max-width: none; font-size: clamp(27px, 3vw, 36px); margin-bottom: 14px; }
+.mc .faq details p { margin: 0; }
+
+/* Hub: search and key */
+.mc-search { margin-top: 24px; }
+.mc-search label { display: block; font-size: 15px; color: var(--on-sky); margin-bottom: 6px; }
+.mc-search input { width: 100%; min-height: 48px; padding: 0 14px; font: 400 18px/1 var(--display); color: var(--text); background: var(--night); border: 1px solid #4a6078; border-radius: 10px; }
+.mc-search input::placeholder { color: var(--muted); }
+.mc-key { table-layout: fixed; }
+.mc-key th:first-child { width: 9em; }
+.mc .prose a code { color: var(--sign); }
+.mc-key th code { font-size: 16px; white-space: normal; }
+.mc-group[hidden], .mc-key tr[hidden] { display: none; }
+
+@media (max-width: 700px) {
+  .mc-report { padding: 18px 16px 8px; }
+  .mc-rows th { width: 7.5em; font-size: 15px; }
+  .mc-rows td { font-size: 16px; }
+  .mc-key th:first-child { width: 7em; }
+}

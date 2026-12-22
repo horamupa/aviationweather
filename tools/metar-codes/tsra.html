@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TSRA in METAR: Thunderstorm With Rain Explained</title>
+  <meta name="description" content="TSRA in a METAR means a thunderstorm with moderate rain; -TSRA is light rain and +TSRA heavy. How to read it, the SPECI rules and a real decoded report.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/metar-codes/tsra.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TSRA in METAR">
+  <meta property="og:description" content="TSRA in a METAR means a thunderstorm with moderate rain; -TSRA is light rain and +TSRA heavy. How to read it, the SPECI rules and a real decoded report.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/metar-codes/tsra.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/metar-codes.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" class="mc">
+    <div class="tool-head is-list">
+      <div class="wrap">
+        <h1>TSRA in METAR</h1>
+        <p class="lede">TSRA is a thunderstorm with moderate rain. The sign in front, as in +TSRA, is the intensity of the rain, not of the storm.</p>
+      </div>
+    </div>
+
+    <div class="prose">
+        <section>
+          <h2>What TSRA means</h2>
+          <p><code>TS</code> is the thunderstorm descriptor and <code>RA</code> the rain. An intensity sign applies to the precipitation: <code>+TSRA</code> is a thunderstorm with heavy rain, <code>-TSRA</code> with light rain. TS can also stand alone, for a thunderstorm without precipitation, or with snow, ice pellets, snow pellets or hail.</p>
+          <p class="mc-format"><span>Format</span> [<code>-</code>|<code>+</code>]<code>TSRA</code> in the weather group, usually with CB in the clouds</p>
+        </section>
+        <section>
+          <h2>TSRA in a real METAR</h2>
+          <figure class="mc-report">
+            <figcaption><span><b>LIPH</b> Treviso · 21 December 2026, 09:20 UTC</span><span class="cat cat-mvfr" title="Flight category by AIM 7-1-7">MVFR</span></figcaption>
+            <p class="mc-raw">LIPH 210920Z 05007KT 350V080 5000 TSRA FEW010 SCT020CB BKN040 10/10 Q1004</p>
+            <table class="mc-rows"><tbody>
+              <tr><th scope="row">LIPH</th><td>Station: ICAO airport identifier</td></tr>
+              <tr><th scope="row">210920Z</th><td>Observed on the 21st at 09:20 UTC</td></tr>
+              <tr><th scope="row">05007KT</th><td>Wind from 050° true at 7 kt</td></tr>
+              <tr><th scope="row">350V080</th><td>Wind direction varying between 350° and 080°</td></tr>
+              <tr><th scope="row">5000</th><td>Visibility 5,000 m</td></tr>
+              <tr><th scope="row">TSRA</th><td>Thunderstorm with moderate rain</td></tr>
+              <tr><th scope="row">FEW010</th><td>Few clouds (1 to 2 eighths of the sky) at 1,000 ft</td></tr>
+              <tr><th scope="row">SCT020CB</th><td>Scattered clouds (3 to 4 eighths) of cumulonimbus at 2,000 ft</td></tr>
+              <tr><th scope="row">BKN040</th><td>Broken clouds (5 to 7 eighths) at 4,000 ft: the ceiling</td></tr>
+              <tr><th scope="row">10/10</th><td>Temperature 10 °C, dew point 10 °C</td></tr>
+              <tr><th scope="row">Q1004</th><td>QNH 1004 hPa</td></tr>
+            </tbody></table>
+          </figure>
+        </section>
+        <section class="in-app">
+          <div>
+            <h2>Every METAR decoded in the app</h2>
+            <p>Aviation Weather for iPhone decodes every group of the report, METAR and TAF, for your departure, your destination and the route between them. METAR and TAF are free, with no account.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/airport.webp" alt="Airport screen for KSMO in Aviation Weather: wind calm, 10 statute miles, clear below 12,000 ft, QNH 29.96, with the raw METAR below" width="330" height="717" loading="lazy"></div>
+        </section>
+        <section>
+          <h2>When TSRA is reported</h2>
+          <ul><li>A SPECI is issued when a thunderstorm begins or ends. A new thunderstorm does not need one while another is already reported.</li><li>Automated stations report lightning within 5 NM as <code>TS</code>.</li><li>The remarks give the times and position: <code>TSB25</code> began at 25 past the hour, <code>TS OHD MOV E</code> overhead moving east.</li><li>TS is never coded with SH.</li></ul>
+        </section>
+        <section>
+          <h2>Codes that look like TSRA</h2>
+          <ul><li><a href="/tools/metar-codes/vcts.html"><code>VCTS</code></a>: thunderstorm 5 to 10 miles away.</li><li><a href="/tools/metar-codes/shra.html"><code>SHRA</code></a>: rain showers, with no thunderstorm.</li><li><code>TS</code>: thunderstorm with no precipitation.</li><li><a href="/tools/metar-codes/cb.html"><code>CB</code></a>: cumulonimbus, the cloud.</li><li><code>RETSRA</code>: recent thunderstorm with rain, in the recent past.</li></ul>
+        </section>
+        <section>
+          <h2>What it means for your flight</h2>
+          <p>Treviso's category is MVFR from 5,000 m, about 3.1 SM. The category says nothing about the storm. METARs have no code for a severe thunderstorm either: the AIM points to the criteria, 50 knot winds or 3/4 inch hail.</p>
+          <p>The AIM's thunderstorm advice starts with: don't land or take off in the face of an approaching thunderstorm, as a sudden gust front could cause loss of control. Severe turbulence can be expected up to 20 miles from severe thunderstorms.</p>
+        </section>
+        <section class="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">FAQ</h2>
+          <details>
+            <summary>What does +TSRA mean?</summary>
+            <p>A thunderstorm with heavy rain. The plus sign is the rain's intensity.</p>
+          </details>
+          <details>
+            <summary>What does -TSRA mean?</summary>
+            <p>A thunderstorm with light rain.</p>
+          </details>
+          <details>
+            <summary>Is there a METAR code for a severe thunderstorm?</summary>
+            <p>No. The AIM says to recognise one from the report: 50 knot winds or 3/4 inch hail.</p>
+          </details>
+        </section>
+        <section>
+          <h2>More METAR codes</h2>
+          <p class="mc-links"><a href="/tools/metar-codes.html">All METAR codes</a><a href="/tools/metar-codes/vcts.html">VCTS in METAR</a><a href="/tools/metar-codes/cb.html">CB in METAR</a><a href="/tools/metar-codes/shra.html">SHRA in METAR</a><a href="/tools/metar-codes/tcu.html">TCU in METAR</a><a href="/tools/metar-codes/speci.html">SPECI in METAR</a></p>
+        </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

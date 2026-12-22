@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SPECI in METAR: Special Weather Report Criteria</title>
+  <meta name="description" content="SPECI is a special weather report issued between hourly METARs when the weather changes. The FAA SPECI criteria and two real Austin reports decoded.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/metar-codes/speci.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SPECI in METAR">
+  <meta property="og:description" content="SPECI is a special weather report issued between hourly METARs when the weather changes. The FAA SPECI criteria and two real Austin reports decoded.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/metar-codes/speci.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/metar-codes.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" class="mc">
+    <div class="tool-head is-list">
+      <div class="wrap">
+        <h1>SPECI in METAR</h1>
+        <p class="lede">A SPECI is a special report: an observation made between the routine METARs because the weather crossed one of the FAA's thresholds.</p>
+      </div>
+    </div>
+
+    <div class="prose">
+        <section>
+          <h2>What SPECI means</h2>
+          <p>A SPECI is an unscheduled report taken when one of the criteria below is observed between routine reports. It contains every element of a METAR and is issued as soon as possible. When the criteria are met at the time of the routine report, a METAR is issued instead.</p>
+          <p class="mc-format"><span>Format</span> <code>SPECI</code> station time, then the same groups as a METAR; some sites do not show the word SPECI</p>
+        </section>
+        <section>
+          <h2>SPECI in a real METAR</h2>
+          <figure class="mc-report">
+            <figcaption><span><b>KAUS</b> Austin-Bergstrom International · 21 December 2026, 15:53 UTC</span><span class="cat cat-lifr" title="Flight category by AIM 7-1-7">LIFR</span></figcaption>
+            <p class="mc-raw">METAR KAUS 211553Z 18004KT 2 1/2SM R36R/5000VP6000FT BR OVC003 17/16 A3001 RMK AO2 SLP159 T01670161</p>
+            <table class="mc-rows"><tbody>
+              <tr><th scope="row">METAR</th><td>Routine report</td></tr>
+              <tr><th scope="row">KAUS</th><td>Station: ICAO airport identifier</td></tr>
+              <tr><th scope="row">211553Z</th><td>Observed on the 21st at 15:53 UTC</td></tr>
+              <tr><th scope="row">18004KT</th><td>Wind from 180° true at 4 kt</td></tr>
+              <tr><th scope="row">2 1/2SM</th><td>Visibility 2 1/2 statute miles</td></tr>
+              <tr><th scope="row">R36R/5000VP6000FT</th><td>Runway visual range on runway 36R: varying from 5,000 ft to more than 6,000 ft</td></tr>
+              <tr><th scope="row">BR</th><td>Mist</td></tr>
+              <tr><th scope="row">OVC003</th><td>Overcast (8 eighths) at 300 ft: the ceiling</td></tr>
+              <tr><th scope="row">17/16</th><td>Temperature 17 °C, dew point 16 °C</td></tr>
+              <tr><th scope="row">A3001</th><td>Altimeter 30.01 inHg</td></tr>
+              <tr><th scope="row">RMK</th><td>Remarks follow</td></tr>
+              <tr><th scope="row">AO2</th><td>Automated station with a precipitation discriminator: it tells liquid from frozen or freezing precipitation</td></tr>
+              <tr><th scope="row">SLP159</th><td>Sea level pressure 1015.9 hPa</td></tr>
+              <tr><th scope="row">T01670161</th><td>Temperature 16.7 °C, dew point 16.1 °C, to the tenth</td></tr>
+            </tbody></table>
+          </figure>
+          <figure class="mc-report">
+            <figcaption><span><b>KAUS</b> Austin-Bergstrom International · 21 December 2026, 16:24 UTC</span><span class="cat cat-lifr" title="Flight category by AIM 7-1-7">LIFR</span></figcaption>
+            <p class="mc-raw">SPECI KAUS 211624Z 17004KT 3SM BR OVC003 17/17 A3001 RMK AO2 T01720167</p>
+            <table class="mc-rows"><tbody>
+              <tr><th scope="row">SPECI</th><td>Special report, issued between routine reports when the weather changes</td></tr>
+              <tr><th scope="row">KAUS</th><td>Station: ICAO airport identifier</td></tr>
+              <tr><th scope="row">211624Z</th><td>Observed on the 21st at 16:24 UTC</td></tr>
+              <tr><th scope="row">17004KT</th><td>Wind from 170° true at 4 kt</td></tr>
+              <tr><th scope="row">3SM</th><td>Visibility 3 statute miles</td></tr>
+              <tr><th scope="row">BR</th><td>Mist</td></tr>
+              <tr><th scope="row">OVC003</th><td>Overcast (8 eighths) at 300 ft: the ceiling</td></tr>
+              <tr><th scope="row">17/17</th><td>Temperature 17 °C, dew point 17 °C</td></tr>
+              <tr><th scope="row">A3001</th><td>Altimeter 30.01 inHg</td></tr>
+              <tr><th scope="row">RMK</th><td>Remarks follow</td></tr>
+              <tr><th scope="row">AO2</th><td>Automated station with a precipitation discriminator: it tells liquid from frozen or freezing precipitation</td></tr>
+              <tr><th scope="row">T01720167</th><td>Temperature 17.2 °C, dew point 16.7 °C, to the tenth</td></tr>
+            </tbody></table>
+          </figure>
+          <p>The visibility went from 2 1/2 SM in the 15:53 METAR to 3 SM at 16:24: it rose to the 3-mile threshold, one of the SPECI criteria.</p>
+        </section>
+        <section class="in-app">
+          <div>
+            <h2>Every METAR decoded in the app</h2>
+            <p>Aviation Weather for iPhone decodes every group of the report, METAR and TAF, for your departure, your destination and the route between them. METAR and TAF are free, with no account.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/airport.webp" alt="Airport screen for KSMO in Aviation Weather: wind calm, 10 statute miles, clear below 12,000 ft, QNH 29.96, with the raw METAR below" width="330" height="717" loading="lazy"></div>
+        </section>
+        <section>
+          <h2>When SPECI is reported</h2>
+          <ul><li>Wind shift: the direction changes by 45° or more in less than 15 minutes, with 10 kt or more throughout.</li><li>Visibility falls below, or rises to, 3, 2, 1, 1/2 or 1/4 SM, or the lowest standard approach minimum.</li><li>RVR: the highest value falls below 2,400 ft, or rises back to 2,400 ft or more, during the preceding 10 minutes.</li><li>Tornado, funnel cloud or waterspout is observed, disappears or ends.</li><li>Thunderstorm begins or ends.</li><li>Hail begins or ends; freezing precipitation, ice pellets or snow begin, end or change intensity.</li><li>A squall occurs: the wind increases by at least 16 kt and stays at 22 kt or more for at least a minute.</li><li>Ceiling forms, dissipates or passes through 3,000, 1,500, 1,000 or 500 ft, or the lowest approach minimum (200 ft if none is published).</li><li>A layer appears below 1,000 ft when none was reported below 1,000 ft in the previous report.</li><li>Volcanic eruption first noted; aircraft mishap; any other situation the agency designates as critical.</li></ul>
+        </section>
+        <section>
+          <h2>US and ICAO differences</h2>
+          <ul><li>These are the US criteria from AIM TBL 7-1-1. The Met Office describes a SPECI as issued when there is a significant change in weather conditions.</li></ul>
+        </section>
+        <section>
+          <h2>Codes that look like SPECI</h2>
+          <ul><li><code>METAR</code>: the routine report, near the top of the hour.</li><li><code>COR</code>: a corrected report, replacing one sent with an error.</li><li><code>AUTO</code>: a fully automated report.</li><li><code>NOSPECI</code>: a remark: this manual station takes no SPECIs.</li></ul>
+        </section>
+        <section>
+          <h2>What it means for your flight</h2>
+          <p>A SPECI is the newest observation, so read it over the last METAR. Both Austin reports are LIFR: the 300 ft overcast is the ceiling, though the visibility improved.</p>
+        </section>
+        <section class="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">FAQ</h2>
+          <details>
+            <summary>What is the difference between a METAR and a SPECI?</summary>
+            <p>A METAR is the routine report near the top of the hour. A SPECI is issued between them when the weather meets one of the special criteria.</p>
+          </details>
+          <details>
+            <summary>How often is a SPECI issued?</summary>
+            <p>Whenever a criterion is met, as soon as possible. There is no schedule.</p>
+          </details>
+          <details>
+            <summary>Why does my weather site not show the word SPECI?</summary>
+            <p>The type of report precedes every report but may not be shown on all aviation weather websites.</p>
+          </details>
+        </section>
+        <section>
+          <h2>More METAR codes</h2>
+          <p class="mc-links"><a href="/tools/metar-codes.html">All METAR codes</a><a href="/tools/metar-codes/rvr.html">RVR in METAR</a><a href="/tools/metar-codes/ovc.html">OVC in METAR</a><a href="/tools/metar-codes/tsra.html">TSRA in METAR</a><a href="/tools/metar-codes/fzra.html">FZRA in METAR</a><a href="/tools/metar-codes/pl.html">PL in METAR</a><a href="/tools/metar-codes/rmk.html">RMK in METAR</a></p>
+        </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

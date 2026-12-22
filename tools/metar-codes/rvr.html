@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RVR in METAR: Runway Visual Range Explained</title>
+  <meta name="description" content="What the RVR group R28L/2400FT means in a METAR: feet and metres, P, M, V and U/D/N, when it is reported and how RVR 2400 compares to 1/2 mile.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/metar-codes/rvr.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="RVR in METAR">
+  <meta property="og:description" content="What the RVR group R28L/2400FT means in a METAR: feet and metres, P, M, V and U/D/N, when it is reported and how RVR 2400 compares to 1/2 mile.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/metar-codes/rvr.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/metar-codes.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" class="mc">
+    <div class="tool-head is-list">
+      <div class="wrap">
+        <h1>RVR in METAR</h1>
+        <p class="lede">R28L/2400FT is the runway visual range: how far a pilot can see down runway 28L, 2,400 ft. Here is every part of the group, and what 2,400 ft of RVR is in miles.</p>
+      </div>
+    </div>
+
+    <div class="prose">
+        <section>
+          <h2>What RVR means</h2>
+          <p>Runway visual range is an instrument-derived value: the horizontal distance a pilot may see down the runway. In a METAR it follows the visibility and starts with <code>R</code>, the runway and a slash.</p>
+          <div class="scroll"><table class="codes"><thead><tr><th scope="col">Part</th><th scope="col">Example</th><th scope="col">Meaning</th></tr></thead><tbody>
+            <tr><th scope="row"><code>R</code> + runway</th><td><code>R28L/</code></td><td>Runway 28L. L, C or R is added when runways share a number.</td></tr>
+            <tr><th scope="row">Value</th><td><code>2400FT</code></td><td>2,400 ft. US reports end with <code>FT</code>; most other countries report metres with no unit.</td></tr>
+            <tr><th scope="row"><code>P</code></th><td><code>R27/P6000FT</code></td><td>More than 6,000 ft: above the highest value the system reports.</td></tr>
+            <tr><th scope="row"><code>M</code></th><td><code>R01L/M0600FT</code></td><td>Less than 600 ft: below the lowest value it reports.</td></tr>
+            <tr><th scope="row"><code>V</code></th><td><code>R01L/0600V1000FT</code></td><td>Varying between 600 and 1,000 ft during the last 10 minutes.</td></tr>
+            <tr><th scope="row"><code>U</code>, <code>D</code>, <code>N</code></th><td><code>R27R/1100D</code></td><td>Tendency: up, down or no change. 1,100 m and decreasing.</td></tr>
+          </tbody></table></div>
+          <p class="mc-format"><span>Format</span> <code>R</code>runway<code>/</code>[<code>P</code>|<code>M</code>]value[<code>V</code>value]<code>FT</code> in the US; metres and an optional <code>U</code>, <code>D</code> or <code>N</code> elsewhere</p>
+        </section>
+        <section>
+          <h2>RVR in a real METAR</h2>
+          <figure class="mc-report">
+            <figcaption><span><b>KAUS</b> Austin-Bergstrom International · 21 December 2026, 13:53 UTC</span><span class="cat cat-lifr" title="Flight category by AIM 7-1-7">LIFR</span></figcaption>
+            <p class="mc-raw">METAR KAUS 211353Z 00000KT 1/2SM R36R/2400V4500FT FG VV003 16/16 A2999 RMK AO2 SLP152 T01560156</p>
+            <table class="mc-rows"><tbody>
+              <tr><th scope="row">METAR</th><td>Routine report</td></tr>
+              <tr><th scope="row">KAUS</th><td>Station: ICAO airport identifier</td></tr>
+              <tr><th scope="row">211353Z</th><td>Observed on the 21st at 13:53 UTC</td></tr>
+              <tr><th scope="row">00000KT</th><td>Wind calm</td></tr>
+              <tr><th scope="row">1/2SM</th><td>Visibility 1/2 statute mile</td></tr>
+              <tr><th scope="row">R36R/2400V4500FT</th><td>Runway visual range on runway 36R: varying from 2,400 ft to 4,500 ft</td></tr>
+              <tr><th scope="row">FG</th><td>Fog</td></tr>
+              <tr><th scope="row">VV003</th><td>Sky obscured, vertical visibility 300 ft: an indefinite ceiling</td></tr>
+              <tr><th scope="row">16/16</th><td>Temperature 16 °C, dew point 16 °C</td></tr>
+              <tr><th scope="row">A2999</th><td>Altimeter 29.99 inHg</td></tr>
+              <tr><th scope="row">RMK</th><td>Remarks follow</td></tr>
+              <tr><th scope="row">AO2</th><td>Automated station with a precipitation discriminator: it tells liquid from frozen or freezing precipitation</td></tr>
+              <tr><th scope="row">SLP152</th><td>Sea level pressure 1015.2 hPa</td></tr>
+              <tr><th scope="row">T01560156</th><td>Temperature 15.6 °C, dew point 15.6 °C, to the tenth</td></tr>
+            </tbody></table>
+          </figure>
+          <figure class="mc-report">
+            <figcaption><span><b>EGPH</b> Edinburgh · 21 December 2026, 21:50 UTC</span><span class="cat cat-lifr" title="Flight category by AIM 7-1-7">LIFR</span></figcaption>
+            <p class="mc-raw">EGPH 212150Z 31004KT 1500 R24/1400U BR NSC 01/01 Q0995</p>
+            <table class="mc-rows"><tbody>
+              <tr><th scope="row">EGPH</th><td>Station: ICAO airport identifier</td></tr>
+              <tr><th scope="row">212150Z</th><td>Observed on the 21st at 21:50 UTC</td></tr>
+              <tr><th scope="row">31004KT</th><td>Wind from 310° true at 4 kt</td></tr>
+              <tr><th scope="row">1500</th><td>Visibility 1,500 m</td></tr>
+              <tr><th scope="row">R24/1400U</th><td>Runway visual range on runway 24: 1,400 m, increasing</td></tr>
+              <tr><th scope="row">BR</th><td>Mist</td></tr>
+              <tr><th scope="row">NSC</th><td>No significant cloud: none below 5,000 ft</td></tr>
+              <tr><th scope="row">01/01</th><td>Temperature 1 °C, dew point 1 °C</td></tr>
+              <tr><th scope="row">Q0995</th><td>QNH 995 hPa</td></tr>
+            </tbody></table>
+          </figure>
+          <p>Austin reports feet: runway 36R varied from 2,400 to 4,500 ft while the prevailing visibility was 1/2 SM. Edinburgh reports metres: 1,400 m on runway 24 and rising.</p>
+        </section>
+        <section class="in-app">
+          <div>
+            <h2>Every METAR decoded in the app</h2>
+            <p>Aviation Weather for iPhone decodes every group of the report, METAR and TAF, for your departure, your destination and the route between them. METAR and TAF are free, with no account.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/airport.webp" alt="Airport screen for KSMO in Aviation Weather: wind calm, 10 statute miles, clear below 12,000 ft, QNH 29.96, with the raw METAR below" width="330" height="717" loading="lazy"></div>
+        </section>
+        <section>
+          <h2>When RVR is reported</h2>
+          <ul><li>A US station with RVR equipment reports it when the prevailing visibility is 1 SM or less, or the RVR for the designated instrument runway is 6,000 ft or less. Otherwise the group is left out.</li><li>US reports give the touchdown zone RVR. With several runways, the operating runway with the lowest touchdown RVR is reported. Other countries may report up to four runways.</li><li>US values step by 100 ft up to 1,000 ft, by 200 ft from 1,000 to 3,000 ft and by 500 ft from 3,000 to 6,000 ft. Manual RVR is not reported below 600 ft.</li><li>A SPECI is issued when the highest RVR on the designated runway falls below 2,400 ft during the preceding 10 minutes, or rises back to 2,400 ft or more. US military stations may not issue one for RVR.</li><li><code>RVRNO</code> in the remarks means RVR is missing although it would normally be reported.</li></ul>
+        </section>
+        <section>
+          <h2>US and ICAO differences</h2>
+          <ul><li>Feet in the US (<code>R36R/2400FT</code>), usually metres elsewhere (<code>R24/1400</code>).</li><li>The tendency <code>U</code>, <code>D</code> or <code>N</code> is a practice outside the US: the AIM key lists it in parentheses, and US reports end at <code>FT</code>.</li><li>UK civil aerodromes do not report the <code>V</code> range; other ICAO countries do, as in <code>R24/0950V1100</code>.</li></ul>
+        </section>
+        <section>
+          <h2>Codes that look like RVR</h2>
+          <ul><li><code>1/2SM</code>: prevailing visibility, the greatest distance seen through at least half the horizon circle. RVR is measured along one runway.</li><li><code>RVRNO</code>: a remark: RVR missing although it would normally be reported.</li><li><code>VV003</code>: vertical visibility, how far up you can see into an obscured sky, not along the runway.</li></ul>
+        </section>
+        <section>
+          <h2>What it means for your flight</h2>
+          <p>Approach minimums are often given as RVR. AIM TBL 7-1-13 lists 2,400 ft for a nonprecision approach, 1,800 ft for Category I (1,400 ft with special equipment and authorization), 1,000 ft for Category II and 700 ft for Category IIIa.</p>
+          <p>When a chart gives an RVR minimum but no RVR is reported for the runway, 14 CFR 91.175(h) converts it to ground visibility with this table. It does not apply to Category II and III minimums.</p>
+          <div class="scroll"><table class="codes"><thead><tr><th scope="col">RVR, ft</th><th scope="col">Visibility, statute miles</th></tr></thead><tbody>
+            <tr><td>1,600</td><td>1/4</td></tr><tr><td>2,400</td><td>1/2</td></tr><tr><td>3,200</td><td>5/8</td></tr><tr><td>4,000</td><td>3/4</td></tr><tr><td>4,500</td><td>7/8</td></tr><tr><td>5,000</td><td>1</td></tr><tr><td>6,000</td><td>1 1/4</td></tr>
+          </tbody></table></div>
+          <p>RVR does not set the flight category. AIM 7-1-7 uses the visibility and the ceiling: in the Austin report, 1/2 SM and a 300 ft vertical visibility make it LIFR.</p>
+        </section>
+        <section class="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">FAQ</h2>
+          <details>
+            <summary>How much RVR is 1/2 mile?</summary>
+            <p>2,400 ft. The table in 14 CFR 91.175(h)(2) pairs RVR 2,400 ft with a ground visibility of 1/2 statute mile.</p>
+          </details>
+          <details>
+            <summary>How many miles is 2400 RVR?</summary>
+            <p>1/2 statute mile, by the same table. As a plain distance, 2,400 ft is 0.45 statute mile, since a statute mile is 5,280 ft.</p>
+          </details>
+          <details>
+            <summary>What does RVR 2400 mean?</summary>
+            <p>The instruments put the distance a pilot may see down the runway at 2,400 ft. It is the RVR of a nonprecision approach in AIM TBL 7-1-13, and the value whose crossing triggers a SPECI in the US.</p>
+          </details>
+          <details>
+            <summary>What do P and M mean in an RVR group?</summary>
+            <p><code>P</code> is more than the highest value the system reports (<code>R27/P6000FT</code>, more than 6,000 ft). <code>M</code> is less than the lowest (<code>R01L/M0600FT</code>, less than 600 ft).</p>
+          </details>
+          <details>
+            <summary>Why is there no RVR in most METARs?</summary>
+            <p>A US station reports it only when it has RVR equipment and the visibility is 1 SM or less, or the RVR is 6,000 ft or less. In good visibility the group is left out.</p>
+          </details>
+        </section>
+        <section>
+          <h2>More METAR codes</h2>
+          <p class="mc-links"><a href="/tools/metar-codes.html">All METAR codes</a><a href="/tools/metar-codes/fg.html">FG in METAR</a><a href="/tools/metar-codes/br.html">BR in METAR</a><a href="/tools/metar-codes/vv.html">VV in METAR</a><a href="/tools/metar-codes/speci.html">SPECI in METAR</a><a href="/tools/metar-codes/rmk.html">RMK in METAR</a><a href="/tools/metar-codes/mifg.html">MIFG in METAR</a><a href="/blog/cloud-ceiling.html">Cloud ceiling in a METAR or TAF</a></p>
+        </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>
