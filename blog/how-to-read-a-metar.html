@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to read a METAR: every group with real examples</title>
+  <meta name="description" content="How to read a METAR in order: station, time, wind, visibility, weather, clouds, temperature, altimeter and remarks, with real US and ICAO METAR examples.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/blog/how-to-read-a-metar.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to read a METAR: every group with real examples">
+  <meta property="og:description" content="Every METAR group in order, from station and wind to remarks and trends, with five real US and international reports decoded.">
+  <meta property="og:url" content="https://aviationweather.pro/blog/how-to-read-a-metar.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/blog/article.css">
+  <link rel="stylesheet" href="/tools/metar-codes.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="article">
+      <h1>How to read a METAR: every group with real examples</h1>
+      <p class="intro">To read a METAR, take its groups left to right in a fixed order: report type, station, date and time, wind, visibility, weather, clouds, temperature and dew point, altimeter, then remarks. Every example below is a real report from 22 December 2026, decoded group by group with its flight category.</p>
+
+      <h2>A METAR example, decoded</h2>
+      <p>A real report from Tulsa International:</p>
+      <figure class="mc-report">
+        <figcaption><span><b>KTUL</b> Tulsa International Airport · 22 December 2026, 0353Z</span><span class="cat cat-mvfr" title="Flight category by AIM 7-1-7">MVFR</span></figcaption>
+        <p class="mc-raw">KTUL 220353Z 18021G34KT 10SM BKN024 18/13 A2968 RMK AO2 PK WND 18039/0327 SLP046 T01780133</p>
+        <table class="mc-rows"><tbody>
+          <tr><th scope="row">KTUL</th><td>Station: ICAO airport identifier</td></tr>
+          <tr><th scope="row">220353Z</th><td>Observed on the 22nd at 03:53 UTC</td></tr>
+          <tr><th scope="row">18021G34KT</th><td>Wind from 180° true at 21 kt, gusting to 34 kt</td></tr>
+          <tr><th scope="row">10SM</th><td>Visibility 10 statute miles or more</td></tr>
+          <tr><th scope="row">BKN024</th><td>Broken clouds (5 to 7 eighths) at 2,400 ft: the ceiling</td></tr>
+          <tr><th scope="row">18/13</th><td>Temperature 18 °C, dew point 13 °C</td></tr>
+          <tr><th scope="row">A2968</th><td>Altimeter 29.68 inHg</td></tr>
+          <tr><th scope="row">RMK</th><td>Remarks follow</td></tr>
+          <tr><th scope="row">AO2</th><td>Automated station with a precipitation discriminator: it tells liquid from frozen or freezing precipitation</td></tr>
+          <tr><th scope="row">PK WND 18039/0327</th><td>Peak wind 39 kt from 180° at 03:27 UTC</td></tr>
+          <tr><th scope="row">SLP046</th><td>Sea level pressure 1004.6 hPa</td></tr>
+          <tr><th scope="row">T01780133</th><td>Temperature 17.8 °C, dew point 13.3 °C, to the tenth</td></tr>
+        </tbody></table>
+      </figure>
+      <p>In words: wind from the south at 21 knots gusting to 34, visibility 10 miles or more, a broken layer at 2,400 ft, 18 °C with a dew point of 13 °C, altimeter 29.68. The 2,400 ft ceiling makes it MVFR.</p>
+      <p>The order comes from <a href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html">AIM 7-1-29</a>. A group that does not apply is left out, so the others never change meaning.</p>
+      <p><a href="/#metar">Aviation Weather</a> decodes the same report on your iPhone, free:</p>
+      <ol>
+        <li>On the Flight tab, open the airport and go to <b>METAR</b>. The flight category is at the top of the airport screen.</li>
+        <li>Tap <b>Raw text</b>, then <b>Decode</b>.</li>
+        <li>Read one line per element under the raw report: <b>Wind</b>, <b>Visibility</b>, <b>Clouds, AGL</b>, <b>Ceiling</b>, <b>Peak wind</b> and the rest.</li>
+      </ol>
+      <p>The app is a reference tool, so get an official briefing before you fly.</p>
+
+      <section class="in-app">
+        <div>
+          <h2>Weather for both ends of your flight</h2>
+          <p>Aviation Weather for iPhone decodes METAR, TAF, SIGMET and PIREP for your departure, destination and the line between them, and checks runway wind against your own limits.</p>
+          <a class="btn btn-sign" href="/">See Aviation Weather</a>
+        </div>
+        <div class="phone"><img src="/img/airport.webp" alt="Airport screen for KSMO in Aviation Weather: wind calm, 10 statute miles, clear below 12,000 ft, QNH 29.96, with the raw METAR below" width="330" height="717" loading="lazy"></div>
+      </section>
+
+      <h2>Report type, station, date and time</h2>
+      <p><code>METAR</code> is the routine report. <code>SPECI</code> is a <a href="/tools/metar-codes/speci.html">special report</a> sent between them when the weather crosses a threshold, for example when the ceiling passes 3,000, 1,500, 1,000 or 500 ft.</p>
+      <p>The station is the four-letter ICAO code. In the contiguous US it is K plus the three-letter domestic code, so Tulsa (TUL) is <code>KTUL</code>.</p>
+      <p><code>220353Z</code> is the day of the month, then the time in UTC: the 22nd at 03:53Z, or 9:53 pm on the 21st in Tulsa.</p>
+      <p><code>AUTO</code> after the time marks a fully automated report with no human oversight. <code>COR</code> marks a corrected report that replaces one sent with an error.</p>
+
+      <h2>Wind</h2>
+      <p>Direction is where the wind blows from, in degrees true, and both values are <a href="https://aviationweather.gov/help/data/">averaged over 2 minutes</a>. Tulsa’s <code>18021G34KT</code> reads: from 180°, 21 kt, gusts to 34 kt.</p>
+      <p>A US report adds <code>G</code> when the speed varied by 10 kt or more between peaks and lulls in the last 10 minutes, and the gust is the highest instantaneous speed. Tulsa’s gusts ran 34 − 21 = 13 kt above the average.</p>
+      <ul>
+        <li><a href="/tools/metar-codes/vrb.html"><code>VRB03KT</code></a>: direction variable, used for winds of 6 kt or less.</li>
+        <li><code>21010KT 180V240</code>: above 6 kt, a direction that swings by 60° or more gets a second group with its two extremes, clockwise.</li>
+        <li><code>00000KT</code>: calm.</li>
+        <li><code>MPS</code> instead of <code>KT</code>: metres per second, used in some countries.</li>
+      </ul>
+
+      <h2>Visibility and runway visual range</h2>
+      <p>US reports give visibility in statute miles, with fractions: <code>1/8SM</code> is one eighth of a mile, <code>1 1/2SM</code> one and a half. From an automated station <code>10SM</code> means 10 miles or more, and <code>M1/4SM</code> means less than a quarter mile.</p>
+      <p>Elsewhere it is metres, as the <a href="https://docs.mavis.metoffice.gov.uk/guidance/metar-decode/">Met Office decode guide</a> lists: <code>8000</code> is 8 km, <code>9999</code> is 10 km or more and <code>0000</code> is less than 50 m. A second group such as <code>1200SW</code> gives the minimum visibility and its direction.</p>
+      <p><a href="/tools/metar-codes/cavok.html"><code>CAVOK</code></a> replaces visibility, weather and cloud when visibility is 10 km or more, no cloud is below 5,000 ft or the highest minimum sector altitude, and there is no weather significant to aviation. Vienna at 0020Z: <code>LOWW 220020Z 36003KT CAVOK 05/03 Q1007 NOSIG</code>.</p>
+      <p><a href="/tools/metar-codes/rvr.html">Runway visual range</a> comes next: R, the runway, a slash and the distance a pilot can see down it. US stations with the equipment report it when visibility is 1 mile or less or the RVR is 6,000 ft or less, in feet. Sacramento in fog:</p>
+      <figure class="mc-report">
+        <figcaption><span><b>KSMF</b> Sacramento International Airport · 22 December 2026, 1653Z</span><span class="cat cat-lifr" title="Flight category by AIM 7-1-7">LIFR</span></figcaption>
+        <p class="mc-raw">KSMF 221653Z 02003KT 1/8SM R17R/1400FT FG FEW001 00/M01 A3025 RMK AO2 SLP242 T00001006</p>
+        <table class="mc-rows"><tbody>
+          <tr><th scope="row">KSMF</th><td>Station: ICAO airport identifier</td></tr>
+          <tr><th scope="row">221653Z</th><td>Observed on the 22nd at 16:53 UTC</td></tr>
+          <tr><th scope="row">02003KT</th><td>Wind from 020° true at 3 kt</td></tr>
+          <tr><th scope="row">1/8SM</th><td>Visibility 1/8 statute mile</td></tr>
+          <tr><th scope="row">R17R/1400FT</th><td>Runway visual range on runway 17R: 1,400 ft</td></tr>
+          <tr><th scope="row">FG</th><td>Fog</td></tr>
+          <tr><th scope="row">FEW001</th><td>Few clouds (1 to 2 eighths of the sky) at 100 ft</td></tr>
+          <tr><th scope="row">00/M01</th><td>Temperature 0 °C, dew point −1 °C</td></tr>
+          <tr><th scope="row">A3025</th><td>Altimeter 30.25 inHg</td></tr>
+          <tr><th scope="row">RMK</th><td>Remarks follow</td></tr>
+          <tr><th scope="row">AO2</th><td>Automated station with a precipitation discriminator: it tells liquid from frozen or freezing precipitation</td></tr>
+          <tr><th scope="row">SLP242</th><td>Sea level pressure 1024.2 hPa</td></tr>
+          <tr><th scope="row">T00001006</th><td>Temperature 0.0 °C, dew point −0.6 °C, to the tenth</td></tr>
+        </tbody></table>
+      </figure>
+      <p>One eighth of a mile makes this LIFR, though the only cloud is a few at 100 ft. <code>R17R/1400FT</code> is 1,400 ft along runway 17R. <code>M</code> and <code>P</code> mean below or above what the system can measure, and <code>V</code> joins a low and a high value, as in <code>R13/1400V1800FT</code> at Corpus Christi earlier that day.</p>
+      <p>Outside the US, RVR is in metres and can end with a tendency: <code>U</code> rising, <code>D</code> falling, <code>N</code> no change.</p>
+
+      <h2>Weather: intensity, descriptor and phenomenon</h2>
+      <p>Present weather reads in the order of the <a href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html">AIM 7-1-28</a> key: intensity, descriptor, phenomenon.</p>
+      <table class="groups">
+        <thead>
+          <tr><th scope="col">Part</th><th scope="col">Codes</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Intensity or proximity</th><td><code>-</code> light, no sign moderate, <code>+</code> heavy, <code>VC</code> in the vicinity (5 to 10 miles in a US METAR)</td></tr>
+          <tr><th scope="row">Descriptor</th><td><code>TS</code> thunderstorm, <code>SH</code> showers, <code>FZ</code> freezing, <code>MI</code> shallow, <code>BC</code> patches, <code>PR</code> partial, <code>BL</code> blowing, <code>DR</code> low drifting</td></tr>
+          <tr><th scope="row">Precipitation</th><td><code>RA</code> rain, <code>SN</code> snow, <code>DZ</code> drizzle, <code>GR</code> hail, <code>GS</code> small hail or snow pellets, <code>PL</code> ice pellets, <code>SG</code> snow grains, <code>IC</code> ice crystals, <code>UP</code> unknown</td></tr>
+          <tr><th scope="row">Obscuration</th><td><code>BR</code> mist, <code>FG</code> fog, <code>HZ</code> haze, <code>FU</code> smoke, <code>DU</code> dust, <code>SA</code> sand, <code>PY</code> spray, <code>VA</code> volcanic ash</td></tr>
+          <tr><th scope="row">Other</th><td><code>SQ</code> squall, <code>FC</code> funnel cloud, <code>+FC</code> tornado or waterspout, <code>SS</code> sandstorm, <code>DS</code> duststorm, <code>PO</code> dust or sand whirls</td></tr>
+        </tbody>
+      </table>
+      <p>So <code>-RA</code> is light rain, <code>+TSRA</code> a thunderstorm with heavy rain, <code>FZFG</code> freezing fog and <code>VCSH</code> showers in the vicinity. Intensity applies to the first precipitation only, and a report carries <a href="https://aviationweather.gov/help/data/">no more than three weather groups</a>.</p>
+      <p><code>FG</code> and <code>BR</code> are split by visibility: fog below 5/8 mile, mist from 5/8 mile up. <code>RE</code> in front of a code is recent weather, seen since the last report but not now, such as <code>RERA</code>. The <a href="/tools/metar-codes.html">METAR codes list</a> decodes every combination.</p>
+
+      <h2>Clouds and the ceiling</h2>
+      <p>Each layer is an amount and a base in hundreds of feet above the ground: <code>FEW</code> up to 2/8 of the sky, <code>SCT</code> 3/8 to 4/8, <code>BKN</code> 5/8 to 7/8, <code>OVC</code> 8/8. Layers run from lowest to highest, and <code>CB</code> or <code>TCU</code> after a height marks cumulonimbus or towering cumulus.</p>
+      <p>The ceiling is the lowest <code>BKN</code> or <code>OVC</code> layer, or <code>VV</code>, the vertical visibility into an obscured sky. Tulsa’s <code>BKN024</code> is a 2,400 ft ceiling. Orlando, below, has three lower layers that are only few or scattered, so its ceiling is <code>OVC130</code>, 13,000 ft. More in <a href="/blog/cloud-ceiling.html">cloud ceiling</a>.</p>
+      <p>No cloud is coded four ways:</p>
+      <ul>
+        <li><code>CLR</code>: automated station, no layers detected at or below 12,000 ft.</li>
+        <li><code>SKC</code>: an observer saw no layers.</li>
+        <li><code>NSC</code>: no significant cloud, none below 5,000 ft (outside the US).</li>
+        <li><code>NCD</code>: no cloud detected by an automated station (outside the US).</li>
+      </ul>
+
+      <h2>Temperature, dew point and altimeter</h2>
+      <p><code>18/13</code> is the temperature, then the dew point, in whole degrees Celsius. <code>M</code> means minus, so Sacramento’s <code>00/M01</code> is 0 °C and −1 °C. A missing dew point leaves the group ending in a slash; a missing temperature drops the group.</p>
+      <p>Equal values, like Prague’s <code>02/02</code> in mist and fog below, mean the air is saturated.</p>
+      <p>The altimeter setting starts with <code>A</code> in inches of mercury, without the decimal point: <code>A2968</code> is 29.68 inHg. Most other countries give <code>Q</code> and hectopascals: <code>Q0999</code> is 999 hPa. With temperature and field elevation, it also gives you density altitude in the <a href="/tools/density-altitude-calculator.html">density altitude calculator</a>.</p>
+
+      <h2>Remarks and trend groups</h2>
+      <p><a href="/tools/metar-codes/rmk.html">US remarks</a> follow <code>RMK</code>. The common ones, from Tulsa and Orlando:</p>
+      <ul>
+        <li><a href="/tools/metar-codes/ao2.html"><code>AO2</code></a>: automated station with a precipitation discriminator, which tells liquid from frozen precipitation. <code>AO1</code> has none.</li>
+        <li><code>PK WND 18039/0327</code>: peak wind 39 kt from 180° at 0327Z, added when the peak exceeds 25 kt.</li>
+        <li><a href="/tools/metar-codes/slp.html"><code>SLP046</code></a>: sea level pressure with the leading 9 or 10 and the decimal point dropped. 046 becomes 1004.6 hPa; <code>SLP982</code> would be 998.2.</li>
+        <li><code>T01780133</code>: temperature and dew point to the tenth, where 0 means plus and 1 minus: 17.8 °C and 13.3 °C, from the <a href="https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook">FAA Aviation Weather Handbook</a>.</li>
+        <li><code>RAB40</code>: rain began at 40 minutes past the hour.</li>
+      </ul>
+      <p>NWS METARs carry no trend. Reports elsewhere can end with one for the next 2 hours:</p>
+      <ul>
+        <li><a href="/tools/metar-codes/nosig.html"><code>NOSIG</code></a>: no significant change expected.</li>
+        <li><a href="/tools/metar-codes/tempo.html"><code>TEMPO</code></a>: temporary change, followed by the groups that change.</li>
+        <li><a href="/tools/metar-codes/becmg.html"><code>BECMG</code></a>: gradual change, timed with <code>FM</code> (from), <code>TL</code> (until) or <code>AT</code>.</li>
+        <li><code>NSW</code>: no significant weather.</li>
+      </ul>
+      <p>Paris Charles de Gaulle, with a TEMPO:</p>
+      <figure class="mc-report">
+        <figcaption><span><b>LFPG</b> Charles de Gaulle International Airport · 22 December 2026, 0000Z</span><span class="cat cat-ifr" title="Flight category by AIM 7-1-7">IFR</span></figcaption>
+        <p class="mc-raw">LFPG 220000Z 19007KT 8000 -RA BKN005 07/06 Q0999 TEMPO 4000 RA BKN004</p>
+        <table class="mc-rows"><tbody>
+          <tr><th scope="row">LFPG</th><td>Station: ICAO airport identifier</td></tr>
+          <tr><th scope="row">220000Z</th><td>Observed on the 22nd at 00:00 UTC</td></tr>
+          <tr><th scope="row">19007KT</th><td>Wind from 190° true at 7 kt</td></tr>
+          <tr><th scope="row">8000</th><td>Visibility 8,000 m</td></tr>
+          <tr><th scope="row">-RA</th><td>Light rain</td></tr>
+          <tr><th scope="row">BKN005</th><td>Broken clouds (5 to 7 eighths) at 500 ft: the ceiling</td></tr>
+          <tr><th scope="row">07/06</th><td>Temperature 7 °C, dew point 6 °C</td></tr>
+          <tr><th scope="row">Q0999</th><td>QNH 999 hPa</td></tr>
+          <tr><th scope="row">TEMPO</th><td>Trend: temporary change expected within the next 2 hours, to:</td></tr>
+          <tr><th scope="row">4000</th><td>Visibility 4,000 m</td></tr>
+          <tr><th scope="row">RA</th><td>Moderate rain</td></tr>
+          <tr><th scope="row">BKN004</th><td>Broken clouds (5 to 7 eighths) at 400 ft: the ceiling</td></tr>
+        </tbody></table>
+      </figure>
+      <p>A 500 ft ceiling makes it IFR now. The TEMPO warns of spells of 4 km in moderate rain with the ceiling at 400 ft, which would be LIFR.</p>
+
+      <h2>More METAR examples, US and international</h2>
+      <p>Orlando, light rain under four layers:</p>
+      <figure class="mc-report">
+        <figcaption><span><b>KMCO</b> Orlando International Airport · 22 December 2026, 0053Z</span><span class="cat cat-vfr" title="Flight category by AIM 7-1-7">VFR</span></figcaption>
+        <p class="mc-raw">KMCO 220053Z 05006KT 10SM -RA FEW015 SCT060 SCT090 OVC130 18/13 A3011 RMK RAB40</p>
+        <table class="mc-rows"><tbody>
+          <tr><th scope="row">KMCO</th><td>Station: ICAO airport identifier</td></tr>
+          <tr><th scope="row">220053Z</th><td>Observed on the 22nd at 00:53 UTC</td></tr>
+          <tr><th scope="row">05006KT</th><td>Wind from 050° true at 6 kt</td></tr>
+          <tr><th scope="row">10SM</th><td>Visibility 10 statute miles or more</td></tr>
+          <tr><th scope="row">-RA</th><td>Light rain</td></tr>
+          <tr><th scope="row">FEW015</th><td>Few clouds (1 to 2 eighths of the sky) at 1,500 ft</td></tr>
+          <tr><th scope="row">SCT060</th><td>Scattered clouds (3 to 4 eighths) at 6,000 ft</td></tr>
+          <tr><th scope="row">SCT090</th><td>Scattered clouds (3 to 4 eighths) at 9,000 ft</td></tr>
+          <tr><th scope="row">OVC130</th><td>Overcast (8 eighths) at 13,000 ft: the ceiling</td></tr>
+          <tr><th scope="row">18/13</th><td>Temperature 18 °C, dew point 13 °C</td></tr>
+          <tr><th scope="row">A3011</th><td>Altimeter 30.11 inHg</td></tr>
+          <tr><th scope="row">RMK</th><td>Remarks follow</td></tr>
+          <tr><th scope="row">RAB40</th><td>Rain began at 40 minutes past the hour</td></tr>
+        </tbody></table>
+      </figure>
+      <p>VFR: 10 miles and no ceiling below 13,000 ft. With neither <code>AUTO</code> nor <code>AO1</code> or <code>AO2</code>, an observer made the report.</p>
+      <p>Prague, mist and fog patches at night:</p>
+      <figure class="mc-report">
+        <figcaption><span><b>LKPR</b> Václav Havel Airport Prague · 22 December 2026, 0100Z</span><span class="cat cat-lifr" title="Flight category by AIM 7-1-7">LIFR</span></figcaption>
+        <p class="mc-raw">LKPR 220100Z 10003KT 080V140 1000 R24/P2000N R30/0800N BR BCFG VV002 02/02 Q1007 NOSIG</p>
+        <table class="mc-rows"><tbody>
+          <tr><th scope="row">LKPR</th><td>Station: ICAO airport identifier</td></tr>
+          <tr><th scope="row">220100Z</th><td>Observed on the 22nd at 01:00 UTC</td></tr>
+          <tr><th scope="row">10003KT</th><td>Wind from 100° true at 3 kt</td></tr>
+          <tr><th scope="row">080V140</th><td>Wind direction varying between 080° and 140°</td></tr>
+          <tr><th scope="row">1000</th><td>Visibility 1,000 m</td></tr>
+          <tr><th scope="row">R24/P2000N</th><td>Runway visual range on runway 24: more than 2,000 m, no change</td></tr>
+          <tr><th scope="row">R30/0800N</th><td>Runway visual range on runway 30: 800 m, no change</td></tr>
+          <tr><th scope="row">BR</th><td>Mist</td></tr>
+          <tr><th scope="row">BCFG</th><td>Patches of fog</td></tr>
+          <tr><th scope="row">VV002</th><td>Sky obscured, vertical visibility 200 ft: an indefinite ceiling</td></tr>
+          <tr><th scope="row">02/02</th><td>Temperature 2 °C, dew point 2 °C</td></tr>
+          <tr><th scope="row">Q1007</th><td>QNH 1007 hPa</td></tr>
+          <tr><th scope="row">NOSIG</th><td>Trend: no significant change expected in the next 2 hours</td></tr>
+        </tbody></table>
+      </figure>
+      <p>LIFR on both counts: 1,000 m in mist and fog patches, and 200 ft of vertical visibility. RVR was above 2,000 m on runway 24 but 800 m on runway 30.</p>
+      <p><a href="/">Aviation Weather</a> decodes METAR and TAF for airports worldwide, with the previous reports under the raw text.</p>
+
+      <section class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">FAQ</h2>
+        <details>
+          <summary>How often is a METAR issued?</summary>
+          <p>Routine METARs are taken near the top of the hour: one observed at 1955Z is the 2000Z report. A SPECI goes out in between when a threshold is crossed, such as a thunderstorm beginning or ending or visibility dropping below 3, 2 or 1 mile. Some airports outside the US report every 30 minutes, as Paris and Prague did that night.</p>
+        </details>
+        <details>
+          <summary>What is the difference between a METAR and a TAF?</summary>
+          <p>A METAR reports what the station observed at one moment. A TAF forecasts one airport for 24 or 30 hours, in the same groups plus change groups such as FM, TEMPO and PROB30. See <a href="/blog/tafs.html">how to read a TAF</a>.</p>
+        </details>
+        <details>
+          <summary>Is METAR wind true or magnetic?</summary>
+          <p>True. Runway numbers are magnetic, so where the variation is large, convert before you work out a crosswind. Sacramento’s variation is about 13° east, so a METAR wind from 020° true is about 007° magnetic. <a href="/blog/metar-wind-true-or-magnetic.html">Which wind sources are true and which are magnetic</a> covers ATIS, tower, TAF and winds aloft.</p>
+        </details>
+        <details>
+          <summary>What does $ at the end of a METAR mean?</summary>
+          <p>It is the maintenance indicator: the automated station has detected that it needs maintenance. The report is still sent, so check its values against a nearby station before you rely on them.</p>
+        </details>
+      </section>
+
+      <h2>Read next</h2>
+      <div class="tool-cards">
+        <a class="tool-card" href="/tools/metar-codes.html"><b>METAR codes</b> Every weather, cloud, visibility and remark code, with real reports decoded group by group.</a>
+        <a class="tool-card" href="/blog/tafs.html"><b>TAFs</b> A real KJFK forecast decoded, with FM, TEMPO and PROB30 and the weather for your landing time.</a>
+        <a class="tool-card" href="/blog/cloud-ceiling.html"><b>Cloud ceiling</b> Which cloud group is the ceiling, real METARs and a TAF decoded, and the VFR to LIFR table.</a>
+      </div>
+    </article>
+
+    <section class="download" id="download" aria-labelledby="download-title">
+      <div class="wrap download-row">
+        <img src="/img/icon.webp" alt="" width="96" height="96">
+        <div>
+          <h2 id="download-title">Check the weather before you check the oil.</h2>
+          <p>Aviation Weather is on the App Store for iPhone. METAR and TAF are free.</p>
+        </div>
+        <a class="btn btn-sign" href="https://apps.apple.com/app/id6832997655">Download on the App Store</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Is METAR wind true or magnetic? METAR, ATIS and tower</title>
+  <meta name="description" content="METAR and TAF wind is true; ATIS, ASOS voice and tower wind is magnetic. See every wind source in one table and convert a METAR wind for your runway.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/blog/metar-wind-true-or-magnetic.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Is METAR wind true or magnetic? METAR, ATIS and tower">
+  <meta property="og:description" content="Which wind sources are true and which are magnetic, with the FAA references, and a real Seattle METAR converted for runway 16.">
+  <meta property="og:url" content="https://aviationweather.pro/blog/metar-wind-true-or-magnetic.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/blog/article.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="article">
+      <h1>Is METAR wind true or magnetic?</h1>
+      <p class="intro">METAR wind is true: the direction is measured from true north. ATIS, tower and ASOS/AWOS voice winds are magnetic, like runway numbers, so convert a METAR wind before you work out a crosswind.</p>
+
+      <h2>True or magnetic: every wind source pilots use</h2>
+      <div class="scroll-x">
+        <table class="groups">
+          <thead>
+            <tr><th scope="col">Wind report</th><th scope="col">Measured from</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><a href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html#7-1-28">METAR and SPECI</a></th><td><b>True north</b></td></tr>
+            <tr><th scope="row"><a href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html#7-1-28">TAF</a></th><td><b>True north</b></td></tr>
+            <tr><th scope="row"><a href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html#7-1-5">Winds aloft forecast</a></th><td><b>True north</b></td></tr>
+            <tr><th scope="row"><a href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html#7-1-10">ATIS</a></th><td>Magnetic north</td></tr>
+            <tr><th scope="row"><a href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html#7-1-10">ASOS/AWOS voice on the radio</a></th><td>Magnetic north</td></tr>
+            <tr><th scope="row"><a href="https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap2_section_9.html#2-9-3">Tower and ATC</a></th><td>Magnetic north</td></tr>
+            <tr><th scope="row"><a href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html#7-1-18">PIREP wind, <code>/WV</code></a></th><td>Magnetic north</td></tr>
+            <tr><th scope="row"><a href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap2_section_3.html#2-3-3">Runway numbers</a></th><td>Magnetic north</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The pattern: the written reports and forecasts you plan with are true, like the courses you draw on a chart. The winds you hear are magnetic, because they are meant for the runway in front of you and the compass in the panel.</p>
+      <p>The controller’s wind comes off the ASOS display. The FAA order says the magnetic wind there is labelled “MAG WND”, and the other winds on that screen are true and not for operational use.</p>
+      <p>The PIREP is the written exception: in the AIM’s own example, <code>/WV 290030</code> decodes as 290° magnetic at 30 kt.</p>
+      <p>Outside the US the METAR is true too. The Met Office decodes a UK report’s wind as <a href="https://docs.mavis.metoffice.gov.uk/guidance/metar-decode/">“mean 240 deg true”</a>.</p>
+
+      <section class="in-app">
+        <div>
+          <h2>Weather for both ends of your flight</h2>
+          <p>Aviation Weather for iPhone decodes METAR, TAF, SIGMET and PIREP for your departure, destination and the line between them, and checks runway wind against your own limits.</p>
+          <a class="btn btn-sign" href="/">See Aviation Weather</a>
+        </div>
+        <div class="phone"><img src="/img/route.webp" alt="Route screen in the Aviation Weather app" width="330" height="717" loading="lazy"></div>
+      </section>
+
+      <h2>How to convert a METAR wind to magnetic</h2>
+      <p>Subtract an east variation, add a west one:</p>
+      <ul>
+        <li>Magnetic = true − east variation</li>
+        <li>Magnetic = true + west variation</li>
+      </ul>
+      <p>Pilots remember it as “east is least, west is best”. The variation is printed along the dashed isogonic lines on a sectional, or you can get it for any point from the <a href="https://www.ngdc.noaa.gov/geomag/calculators/magcalc.shtml">NOAA declination calculator</a>.</p>
+      <p>Seattle–Tacoma, 17 December 2026, 0553 UTC:</p>
+      <p class="notam">KSEA 170553Z 19012KT 10SM FEW022 07/05 A3013 RMK AO2 SLP211 60014 T00670050 10067 20056 51022</p>
+      <p>The wind is from 190° true at 12 kt. The variation at Seattle is about 15° east, so the magnetic wind is 190 − 15 = 175°. Runway 16C lies on 165° magnetic, which is 180° true.</p>
+      <ul>
+        <li>Magnetic with magnetic: 175° − 165° = 10° off the runway.</li>
+        <li>True with true: 190° − 180° = 10°, the same answer.</li>
+        <li>Crosswind: 12 × sin 10° ≈ 2 kt from the right. Headwind: 12 × cos 10° ≈ 12 kt.</li>
+      </ul>
+      <p><b>The mixed-north mistake.</b> Put the METAR’s 190° against the runway number, 160°, and the angle looks like 30°. That gives 12 × sin 30° = 6 kt of crosswind, three times the real figure. With a stronger wind or a bigger variation, the error can decide whether a runway is inside your limits.</p>
+      <p>West variation works the other way. Boston Logan is about 14° west, so a METAR wind from 270° true is 270 + 14 = 284° magnetic. Runway 27 lies on 271° magnetic, so the wind is 13° off, not straight down the runway as the numbers suggest.</p>
+      <p>Compare true with true or magnetic with magnetic, never one with the other. Where the variation is small, as at New Orleans with about 1.5° west, the two norths differ by less than the METAR’s 10° rounding.</p>
+
+      <h2>Runway wind from a METAR in Aviation Weather</h2>
+      <p><a href="/#features">Aviation Weather</a> does the conversion on the airport screen, free:</p>
+      <ol>
+        <li>On the Flight tab, open the airport. Under the METAR is the <b>Runway wind</b> block.</li>
+        <li>Pick <b>Takeoff</b> or <b>Landing</b>, then the runway.</li>
+        <li>The <b>Variation</b> row shows the value from the World Magnetic Model, for Seattle about “15° E · WMM”. Use the stepper to set the value from your chart instead; the row then says “manual”.</li>
+        <li>The note under it gives the runway heading in both norths, magnetic and true.</li>
+        <li>The card names the METAR and its time, then shows <b>Headwind</b> and <b>Crosswind</b> with gusts, checked against your own takeoff or landing limits.</li>
+        <li>Open the <b>Wind limits table</b> and use <b>Wind direction</b>, Magnetic or True, to pick the north it is drawn in. The caption under it says which to use: “Magnetic: ATIS and tower. True: METAR.”</li>
+      </ol>
+      <p>The check on the card always compares the true METAR wind with the true runway heading, so the picker changes only how the table reads. If you have a wind from the ATIS instead, type it into the <a href="/tools/crosswind-calculator.html">crosswind calculator</a> with Magnetic selected.</p>
+      <p><a href="/">Aviation Weather</a> is a reference tool, so get an official briefing before you fly.</p>
+
+      <section class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">FAQ</h2>
+        <details>
+          <summary>How do you read the wind group in a METAR?</summary>
+          <p>Three digits of direction in tens of degrees true, two or three of speed, then the unit. <code>27012G18KT</code> is from 270° at 12 kt, gusting 18. <code>VRB05KT</code> is a variable direction at 5 kt, <code>00000KT</code> is calm, and <code>180V260</code> after the wind means the direction <a href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html#7-1-28">varied by 60° or more</a>, given clockwise. Seattle reported both <code>VRB05KT</code> and <code>00000KT</code> on 16 December 2026.</p>
+        </details>
+        <details>
+          <summary>Do METARs report heights in AGL or MSL?</summary>
+          <p>Cloud heights in a METAR or TAF are above the airport, in hundreds of feet, so <code>FEW022</code> at Seattle is 2,200 ft above the field. Winds aloft forecast levels are the opposite: they are MSL. The <a href="/blog/cloud-ceiling.html">cloud ceiling guide</a> shows how to turn a ceiling into an altimeter reading.</p>
+        </details>
+        <details>
+          <summary>Why does the ATIS wind differ from the METAR?</summary>
+          <p>The ATIS gives the wind in magnetic, so with 15° of east variation it reads 15° lower than the METAR. It also comes from a different moment: the <a href="https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap2_section_9.html#2-9-2">ATIS is re-recorded</a> when new official weather arrives, and the tower issues rapidly changing wind itself, from its live readout.</p>
+        </details>
+        <details>
+          <summary>Is E6B wind true or magnetic?</summary>
+          <p>True. You work the wind triangle with a true course and a true wind from the <a href="/tools/winds-aloft.html">winds aloft forecast</a>, and the answer is a true heading. Apply the variation only at the end to get the magnetic heading you fly. The <a href="/tools/e6b-computer-online.html">online E6B</a> works the same way.</p>
+        </details>
+      </section>
+
+      <h2>Read next</h2>
+      <div class="tool-cards">
+        <a class="tool-card" href="/tools/crosswind-calculator.html"><b>Crosswind calculator</b> Headwind and crosswind for any runway, with the METAR wind and the variation applied for you.</a>
+        <a class="tool-card" href="/blog/how-to-read-a-metar.html"><b>How to read a METAR</b> Every group in order, wind to remarks, with real US and international reports decoded.</a>
+        <a class="tool-card" href="/tools/winds-aloft.html"><b>Winds aloft forecast</b> Wind and temperature by altitude for your airport, with ground speed for your course.</a>
+      </div>
+    </article>
+
+    <section class="download" id="download" aria-labelledby="download-title">
+      <div class="wrap download-row">
+        <img src="/img/icon.webp" alt="" width="96" height="96">
+        <div>
+          <h2 id="download-title">Check the weather before you check the oil.</h2>
+          <p>Aviation Weather is on the App Store for iPhone. METAR and TAF are free.</p>
+        </div>
+        <a class="btn btn-sign" href="https://apps.apple.com/app/id6832997655">Download on the App Store</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>
