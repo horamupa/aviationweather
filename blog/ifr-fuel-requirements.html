@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IFR fuel requirements: 91.167 explained with a worked trip</title>
+  <meta name="description" content="IFR fuel requirements under 14 CFR 91.167: destination, alternate and 45-minute reserve, when the alternate leg drops out, and a fuel calculator.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/blog/ifr-fuel-requirements.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="IFR fuel requirements: 91.167 explained with a worked trip">
+  <meta property="og:description" content="Destination, alternate and 45-minute reserve under 14 CFR 91.167, the 1-2-3 test that drops the alternate leg, and a calculator for your own trip.">
+  <meta property="og:url" content="https://aviationweather.pro/blog/ifr-fuel-requirements.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/blog/article.css">
+  <link rel="stylesheet" href="/blog/ifr-fuel.css">
+  <script type="module" src="/blog/ifr-fuel.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="article">
+      <h1>IFR fuel requirements: 91.167 explained with a worked trip</h1>
+      <p class="intro">IFR fuel requirements come down to three legs: enough fuel to reach the destination, fly on to the alternate, then fly 45 minutes at normal cruising speed, or 30 in a helicopter. The alternate leg drops out when the destination has an instrument approach and the forecast meets 1-2-3.</p>
+
+      <h2>IFR fuel calculator: destination, alternate and 45-minute reserve</h2>
+      <div class="fuel-calc" id="ifr-fuel">
+        <div class="fuel-inputs">
+          <div>
+            <label for="leg-destination">To destination, h:mm</label>
+            <input id="leg-destination" type="text" inputmode="numeric" maxlength="5" value="1:14" autocomplete="off" aria-describedby="fuel-problem">
+          </div>
+          <div>
+            <label for="leg-alternate">To alternate, h:mm</label>
+            <input id="leg-alternate" type="text" inputmode="numeric" maxlength="5" value="0:27" autocomplete="off" aria-describedby="fuel-problem">
+          </div>
+          <div>
+            <label for="flow">Cruise fuel flow, <span class="u">gal</span>/h</label>
+            <input id="flow" type="text" inputmode="decimal" maxlength="7" value="9" autocomplete="off" aria-describedby="fuel-problem">
+          </div>
+          <div>
+            <label for="taxi">Taxi and climb, <span class="u">gal</span></label>
+            <input id="taxi" type="text" inputmode="decimal" maxlength="7" value="1.5" autocomplete="off" aria-describedby="fuel-problem">
+          </div>
+          <div>
+            <label for="on-board">Usable on board, <span class="u">gal</span></label>
+            <input id="on-board" type="text" inputmode="decimal" maxlength="7" value="40" autocomplete="off" aria-describedby="fuel-problem">
+          </div>
+          <div>
+            <label for="unit">Unit</label>
+            <select id="unit"><option value="gal" selected>gal</option><option value="L">L</option><option value="lb">lb</option><option value="kg">kg</option></select>
+          </div>
+          <div class="wide">
+            <label for="aircraft">Aircraft and reserve</label>
+            <select id="aircraft"><option value="45" selected>Airplane, 45 min</option><option value="30">Helicopter, 30 min</option></select>
+          </div>
+        </div>
+        <label class="fuel-check"><input id="meets" type="checkbox">Destination forecast meets 1-2-3 (no alternate needed)</label>
+        <p class="fuel-problem" id="fuel-problem" role="status"></p>
+        <div id="fuel-result" aria-live="polite">
+        <table class="fuel-rows">
+          <thead><tr><th scope="col">Row</th><th scope="col">Time</th><th scope="col">Fuel</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><i class="k-taxi"></i>Taxi and climb</th><td></td><td>1.5 gal</td></tr>
+            <tr><th scope="row"><i class="k-destination"></i>To destination</th><td>1:14</td><td>11.1 gal</td></tr>
+            <tr><th scope="row"><i class="k-alternate"></i>To alternate</th><td>0:27</td><td>4.1 gal</td></tr>
+            <tr><th scope="row"><i class="k-reserve"></i>Reserve</th><td>0:45</td><td>6.8 gal</td></tr>
+            <tr class="total"><th scope="row">Fuel required</th><td></td><td>23.5 gal</td></tr>
+          </tbody>
+        </table>
+        <p class="fuel-verdict"><b>16.5 gal spare</b> with 40.0 gal usable on board. Endurance 4:26.</p>
+        <div class="fuel-bar" role="img" aria-label="Fuel required 23.5 gal against 40.0 gal on board">
+          <span class="k-taxi" style="width: 3.8%"></span>
+          <span class="k-destination" style="width: 27.7%"></span>
+          <span class="k-alternate" style="width: 10.3%"></span>
+          <span class="k-reserve" style="width: 17%"></span>
+          <b style="left: 100%"></b>
+        </div>
+        <p class="fuel-key">White line: fuel on board.</p>
+        </div>
+        <button class="btn btn-sign" id="fuel-copy" type="button">Copy breakdown</button>
+      </div>
+      <p>Take the fuel flow from your POH at the normal cruise power and altitude you plan, and count usable fuel only: unusable fuel in the tanks does not keep the engine running. To turn distance and ground speed into a leg time, use the Time and distance tab of the <a href="/tools/e6b-computer-online.html">E6B computer online</a>.</p>
+
+      <h2>What 14 CFR 91.167 requires</h2>
+      <p>The rule, as published in <a href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-91/subpart-B/subject-group-ECFRef6e8c57f580cfd/section-91.167">14 CFR 91.167 on eCFR</a>:</p>
+      <blockquote>
+        <p>(a) No person may operate a civil aircraft in IFR conditions unless it carries enough fuel (considering weather reports and forecasts and weather conditions) to—</p>
+        <p>(1) Complete the flight to the first airport of intended landing;</p>
+        <p>(2) Except as provided in paragraph (b) of this section, fly from that airport to the alternate airport; and</p>
+        <p>(3) Fly after that for 45 minutes at normal cruising speed or, for helicopters, fly after that for 30 minutes at normal cruising speed.</p>
+      </blockquote>
+      <ul>
+        <li><b>“Considering weather reports and forecasts”:</b> a headwind makes a leg longer, so work each leg time from the ground speed forecast for your altitude, not from the true airspeed.</li>
+        <li><b>“Normal cruising speed”:</b> the 45 minutes are figured at the cruise fuel flow you used for the legs, not at a lower economy or holding setting.</li>
+        <li><b>Where each leg starts:</b> the destination leg ends at the first airport of intended landing, and the alternate leg starts there. The rule names no separate fuel for the approach and the missed approach, so put the time they take into your leg times.</li>
+      </ul>
+
+      <section class="in-app">
+        <div>
+          <h2>A free E6B with a Fuel tool</h2>
+          <p>The Fuel tool in Aviation Weather for iPhone works out trip fuel and checks it against a 30, 45 or 60 minute reserve. Its alternates filter shows which US airports near your route have fuel and an instrument approach.</p>
+          <a class="btn btn-sign" href="/">See Aviation Weather</a>
+        </div>
+        <div class="phone"><img src="/img/e6b.webp" alt="Tools in the Aviation Weather app: logbook, weight and balance, true airspeed, wind correction, time, speed and distance, fuel, density altitude, wind components" width="330" height="717" loading="lazy"></div>
+      </section>
+
+      <h2>When the alternate leg drops out: the 1-2-3 rule</h2>
+      <p>Paragraph (a)(2) has its own exception in 91.167(b):</p>
+      <blockquote>
+        <p>(b) Paragraph (a)(2) of this section does not apply if: (1) Part 97 of this chapter prescribes a standard instrument approach procedure to, or a special instrument approach procedure has been issued by the Administrator to the operator for, the first airport of intended landing; and (2) Appropriate weather reports or weather forecasts, or a combination of them, indicate the following: (i) For aircraft other than helicopters. For at least 1 hour before and for 1 hour after the estimated time of arrival, the ceiling will be at least 2,000 feet above the airport elevation and the visibility will be at least 3 statute miles.</p>
+      </blockquote>
+      <p>That is <b>1</b> hour either side of the ETA, a <b>2,000</b> ft ceiling and <b>3</b> statute miles. It is the same test that decides whether the flight plan needs an alternate at all under 91.169(b), so the fuel follows the flight plan: file an alternate and you carry the fuel to reach it. Which airports qualify as the alternate, and on which minimums, is in <a href="/blog/ifr-alternate-requirements.html">IFR alternate requirements</a>. What counts as the ceiling is in <a href="/blog/cloud-ceiling.html">cloud ceiling</a>.</p>
+      <p>Detroit Metro, issued 23 December 2026 at 2335Z:</p>
+      <p class="notam">TAF KDTW 232335Z 2400/2506 15015KT 4SM -RA BR OVC009 WS020/17045KT<br>TEMPO 2400/2404 2SM SHRA BR BKN004<br>FM240400 16017G21KT 4SM -SHRA BKN018 WS020/17050KT<br>FM240800 22020G36KT P6SM OVC015<br>FM241500 23022G38KT 5SM -SHSN BKN025<br>FM242200 23021G29KT 6SM -SHSN OVC035</p>
+
+      <h2>Worked trip: Columbus to Detroit with Flint as the alternate</h2>
+      <p>Columbus (KCMH) to Detroit Metro (KDTW) is 135 nm great circle, and Detroit to Flint (KFNT) is 48 nm. The rest are example inputs to replace with your own POH figures and forecast winds: 110 kt ground speed on both legs, 9 gal/h at normal cruise, 1.5 gal for taxi, run-up and climb, 40 gal usable on board. Leg times are rounded up to the next minute and each fuel row up to the next tenth.</p>
+      <p><b>ETA 0400Z on the 24th: alternate required.</b> The window from 0300Z to 0500Z takes in the opening line (overcast 900 ft, 4 miles), the TEMPO (broken 400 ft, 2 miles) and <code>FM240400</code> (broken 1,800 ft, 4 miles). None reaches 2,000 ft, so the alternate leg counts. These are the numbers the calculator opens with:</p>
+      <ul>
+        <li><b>Taxi and climb:</b> 1.5 gal</li>
+        <li><b>To Detroit:</b> 135 nm ÷ 110 kt × 60 = 73.6, so 74 min (1:14). 9 gal/h × 74 ÷ 60 = 11.1 gal</li>
+        <li><b>To Flint:</b> 48 nm ÷ 110 kt × 60 = 26.2, so 27 min (0:27). 9 × 27 ÷ 60 = 4.05, so 4.1 gal</li>
+        <li><b>Reserve:</b> 9 × 45 ÷ 60 = 6.75, so 6.8 gal</li>
+        <li><b>Fuel required:</b> 1.5 + 11.1 + 4.1 + 6.8 = 23.5 gal, leaving 40 − 23.5 = 16.5 gal spare</li>
+      </ul>
+      <p><b>ETA 1700Z, same trip: no alternate.</b> The window from 1600Z to 1800Z lies inside <code>FM241500</code>: broken 2,500 ft and 5 miles. Detroit has published instrument approaches, so 91.167(b) applies and the Flint leg drops out. Tick the 1-2-3 box above and the total falls to 1.5 + 11.1 + 6.8 = 19.4 gal, with 20.6 gal spare.</p>
+      <p>The 23.5 gal is the legal minimum at the gate, not a plan. Holding, a reroute or a second approach all come out of the spare.</p>
+
+      <h2>IFR vs VFR fuel reserves</h2>
+      <table>
+        <thead>
+          <tr><th scope="col">Flight</th><th scope="col">Fuel required</th><th scope="col">Rule</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>VFR, airplane, day</td><td>To the first point of intended landing + 30 min</td><td><a href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-91/subpart-B/subject-group-ECFR4d5279ba676bedc/section-91.151">91.151(a)(1)</a></td></tr>
+          <tr><td>VFR, airplane, night</td><td>To the first point of intended landing + 45 min</td><td>91.151(a)(2)</td></tr>
+          <tr><td>VFR, rotorcraft</td><td>To the first point of intended landing + 20 min</td><td>91.151(b)</td></tr>
+          <tr><td>IFR, airplane</td><td>Destination + alternate + 45 min; alternate leg dropped on 1-2-3</td><td>91.167</td></tr>
+          <tr><td>IFR, helicopter</td><td>Destination + alternate + 30 min; alternate leg dropped on its own test</td><td>91.167</td></tr>
+          <tr><td>IFR, Part 135</td><td>Destination + alternate + 45 min (30 for helicopters); alternate leg dropped only when the ceiling is at least 1,500 ft above the lowest circling MDA and visibility at least 3 miles, or 2 miles more than the lowest minimums, whichever is greater</td><td><a href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-G/part-135/subpart-D/section-135.223">135.223</a></td></tr>
+        </tbody>
+      </table>
+      <p>All reserves are flown at normal cruising speed. Where no circling approach is authorized, Part 135 asks for 1,500 ft above the lowest published minimum or 2,000 ft above the airport, whichever is higher.</p>
+
+      <section class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">FAQ</h2>
+        <details>
+          <summary>Does the 45-minute reserve start at the destination or the alternate?</summary>
+          <p>At the alternate when one is required: 91.167(a)(3) says “fly after that”, after the alternate leg. When the 1-2-3 exception removes the alternate leg, the 45 minutes start at the destination.</p>
+        </details>
+        <details>
+          <summary>Do helicopters use the same 1-2-3 test?</summary>
+          <p>No. Under 91.167(b)(2)(ii) the window runs from the ETA to 1 hour after it, not from an hour before. The ceiling must be at least 1,000 ft above the airport elevation or 400 ft above the lowest applicable approach minima, whichever is higher, and the visibility at least 2 statute miles. The reserve after that is 30 minutes.</p>
+        </details>
+        <details>
+          <summary>Is the 45 minutes at holding or cruise fuel flow?</summary>
+          <p>At normal cruising speed, in the words of the rule. Use the POH cruise fuel flow for the power and altitude you plan, the same number you used for the legs.</p>
+        </details>
+      </section>
+
+      <h2>Read next</h2>
+      <div class="tool-cards">
+        <a class="tool-card" href="/blog/ifr-alternate-requirements.html"><b>IFR alternate requirements</b> When the flight plan needs an alternate, 600-2 and 800-2, and nonstandard minimums.</a>
+        <a class="tool-card" href="/tools/e6b-computer-online.html"><b>E6B computer online</b> Wind correction, ground speed, leg time and fuel with a reserve check.</a>
+        <a class="tool-card" href="/blog/tafs.html"><b>TAFs</b> How to read FM, TEMPO, PROB30 and BECMG and find the forecast for your arrival hour.</a>
+      </div>
+    </article>
+
+    <section class="download" id="download" aria-labelledby="download-title">
+      <div class="wrap download-row">
+        <img src="/img/icon.webp" alt="" width="96" height="96">
+        <div>
+          <h2 id="download-title">Check the weather before you check the oil.</h2>
+          <p>Aviation Weather is on the App Store for iPhone. METAR and TAF are free.</p>
+        </div>
+        <a class="btn btn-sign" href="https://apps.apple.com/app/id6832997655">Download on the App Store</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

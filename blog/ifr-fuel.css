@@ -1,0 +1,47 @@
+/* IFR fuel calculator and rule quotes on /blog/ifr-fuel-requirements.html, on top of home.css and article.css. */
+.article blockquote { margin: 22px 0 0; padding: 2px 0 2px 20px; border-left: 3px solid var(--sign); }
+.article blockquote p:first-child { margin-top: 0; }
+
+.fuel-calc { margin-top: 24px; padding: 24px 24px 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; }
+.fuel-inputs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: end; }
+.fuel-inputs .wide { grid-column: span 2; }
+.fuel-calc label { display: block; margin-bottom: 6px; font-size: 15px; color: var(--muted); }
+.fuel-calc input[type="text"], .fuel-calc select {
+  width: 100%; min-height: 48px; padding: 0 14px;
+  font: 400 18px/1 var(--display); color: var(--text);
+  background: var(--night); border: 1px solid #4a6078; border-radius: 10px;
+}
+.fuel-calc select { padding-right: 36px; appearance: none;
+  background: var(--night) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%239db0c6' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center; }
+.fuel-calc input:disabled { opacity: 0.45; }
+.fuel-calc [aria-invalid="true"] { border-color: var(--sign); }
+.fuel-calc .fuel-check { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 14px 0 0; font-size: 17px; color: var(--text); cursor: pointer; }
+.fuel-check input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--sign); }
+.article .fuel-problem { margin-top: 0; color: var(--sign); font-size: 17px; }
+.article .fuel-problem:not(:empty) { margin-top: 12px; }
+
+.fuel-rows { font-variant-numeric: tabular-nums; }
+.article .fuel-rows tbody th { font-weight: 400; color: var(--text); }
+.article .fuel-rows :is(td, th):last-child { text-align: right; }
+.article .fuel-rows .total :is(th, td) { font-weight: 600; color: var(--text); border-top-color: #4a6078; }
+.fuel-rows i { display: inline-block; width: 10px; height: 10px; margin-right: 10px; border-radius: 3px; }
+.k-taxi { background: #7d93ab; }
+.k-destination { background: var(--sign); }
+.k-alternate { background: #64aaf2; }
+.k-reserve { background: #e9806a; }
+
+.article .fuel-verdict { margin-top: 18px; font-size: 19px; color: var(--text); }
+.article .fuel-verdict b { color: var(--vfr); }
+.article .fuel-verdict.short b { color: #ff8a78; }
+.fuel-bar { position: relative; display: flex; height: 24px; margin-top: 18px; background: var(--night); border-radius: 6px; }
+.fuel-bar span:first-child { border-radius: 6px 0 0 6px; }
+.fuel-bar b { position: absolute; top: -6px; bottom: -6px; width: 3px; margin-left: -3px; background: var(--text); border-radius: 2px; }
+.article .fuel-key { margin-top: 10px; font-size: 15px; color: var(--muted); }
+.fuel-calc .btn { margin-top: 20px; border: 0; color: var(--ink); cursor: pointer; }
+
+@media (max-width: 700px) {
+  .fuel-calc { padding: 20px 16px 24px; }
+  .fuel-inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .fuel-inputs .wide { grid-column: 1 / -1; }
+  .fuel-calc label { font-size: 14px; }
+}
