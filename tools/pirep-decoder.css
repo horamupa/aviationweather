@@ -1,0 +1,26 @@
+/* PIREP decoder, on top of home.css, tool.css and metar-codes.css: one centred column for the box and the decoded report. */
+.pd .tool-head .wrap, .pd .pd-page { width: min(50em, 100% - 32px); margin-inline: auto; }
+.pd .prose > .in-app { min-width: 0; }
+
+.pd textarea {
+  display: block; width: 100%; min-height: 112px; padding: 12px 14px; resize: vertical;
+  font: 400 17px/1.5 var(--mono); color: var(--text);
+  background: var(--night); border: 1px solid #4a6078; border-radius: 10px;
+}
+.pd textarea::placeholder { color: var(--muted); }
+.pd-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.pd .tool .btn-sign { border: 0; color: var(--ink); }
+.pd .tool .btn-ghost { background: none; border: 0; }
+.pd .tool .btn:disabled { opacity: 0.5; cursor: default; }
+
+.pd .mc-report { margin-top: 24px; background: var(--night); }
+.pd-flag { color: var(--sign); font-weight: 600; }
+.mc-rows tr.unread th, .mc-rows tr.unread td { color: var(--sign); }
+.pd-source { margin-top: 12px; font-size: 16px; color: var(--muted); }
+.pd-source a { color: var(--sign); }
+.pd .faq code { font-family: var(--mono); font-size: 0.9em; color: var(--text); }
+
+@media (max-width: 700px) {
+  .pd textarea { font-size: 16px; }
+  .pd .mc-rows th { width: 8.5em; }
+}

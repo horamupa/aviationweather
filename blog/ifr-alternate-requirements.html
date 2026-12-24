@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IFR alternate requirements: the 1-2-3 rule and minimums</title>
+  <meta name="description" content="IFR alternate requirements under 14 CFR 91.169: the 1-2-3 rule, 600-2 and 800-2 minimums, nonstandard minimums and GPS limits, checked against real TAFs.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/blog/ifr-alternate-requirements.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="IFR alternate requirements: the 1-2-3 rule and minimums">
+  <meta property="og:description" content="When an IFR flight plan needs an alternate, the 600-2 and 800-2 minimums, where nonstandard minimums are published, and real Detroit, Flint and Toledo TAFs checked.">
+  <meta property="og:url" content="https://aviationweather.pro/blog/ifr-alternate-requirements.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/blog/article.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="article">
+      <h1>IFR alternate requirements: the 1-2-3 rule and alternate minimums</h1>
+      <p class="intro">An IFR flight plan needs an alternate airport unless the destination has an instrument approach and forecasts show a 2,000 ft ceiling and 3 miles visibility from 1 hour before to 1 hour after the ETA. The alternate must forecast 600-2 for a precision approach, 800-2 for a nonprecision one, or its published nonstandard minimums.</p>
+
+      <h2>When do you need to file an alternate? The 1-2-3 rule</h2>
+      <p><a href="https://www.law.cornell.edu/cfr/text/14/91.169">14 CFR 91.169</a> requires an alternate on every IFR flight plan. An airplane can leave it out only when both are true:</p>
+      <ol>
+        <li><b>The destination has an instrument approach:</b> a Part 97 procedure, or a special procedure the FAA issued to the operator.</li>
+        <li><b>The weather meets 1-2-3:</b> reports or forecasts show, from <b>1</b> hour before to 1 hour after the ETA, a ceiling of at least <b>2,000</b> ft above the airport and at least <b>3</b> statute miles visibility.</li>
+      </ol>
+      <p>The ceiling is <a href="/blog/cloud-ceiling.html">the lowest broken or overcast layer, or the vertical visibility</a>. A scattered layer at 800 ft does not stop you; a broken one at 1,900 ft does.</p>
+      <p>Detroit Metro, issued 23 December 2026 at 2335Z:</p>
+      <p class="notam">TAF KDTW 232335Z 2400/2506 15015KT 4SM -RA BR OVC009 WS020/17045KT<br>TEMPO 2400/2404 2SM SHRA BR BKN004<br>FM240400 16017G21KT 4SM -SHRA BKN018 WS020/17050KT<br>FM240800 22020G36KT P6SM OVC015<br>FM241500 23022G38KT 5SM -SHSN BKN025<br>FM242200 23021G29KT 6SM -SHSN OVC035</p>
+      <p>Land at 0400Z on the 24th and the window, 0300Z to 0500Z, takes in the opening line (overcast 900 ft, 4 miles), the TEMPO (broken 400 ft, 2 miles) and <code>FM240400</code> (broken 1,800 ft, 4 miles). Even the best, 1,800 ft, is short of 2,000. This flight needs an alternate, and so does every arrival before 1600Z: the first line with 2,000 ft and 3 miles is <code>FM241500</code>, 2,500 ft and 5 miles, and the hour before the ETA must fall inside it.</p>
+
+      <section class="in-app">
+        <div>
+          <h2>Weather for both ends of your flight</h2>
+          <p>Aviation Weather for iPhone decodes METAR, TAF, SIGMET and PIREP for your departure, destination and the line between them, and checks runway wind against your own limits.</p>
+          <a class="btn btn-sign" href="/">See Aviation Weather</a>
+        </div>
+        <div class="phone"><img src="/img/route.webp" alt="Route screen in the Aviation Weather app" width="330" height="717" loading="lazy"></div>
+      </section>
+
+      <h2>How to check it and pick an alternate in Aviation Weather</h2>
+      <p><a href="/#features">Aviation Weather</a> shows the destination TAF at your ETA and a filtered list of alternates, free:</p>
+      <ol>
+        <li>On the Flight tab, enter the departure and the destination and set the ETD.</li>
+        <li>Open the destination and go to <b>TAF</b>. The line that starts with <b>ETA</b> gives the forecast for your arrival, and the lines under it list TEMPO, PROB and any change within an hour of the ETA.</li>
+        <li>Under the route, find <b>Airports along the route</b> and tap <b>Filter</b>. Turn on <b>Reports weather</b> and <b>Instrument approach</b>; approaches are known for US airports. Set <b>Minimum runway</b>, <b>Hard surface only</b>, <b>Lighted</b> and <b>Distance from route</b>.</li>
+        <li>Sort the list by <b>Route order</b> or <b>Nearest to me</b>. Each row shows the airport’s current flight category.</li>
+        <li>Tap a candidate, open <b>TAF</b>, then <b>Raw text</b> and <b>Decode</b>, and find the group in force when you would get there.</li>
+        <li>Check that airport’s approaches against the minimums below.</li>
+      </ol>
+
+      <h2>Standard alternate minimums: 600-2 and 800-2</h2>
+      <p>Under 91.169(c), the forecast for your ETA at the alternate must be at or above these. The approach types are sorted as the <a href="https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/">Terminal Procedures Publication</a> sorts them:</p>
+      <table>
+        <thead>
+          <tr><th scope="col">Approach you plan to fly there</th><th scope="col">Ceiling</th><th scope="col">Visibility</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Precision: ILS, PAR, GLS</td><td>600 ft</td><td>2 SM</td></tr>
+          <tr><td>Nonprecision: LOC, VOR, NDB, RNAV (GPS), RNAV (RNP) and others</td><td>800 ft</td><td>2 SM</td></tr>
+          <tr><td>No published instrument approach</td><td colspan="2">Enough to descend from the MEA, approach and land under basic VFR</td></tr>
+        </tbody>
+      </table>
+      <p>Back to Detroit: after a missed approach at 0400Z, you reach an alternate 45 nm away at about 0430Z. Two candidates, issued 23 December 2026:</p>
+      <p class="notam">TAF KFNT 232335Z 2400/2424 16011KT 4SM -RA BR OVC015<br>TEMPO 2400/2404 2SM SHRA BR OVC007<br>FM240400 16017G21KT 4SM -SHRA BKN018 WS020/22045KT<br>FM240800 22020G36KT P6SM OVC015<br>FM241500 23022G38KT 5SM -SHSN BKN025<br>FM241800 22023G32KT 4SM -SN OVC035</p>
+      <p class="notam">TAF KTOL 232332Z 2400/2424 17009KT 4SM -SHRA BR OVC007 WS020/18040KT<br>FM240200 18015G23KT 5SM -SHRA OVC007<br>FM240500 22015G26KT 5SM -SHRA OVC025<br>FM240800 23019G27KT P6SM BKN025<br>FM241800 23023G31KT P6SM VCSH OVC050<br>FM242200 23016G24KT P6SM VCSH OVC050</p>
+      <ul>
+        <li><b>Flint</b>, 48 nm north: <code>FM240400</code> gives 1,800 ft and 4 miles. That clears 800-2, so any authorized approach there will do.</li>
+        <li><b>Toledo</b>, 43 nm southwest: <code>FM240200</code> gives 700 ft and 5 miles until 05Z. That fails 800-2 and passes 600-2, so Toledo qualifies only on its ILS.</li>
+      </ul>
+
+      <h2>Nonstandard alternate minimums: where to find them</h2>
+      <p>A triangle with an A in it on an approach chart means nonstandard alternate minimums or restrictions. The same symbol with <b>NA</b> means the approach cannot be planned at an alternate: an unmonitored facility, no weather reporting or poor navigation coverage.</p>
+      <p>The details are in the IFR Alternate Airport Minimums pages at the front of each TPP volume, also posted as PDFs on the FAA’s <a href="https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/">d-TPP page</a>. Flint’s entry in the EC-1 volume, valid 24 December 2026 to 21 January 2027:</p>
+      <table class="groups">
+        <thead>
+          <tr><th scope="col">Procedure</th><th scope="col">Note</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">ILS or LOC Rwy 9, ILS or LOC Rwy 27</th><td>NA when control tower closed. LOC Cat D 800-2¼.</td></tr>
+          <tr><th scope="row">RNAV (GPS) Rwy 9, 27 and 36, VOR Rwy 18 and 36</th><td>Cat D 800-2¼.</td></tr>
+          <tr><th scope="row">RNAV (GPS) Rwy 18</th><td>Cat D 800-2¼. NA when local weather not available.</td></tr>
+        </tbody>
+      </table>
+      <p>With Flint’s tower closed, the ILS drops out and you plan on 800-2, or 800-2¼ in a Category D airplane. Toledo’s ILS approaches are “NA when local weather not available”, so its 600-2 holds only while the field reports weather.</p>
+
+      <h2>GPS and WAAS when you file an alternate</h2>
+      <p>The <a href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html">AIM, paragraphs 1-1-17 and 1-1-18</a>, sets the limits by receiver:</p>
+      <ul>
+        <li><b>GPS without WAAS</b> (TSO-C129 or C196): with fault detection and exclusion and a RAIM prediction, you may plan a GPS approach at the destination or the alternate, not both. At the alternate, plan on the LNAV or circling MDA, or LNAV/VNAV with approved baro-VNAV. Otherwise the alternate needs an approach that is not GPS-based.</li>
+        <li><b>WAAS</b> (TSO-C145 or C146): plan on the LNAV or circling line, a GPS procedure or one with “or GPS” in the title, and the nonprecision 800-2. If LPV or LNAV/VNAV is available on arrival, you may fly it.</li>
+      </ul>
+      <p>The FAA is removing the NA symbol from some RNAV (GPS) procedures so WAAS receivers can use them at alternates. Some keep it for other reasons, such as no weather reporting.</p>
+
+      <h2>What if there is no TAF at your destination or alternate?</h2>
+      <p>91.169 asks for “appropriate weather reports or weather forecasts, or a combination of them”, not a TAF. If nothing you have shows 1-2-3 at the destination for the whole two-hour window, file an alternate.</p>
+      <p>The alternate needs weather reporting: the TPP says a procedure is not authorized for alternate planning when local weather is not available. A field that reports weather but has no TAF is not excluded by the rule’s wording; read the nearby TAFs and <a href="/blog/mos-vs-taf.html">MOS or LAMP guidance</a> for it and plan on the worse. The <b>Reports weather</b> filter in the app keeps only fields with their own report.</p>
+
+      <h2>Fuel when an alternate is required</h2>
+      <p>Under <a href="https://www.law.cornell.edu/cfr/text/14/91.167">14 CFR 91.167</a>, you may fly in IFR conditions only with enough fuel to reach the destination, fly on to the alternate, then fly 45 minutes at normal cruising speed, or 30 minutes in a helicopter. The alternate leg drops out under the same 1-2-3 conditions. The Fuel tool in <a href="/">Aviation Weather</a> works out trip fuel and checks it against a 30, 45 or 60 minute reserve.</p>
+
+      <section class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">FAQ</h2>
+        <details>
+          <summary>What are the alternate requirements for helicopters?</summary>
+          <p>A helicopter needs no alternate when, at the ETA and for 1 hour after, the destination forecast shows a ceiling of at least 1,000 ft above the airport or 400 ft above the lowest applicable approach minima, whichever is higher, and 2 statute miles. At the alternate it needs a ceiling 200 ft above the minimum for the approach to be flown and at least 1 mile visibility, never less than that approach’s minimum.</p>
+        </details>
+        <details>
+          <summary>Do Part 135 alternate rules differ?</summary>
+          <p>Yes. <a href="https://www.law.cornell.edu/cfr/text/14/135.223">14 CFR 135.223</a> drops the alternate only when, for at least an hour before and after the ETA, the ceiling is forecast at least 1,500 ft above the lowest circling MDA. Without a circling approach, it is 1,500 ft above the lowest published minimum or 2,000 ft above the airport, whichever is higher. Visibility must be at least 3 miles, or 2 miles more than the lowest applicable minimum, whichever is greater.</p>
+        </details>
+        <details>
+          <summary>Do I need 600-2 or 800-2 to fly the approach at the alternate?</summary>
+          <p>No. Alternate minimums decide whether you may file the airport. Once you divert there, you fly the approach to its published landing minimums. Check the alternate’s latest METAR and TAF on the way, since the forecast you filed on is hours old by then.</p>
+        </details>
+      </section>
+
+      <h2>Read next</h2>
+      <div class="tool-cards">
+        <a class="tool-card" href="/blog/tafs.html"><b>TAFs</b> How to read FM, TEMPO, PROB30 and BECMG and find the forecast for your arrival hour.</a>
+        <a class="tool-card" href="/blog/mos-vs-taf.html"><b>MOS vs TAF</b> Which forecast to use, and what to read at a field with no TAF.</a>
+        <a class="tool-card" href="/blog/cloud-ceiling.html"><b>Cloud ceiling</b> Which cloud group is the ceiling in a METAR or TAF, with real reports decoded.</a>
+      </div>
+    </article>
+
+    <section class="download" id="download" aria-labelledby="download-title">
+      <div class="wrap download-row">
+        <img src="/img/icon.webp" alt="" width="96" height="96">
+        <div>
+          <h2 id="download-title">Check the weather before you check the oil.</h2>
+          <p>Aviation Weather is on the App Store for iPhone. METAR and TAF are free.</p>
+        </div>
+        <a class="btn btn-sign" href="https://apps.apple.com/app/id6832997655">Download on the App Store</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>
