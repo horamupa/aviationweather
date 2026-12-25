@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turbulence Forecast: Live Map and Route Check, 48 Hours</title>
+  <meta name="description" content="Live turbulence forecast map for the next 48 hours, worldwide. Enter your route to see where bumps are likely, with active SIGMETs and pilot reports.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/turbulence-forecast.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Turbulence forecast: live map and route check">
+  <meta property="og:description" content="Live turbulence forecast map for the next 48 hours, worldwide. Enter your route to see where bumps are likely, with active SIGMETs and pilot reports.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/turbulence-forecast.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://ga-tiles.aviationweather.pro" crossorigin>
+  <link rel="preload" as="fetch" href="/tools/pireps-map.json" crossorigin>
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/pireps.css">
+  <link rel="stylesheet" href="/tools/turbulence-forecast.css">
+  <link rel="modulepreload" href="/tools/airports.js">
+  <link rel="modulepreload" href="/tools/forecast-tiles.js">
+  <link rel="modulepreload" href="/tools/map-view.js">
+  <link rel="modulepreload" href="/tools/pirep-reports.js">
+  <link rel="modulepreload" href="/tools/turbulence-forecast-data.js">
+  <script type="module" src="/tools/turbulence-forecast.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" class="tf-page">
+    <div class="tool-head">
+      <div class="wrap">
+        <h1>Turbulence forecast</h1>
+        <p class="lede">Air turbulence for your flight, every 3 hours for the next 48 hours.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="tool pireps tf route-first" id="forecast">
+        <form class="route-form" id="route" autocomplete="off" novalidate>
+          <div class="place">
+            <label for="from">From</label>
+            <input id="from" type="text" placeholder="JFK or New York" spellcheck="false" autocapitalize="off">
+            <div class="matches" aria-live="polite"></div>
+          </div>
+          <div class="place">
+            <label for="to">To</label>
+            <input id="to" type="text" placeholder="LHR or London" spellcheck="false" autocapitalize="off">
+            <div class="matches" aria-live="polite"></div>
+          </div>
+          <div class="when">
+            <label for="departure">Departure, your local time</label>
+            <input id="departure" type="datetime-local">
+          </div>
+          <button class="btn btn-sign" type="submit">Check my flight</button>
+          <p class="problem" id="problem" role="alert"></p>
+        </form>
+        <section class="answer" id="answer" aria-live="polite" hidden></section>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+          <defs>
+            <path id="glyph-turbulence" d="M-6-3.6q1.5-2 3 0t3 0 3 0 3 0M-6 .2q1.5-2 3 0t3 0 3 0 3 0M-6 4q1.5-2 3 0t3 0 3 0 3 0"/>
+            <path id="glyph-urgent" d="M0-5.6V1.4M0 5.2v.2"/>
+            <path id="glyph-plain" d="M-3.4 3.6a2.7 2.7 0 0 1-.2-5.3 3.6 3.6 0 0 1 6.9-.3 2.8 2.8 0 0 1 0 5.6Z"/>
+          </defs>
+        </svg>
+        <div class="map-box">
+          <svg class="map ground" id="ground" aria-hidden="true"><g id="land"><g id="world"></g><use id="west" href="#world" x="-1"/><use id="east" href="#world" x="1"/></g></svg>
+          <canvas id="field" aria-hidden="true"></canvas>
+          <svg class="map" id="map" role="img" aria-label="Turbulence forecast map of the world. The warnings and reports are listed below it.">
+            <g id="over"><g id="shapes"></g><use id="over-west" href="#shapes" x="-1"/><use id="over-east" href="#shapes" x="1"/></g>
+            <g id="cities"></g>
+            <g id="marks"></g>
+            <g id="home"></g>
+          </svg>
+          <div class="zoom">
+            <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+            <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+          </div>
+          <div class="first" id="first">
+            <p id="first-text" aria-live="polite">Loading the forecast…</p>
+            <button class="second" id="first-retry" type="button" hidden>Try again</button>
+          </div>
+        </div>
+        <div class="times" id="times" role="group" aria-label="Forecast hour">
+          <button type="button" value="0" aria-pressed="true" class="day">Now<small>&nbsp;</small></button>
+          <button type="button" value="1" aria-pressed="false">+3 h<small>&nbsp;</small></button>
+          <button type="button" value="2" aria-pressed="false">+6 h<small>&nbsp;</small></button>
+          <button type="button" value="3" aria-pressed="false">+9 h<small>&nbsp;</small></button>
+          <button type="button" value="4" aria-pressed="false">+12 h<small>&nbsp;</small></button>
+          <button type="button" value="5" aria-pressed="false">+15 h<small>&nbsp;</small></button>
+          <button type="button" value="6" aria-pressed="false">+18 h<small>&nbsp;</small></button>
+          <button type="button" value="7" aria-pressed="false">+21 h<small>&nbsp;</small></button>
+          <button type="button" value="8" aria-pressed="false" class="day">+24 h<small>&nbsp;</small></button>
+          <button type="button" value="9" aria-pressed="false">+27 h<small>&nbsp;</small></button>
+          <button type="button" value="10" aria-pressed="false">+30 h<small>&nbsp;</small></button>
+          <button type="button" value="11" aria-pressed="false">+33 h<small>&nbsp;</small></button>
+          <button type="button" value="12" aria-pressed="false">+36 h<small>&nbsp;</small></button>
+          <button type="button" value="13" aria-pressed="false">+39 h<small>&nbsp;</small></button>
+          <button type="button" value="14" aria-pressed="false">+42 h<small>&nbsp;</small></button>
+          <button type="button" value="15" aria-pressed="false">+45 h<small>&nbsp;</small></button>
+          <button type="button" value="16" aria-pressed="false" class="day">+48 h<small>&nbsp;</small></button>
+        </div>
+        <div class="controls">
+          <div class="jump" id="jump" role="group" aria-label="Jump to an hour">
+            <button type="button" value="0" aria-pressed="true">Now</button>
+            <button type="button" value="8" aria-pressed="false">+24 h</button>
+            <button type="button" value="16" aria-pressed="false">+48 h</button>
+          </div>
+          <div id="level" role="group" aria-label="Flight level">
+            <button type="button" value="0" aria-pressed="true">FL300</button>
+            <button type="button" value="1" aria-pressed="false">FL240</button>
+            <button type="button" value="2" aria-pressed="false">FL180</button>
+          </div>
+          <fieldset class="shown" id="shown">
+            <legend>On the map</legend>
+            <label><input type="checkbox" value="warnings" checked> Warnings</label>
+            <label><input type="checkbox" value="reports" checked> Pilot reports</label>
+            <label><input type="checkbox" value="storms" checked> Storms</label>
+          </fieldset>
+        </div>
+        <ul class="legend" aria-label="Legend">
+          <li><span class="swatch low"></span>Low potential</li>
+          <li><span class="swatch medium"></span>Medium</li>
+          <li><span class="swatch high"></span>High</li>
+          <li><span class="edge sigmet"></span>Turbulence SIGMET</li>
+          <li><span class="edge gairmet"></span>G-AIRMET</li>
+          <li><span class="edge storm"></span>Storm SIGMET</li>
+          <li><svg viewBox="-12 -12 24 24" aria-hidden="true"><g class="mark moderate"><circle r="11"/><use href="#glyph-turbulence"/></g></svg>Pilot report</li>
+        </ul>
+        <nav class="chips" aria-label="Turbulence forecast by region">
+          <a href="/tools/turbulence-forecast.html" aria-current="page">World</a>
+          <a href="/tools/turbulence-forecast/united-states.html">United States</a>
+          <a href="/tools/turbulence-forecast/north-atlantic.html">North Atlantic</a>
+          <a href="/tools/turbulence-forecast/europe.html">Europe</a>
+          <a href="/tools/turbulence-forecast/alaska.html">Alaska</a>
+          <a href="/tools/turbulence-forecast/hawaii.html">Hawaii</a>
+          <a href="/tools/turbulence-forecast/canada.html">Canada</a>
+          <a href="/tools/turbulence-forecast/pacific.html">Pacific</a>
+          <a href="/tools/turbulence-forecast/asia.html">Asia</a>
+          <a href="/tools/turbulence-forecast/middle-east.html">Middle East</a>
+          <a href="/tools/turbulence-forecast/africa.html">Africa</a>
+        </nav>
+        <div class="state">
+          <p id="status" role="status"></p>
+          <button class="second" id="retry" type="button" hidden>Try again</button>
+        </div>
+        <noscript><p>The map needs JavaScript. The Aviation Weather Center has a <a href="https://aviationweather.gov/gfa/?tab=turb">turbulence chart</a> for the United States.</p></noscript>
+        <section class="panel" id="panel" aria-labelledby="panel-title" hidden>
+          <div class="panel-head">
+            <h2 id="panel-title"></h2>
+            <button class="second" id="close" type="button">Close</button>
+          </div>
+          <div class="panel-reports" id="reports" role="group" tabindex="0" aria-labelledby="panel-title"></div>
+        </section>
+        <h2 class="list-title" id="list-title">Warnings and pilot reports on the map</h2>
+        <ul class="report-list" id="list" aria-labelledby="list-title"></ul>
+        <p class="nothing" id="nothing" hidden></p>
+        <button class="second more" id="more" type="button" hidden>Show more</button>
+      </div>
+
+      <div class="after">
+        <section class="in-app">
+          <div>
+            <h2>The forecast on your route, with the airport weather</h2>
+            <p>Aviation Weather for iPhone puts SIGMET, G-AIRMET and PIREP on your route together with METAR and TAF for both ends, free. Pro adds the turbulence layer up to 48 hours ahead.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/layers.webp" alt="Map layers in the Aviation Weather app, turbulence among them" width="330" height="717" loading="lazy"></div>
+        </section>
+      </div>
+
+      <div class="reading">
+        <section aria-labelledby="regions-title">
+          <h2 id="regions-title">Turbulence forecast by region</h2>
+          <div class="scroll"><table class="table" id="regions">
+            <thead><tr><th scope="col">Region</th><th scope="col">Strongest wind near FL340</th><th scope="col">Lightest wind near FL340</th></tr></thead>
+            <tbody>
+            <tr data-region="united-states">
+              <th scope="row"><a href="/tools/turbulence-forecast/united-states.html">United States</a></th>
+              <td>February, 70&nbsp;kt</td>
+              <td>July and August, 33&nbsp;kt</td>
+            </tr>
+            <tr data-region="north-atlantic">
+              <th scope="row"><a href="/tools/turbulence-forecast/north-atlantic.html">North Atlantic</a></th>
+              <td>January, 62&nbsp;kt</td>
+              <td>July, 41&nbsp;kt</td>
+            </tr>
+            <tr data-region="europe">
+              <th scope="row"><a href="/tools/turbulence-forecast/europe.html">Europe</a></th>
+              <td>January and December, 49&nbsp;kt</td>
+              <td>June, July and August, 39&nbsp;kt</td>
+            </tr>
+            <tr data-region="alaska">
+              <th scope="row"><a href="/tools/turbulence-forecast/alaska.html">Alaska</a></th>
+              <td>September and October, 45&nbsp;kt</td>
+              <td>June, 31&nbsp;kt</td>
+            </tr>
+            <tr data-region="hawaii">
+              <th scope="row"><a href="/tools/turbulence-forecast/hawaii.html">Hawaii</a></th>
+              <td>March, 58&nbsp;kt</td>
+              <td>August, 25&nbsp;kt</td>
+            </tr>
+            <tr data-region="canada">
+              <th scope="row"><a href="/tools/turbulence-forecast/canada.html">Canada</a></th>
+              <td>January and November, 55&nbsp;kt</td>
+              <td>July, 42&nbsp;kt</td>
+            </tr>
+            <tr data-region="pacific">
+              <th scope="row"><a href="/tools/turbulence-forecast/pacific.html">Pacific</a></th>
+              <td>January and February, 71&nbsp;kt</td>
+              <td>July, 32&nbsp;kt</td>
+            </tr>
+            <tr data-region="asia">
+              <th scope="row"><a href="/tools/turbulence-forecast/asia.html">Asia</a></th>
+              <td>January, 56&nbsp;kt</td>
+              <td>July, 28&nbsp;kt</td>
+            </tr>
+            <tr data-region="middle-east">
+              <th scope="row"><a href="/tools/turbulence-forecast/middle-east.html">Middle East</a></th>
+              <td>January and February, 68&nbsp;kt</td>
+              <td>August, 27&nbsp;kt</td>
+            </tr>
+            <tr data-region="africa">
+              <th scope="row"><a href="/tools/turbulence-forecast/africa.html">Africa</a></th>
+              <td>January, 38&nbsp;kt</td>
+              <td>September and October, 30&nbsp;kt</td>
+            </tr>
+            </tbody>
+          </table></div>
+          <p>Turbulence is often found near <a href="https://www.faa.gov/travelers/fly_safe/turbulence">jet streams</a>, so the windy months are the ones to watch. The wind is the monthly average over each area, 1991 to 2020: NCEP Reanalysis data provided by the NOAA PSL, Boulder, Colorado, USA, from their website at <a href="https://psl.noaa.gov">https://psl.noaa.gov</a>.</p>
+        </section>
+
+        <section aria-labelledby="accuracy-title">
+          <h2 id="accuracy-title">How accurate is a turbulence forecast?</h2>
+          <p>Good at saying where bumps are more likely, poor at promising a smooth ride. We compared this forecast, read 6 and 9 hours ahead, with 36,552 pilot reports from FL180 and above over North America, October 7 to November 5, 2026. Further ahead we have not checked it yet.</p>
+          <div class="scroll"><table class="table">
+            <thead><tr><th scope="col">Forecast potential</th><th scope="col">Pilots reported moderate or stronger</th><th scope="col">Pilots reported none</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">None</th><td><span class="bar">19%<i style="width:38%"></i></span></td><td><span class="bar smooth">30%<i style="width:60%"></i></span></td></tr>
+              <tr><th scope="row">Low</th><td><span class="bar">33%<i style="width:66%"></i></span></td><td><span class="bar smooth">15%<i style="width:30%"></i></span></td></tr>
+              <tr><th scope="row">Medium</th><td><span class="bar">41%<i style="width:82%"></i></span></td><td><span class="bar smooth">12%<i style="width:24%"></i></span></td></tr>
+              <tr><th scope="row">High</th><td><span class="bar">50%<i style="width:100%"></i></span></td><td><span class="bar smooth">8%<i style="width:16%"></i></span></td></tr>
+            </tbody>
+          </table></div>
+          <p>Half of the moderate or stronger reports, 4,615 of 9,245, came from air with no colour on the map. That is why the warnings and pilot reports are drawn over it.</p>
+          <p>These are shares of reports, not the chance of bumps on your flight: crews report rough air more readily than smooth. Above FL340 the High colour no longer separates bad air from good, so for a cruise at FL350 to FL390 rely on SIGMETs and pilot reports.</p>
+        </section>
+
+        <section aria-labelledby="check-title">
+          <h2 id="check-title">How to check turbulence for your flight</h2>
+          <ol>
+            <li>Enter both airports and the departure time at the top of this page. The line under the button says how long, when and how strong.</li>
+            <li>Switch between FL180, FL240 and FL300. Airliners usually cruise at FL300 or higher, turboprops lower.</li>
+            <li>Look again in the last 3 hours before takeoff. By then there are fresh SIGMETs and pilot reports for the hours you fly.</li>
+          </ol>
+          <p>In the United States, compare it with the <a href="https://aviationweather.gov/gfa/?tab=turb">turbulence chart of the Aviation Weather Center</a>. People look for an FAA turbulence forecast, but the warnings come from the National Weather Service: the Aviation Weather Center in Kansas City, the Alaska Aviation Weather Unit in Anchorage and the forecast office in Honolulu (<a href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html">AIM 7-1-1</a>).</p>
+        </section>
+
+        <section aria-labelledby="not-title">
+          <h2 id="not-title">What the map does not show</h2>
+          <p>The colours are clear air turbulence from the GFS weather model, between FL180 and about FL340. Three other kinds need another source:</p>
+          <ul>
+            <li><b>Thunderstorms.</b> Turn on Storms. The AIM says any <a href="/blog/convective-sigmet.html">convective SIGMET</a> implies severe or greater turbulence.</li>
+            <li><b>Mountain waves.</b> They come as <a href="/blog/sigmet.html">SIGMETs</a> and in <a href="/tools/pireps.html">pilot reports</a>.</li>
+            <li><b>Bumps below FL180.</b> In the United States look at the G-AIRMET areas, elsewhere at SIGMETs and pilot reports.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="nervous-title">
+          <h2 id="nervous-title">Nervous about turbulence?</h2>
+          <p><b>Low</b> means a little more bumpiness is likely than in clear areas. <b>Medium</b> means expect some, and a seat belt sign would be no surprise. <b>High</b> means the air there favours turbulence most, yet half of the reports from such air were light or none. The word describes the air, not how hard the aircraft will shake.</p>
+          <p>The FAA puts both halves plainly: turbulence <a href="https://www.faa.gov/travelers/fly_safe/turbulence">is normal and happens often, and it can be dangerous</a> for people who are not strapped in. Keep your seat belt buckled at all times, also when the sign is off and the map shows no colour.</p>
+          <p>What crews mean by light, moderate and severe is in the <a href="/blog/pirep-turbulence.html">table of turbulence intensity</a>.</p>
+        </section>
+      </div>
+    </div>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <h2 id="faq-title">Turbulence forecast questions</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Can turbulence be predicted?</summary>
+            <p>Partly. A model can find the layers of air where wind changes sharply, hours or days ahead. It cannot place a single bump, because those are far smaller than the model’s grid of 0.25°, up to 15 nautical miles.</p>
+          </details>
+          <details>
+            <summary>What is the most turbulent month to fly?</summary>
+            <p>By wind, January and February over the United States and the Pacific: the average near FL340 is then 69 to 71 kt, against 32 to 33 kt in July. Strong jet streams favour clear air turbulence, but this is an average of wind, not a count of bumpy flights. Alaska peaks in September and October, Hawaii in March.</p>
+          </details>
+          <details>
+            <summary>Is there a 72 hour turbulence forecast here?</summary>
+            <p>No, it stops at 48 hours. For a later flight, the route check tells you from when the forecast will cover it.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="wrap">
+        <h2 id="related-title">More free tools</h2>
+        <div class="tool-cards">
+          <a class="tool-card" href="/tools/pireps.html"><b>PIREP map</b> Turbulence, icing and cloud reports from the last 3 hours, on a map and in plain words.</a>
+          <a class="tool-card" href="/tools/winds-aloft.html"><b>Winds aloft forecast</b> Wind and temperature from 3,000 ft to FL300 over any airport.</a>
+          <a class="tool-card" href="/tools/pirep-decoder.html"><b>PIREP decoder</b> Paste a raw pilot report and read each group in plain words.</a>
+        </div>
+        <a class="btn btn-ghost" href="/tools/">All free tools</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Middle East Turbulence Forecast: Map for the Next 48 Hours</title>
+  <meta name="description" content="Live Middle East turbulence forecast map for the next 48 hours at three flight levels, with current SIGMETs and the average wind near FL340 by month.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/turbulence-forecast/middle-east.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Middle East turbulence forecast">
+  <meta property="og:description" content="Live Middle East turbulence forecast map for the next 48 hours at three flight levels, with current SIGMETs and the average wind near FL340 by month.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/turbulence-forecast/middle-east.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://ga-tiles.aviationweather.pro" crossorigin>
+  <link rel="preload" as="fetch" href="/tools/pireps-map.json" crossorigin>
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/pireps.css">
+  <link rel="stylesheet" href="/tools/turbulence-forecast.css">
+  <link rel="modulepreload" href="/tools/airports.js">
+  <link rel="modulepreload" href="/tools/forecast-tiles.js">
+  <link rel="modulepreload" href="/tools/map-view.js">
+  <link rel="modulepreload" href="/tools/pirep-reports.js">
+  <link rel="modulepreload" href="/tools/turbulence-forecast-data.js">
+  <script type="module" src="/tools/turbulence-forecast.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" class="tf-page">
+    <div class="tool-head">
+      <div class="wrap">
+        <h1>Middle East turbulence forecast</h1>
+        <p class="lede">From Turkey and Egypt to Iran and Oman, in 3-hour steps, with the SIGMETs in force.</p>
+        <p class="live" id="live" aria-live="polite">Loading the forecast for the Middle East…</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="tool pireps tf" id="forecast" data-region="middle-east">
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+          <defs>
+            <path id="glyph-turbulence" d="M-6-3.6q1.5-2 3 0t3 0 3 0 3 0M-6 .2q1.5-2 3 0t3 0 3 0 3 0M-6 4q1.5-2 3 0t3 0 3 0 3 0"/>
+            <path id="glyph-urgent" d="M0-5.6V1.4M0 5.2v.2"/>
+            <path id="glyph-plain" d="M-3.4 3.6a2.7 2.7 0 0 1-.2-5.3 3.6 3.6 0 0 1 6.9-.3 2.8 2.8 0 0 1 0 5.6Z"/>
+          </defs>
+        </svg>
+        <div class="map-box">
+          <svg class="map ground" id="ground" aria-hidden="true"><g id="land"><g id="world"></g><use id="west" href="#world" x="-1"/><use id="east" href="#world" x="1"/></g></svg>
+          <canvas id="field" aria-hidden="true"></canvas>
+          <svg class="map" id="map" role="img" aria-label="Turbulence forecast map of the Middle East. The warnings and reports are listed below it.">
+            <g id="over"><g id="shapes"></g><use id="over-west" href="#shapes" x="-1"/><use id="over-east" href="#shapes" x="1"/></g>
+            <g id="cities"></g>
+            <g id="marks"></g>
+            <g id="home"></g>
+          </svg>
+          <div class="zoom">
+            <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+            <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+          </div>
+          <div class="first" id="first">
+            <p id="first-text" aria-live="polite">Loading the forecast…</p>
+            <button class="second" id="first-retry" type="button" hidden>Try again</button>
+          </div>
+        </div>
+        <div class="times" id="times" role="group" aria-label="Forecast hour">
+          <button type="button" value="0" aria-pressed="true" class="day">Now<small>&nbsp;</small></button>
+          <button type="button" value="1" aria-pressed="false">+3 h<small>&nbsp;</small></button>
+          <button type="button" value="2" aria-pressed="false">+6 h<small>&nbsp;</small></button>
+          <button type="button" value="3" aria-pressed="false">+9 h<small>&nbsp;</small></button>
+          <button type="button" value="4" aria-pressed="false">+12 h<small>&nbsp;</small></button>
+          <button type="button" value="5" aria-pressed="false">+15 h<small>&nbsp;</small></button>
+          <button type="button" value="6" aria-pressed="false">+18 h<small>&nbsp;</small></button>
+          <button type="button" value="7" aria-pressed="false">+21 h<small>&nbsp;</small></button>
+          <button type="button" value="8" aria-pressed="false" class="day">+24 h<small>&nbsp;</small></button>
+          <button type="button" value="9" aria-pressed="false">+27 h<small>&nbsp;</small></button>
+          <button type="button" value="10" aria-pressed="false">+30 h<small>&nbsp;</small></button>
+          <button type="button" value="11" aria-pressed="false">+33 h<small>&nbsp;</small></button>
+          <button type="button" value="12" aria-pressed="false">+36 h<small>&nbsp;</small></button>
+          <button type="button" value="13" aria-pressed="false">+39 h<small>&nbsp;</small></button>
+          <button type="button" value="14" aria-pressed="false">+42 h<small>&nbsp;</small></button>
+          <button type="button" value="15" aria-pressed="false">+45 h<small>&nbsp;</small></button>
+          <button type="button" value="16" aria-pressed="false" class="day">+48 h<small>&nbsp;</small></button>
+        </div>
+        <div class="controls">
+          <div class="jump" id="jump" role="group" aria-label="Jump to an hour">
+            <button type="button" value="0" aria-pressed="true">Now</button>
+            <button type="button" value="8" aria-pressed="false">+24 h</button>
+            <button type="button" value="16" aria-pressed="false">+48 h</button>
+          </div>
+          <div id="level" role="group" aria-label="Flight level">
+            <button type="button" value="0" aria-pressed="true">FL300</button>
+            <button type="button" value="1" aria-pressed="false">FL240</button>
+            <button type="button" value="2" aria-pressed="false">FL180</button>
+          </div>
+          <fieldset class="shown" id="shown">
+            <legend>On the map</legend>
+            <label><input type="checkbox" value="warnings" checked> Warnings</label>
+            <label><input type="checkbox" value="reports" checked> Pilot reports</label>
+            <label><input type="checkbox" value="storms" checked> Storms</label>
+          </fieldset>
+        </div>
+        <ul class="legend" aria-label="Legend">
+          <li><span class="swatch low"></span>Low potential</li>
+          <li><span class="swatch medium"></span>Medium</li>
+          <li><span class="swatch high"></span>High</li>
+          <li><span class="edge sigmet"></span>Turbulence SIGMET</li>
+          <li><span class="edge gairmet"></span>G-AIRMET</li>
+          <li><span class="edge storm"></span>Storm SIGMET</li>
+          <li><svg viewBox="-12 -12 24 24" aria-hidden="true"><g class="mark moderate"><circle r="11"/><use href="#glyph-turbulence"/></g></svg>Pilot report</li>
+        </ul>
+        <div class="state">
+          <p id="status" role="status"></p>
+          <button class="second" id="retry" type="button" hidden>Try again</button>
+        </div>
+        <noscript><p>The map needs JavaScript. The Aviation Weather Center has a <a href="https://aviationweather.gov/gfa/?tab=turb">turbulence chart</a> for the United States.</p></noscript>
+        <section class="panel" id="panel" aria-labelledby="panel-title" hidden>
+          <div class="panel-head">
+            <h2 id="panel-title"></h2>
+            <button class="second" id="close" type="button">Close</button>
+          </div>
+          <div class="panel-reports" id="reports" role="group" tabindex="0" aria-labelledby="panel-title"></div>
+        </section>
+        <h2 class="list-title" id="list-title">Warnings and pilot reports over the Middle East</h2>
+        <ul class="report-list" id="list" aria-labelledby="list-title"></ul>
+        <p class="nothing" id="nothing" hidden></p>
+        <button class="second more" id="more" type="button" hidden>Show more</button>
+      </div>
+
+      <div class="reading">
+        <section aria-labelledby="months-title">
+          <h2 id="months-title">When the wind over the Middle East is strongest</h2>
+          <figure class="months">
+            <svg viewBox="0 0 474 210" role="img" aria-label="Average wind near FL340 over the Middle East by month, in knots: January 68, February 68, March 62, April 51, May 40, June 32, July 28, August 27, September 29, October 36, November 48, December 59.">
+              <g class="peak"><title>January: 68 kt on average, strongest near 27.5° N at 101 kt</title><rect x="6" y="32" width="30" height="150" rx="3"/><text class="kt" x="21" y="25">68</text><text x="21" y="202">Jan</text></g>
+              <g class="peak"><title>February: 68 kt on average, strongest near 27.5° N at 103 kt</title><rect x="45" y="32" width="30" height="150" rx="3"/><text class="kt" x="60" y="25">68</text><text x="60" y="202">Feb</text></g>
+              <g><title>March: 62 kt on average, strongest near 27.5° N at 90 kt</title><rect x="84" y="45" width="30" height="137" rx="3"/><text class="kt" x="99" y="38">62</text><text x="99" y="202">Mar</text></g>
+              <g><title>April: 51 kt on average, strongest near 27.5° N at 69 kt</title><rect x="123" y="69" width="30" height="113" rx="3"/><text class="kt" x="138" y="62">51</text><text x="138" y="202">Apr</text></g>
+              <g><title>May: 40 kt on average, strongest near 30° N at 57 kt</title><rect x="162" y="94" width="30" height="88" rx="3"/><text class="kt" x="177" y="87">40</text><text x="177" y="202">May</text></g>
+              <g><title>June: 32 kt on average, strongest near 37.5° N at 58 kt</title><rect x="201" y="111" width="30" height="71" rx="3"/><text class="kt" x="216" y="104">32</text><text x="216" y="202">Jun</text></g>
+              <g><title>July: 28 kt on average, strongest near 40° N at 55 kt</title><rect x="240" y="120" width="30" height="62" rx="3"/><text class="kt" x="255" y="113">28</text><text x="255" y="202">Jul</text></g>
+              <g><title>August: 27 kt on average, strongest near 40° N at 52 kt</title><rect x="279" y="122" width="30" height="60" rx="3"/><text class="kt" x="294" y="115">27</text><text x="294" y="202">Aug</text></g>
+              <g><title>September: 29 kt on average, strongest near 37.5° N at 53 kt</title><rect x="318" y="118" width="30" height="64" rx="3"/><text class="kt" x="333" y="111">29</text><text x="333" y="202">Sep</text></g>
+              <g><title>October: 36 kt on average, strongest near 32.5° N at 54 kt</title><rect x="357" y="103" width="30" height="79" rx="3"/><text class="kt" x="372" y="96">36</text><text x="372" y="202">Oct</text></g>
+              <g><title>November: 48 kt on average, strongest near 27.5° N at 70 kt</title><rect x="396" y="76" width="30" height="106" rx="3"/><text class="kt" x="411" y="69">48</text><text x="411" y="202">Nov</text></g>
+              <g><title>December: 59 kt on average, strongest near 27.5° N at 84 kt</title><rect x="435" y="52" width="30" height="130" rx="3"/><text class="kt" x="450" y="45">59</text><text x="450" y="202">Dec</text></g>
+            </svg>
+            <p class="peak-line"><b>January: 68 kt</b> over the whole area, strongest near 27.5° N at 101 kt.<br><b>February: 68 kt</b> over the whole area, strongest near 27.5° N at 103 kt.</p>
+            <figcaption>Average wind near FL340 by month in knots, 1991 to 2020. This is wind, not a count of bumps: turbulence is often found near <a href="https://www.faa.gov/travelers/fly_safe/turbulence">jet streams</a>. NCEP Reanalysis data provided by the NOAA PSL, Boulder, Colorado, USA, from their website at <a href="https://psl.noaa.gov">https://psl.noaa.gov</a>.</figcaption>
+          </figure>
+        </section>
+        <section aria-labelledby="expect-title">
+          <h2 id="expect-title">What to expect over the Middle East</h2>
+          <p>Winter and summer are two different skies. In January and February the strongest wind near FL340 averages 101 to 103 kt near 27.5° N, over northern Saudi Arabia and the Gulf. From June to September it is only 52 to 58 kt and has moved to between 37.5° and 40° N, over Turkey and northern Iran.</p>
+          <p>A flight from Europe to Dubai or Doha crosses that belt shortly before landing in winter, and over Turkey in summer.</p>
+          <p>Turbulence warnings here are SIGMETs from the national weather offices. Almost no pilot reports from the region reach the public feed.</p>
+        </section>
+      </div>
+
+      <section class="tool tf route-later" aria-labelledby="route-title">
+        <h2 id="route-title">Check your flight</h2>
+        <form class="route-form" id="route" autocomplete="off" novalidate>
+          <div class="place">
+            <label for="from">From</label>
+            <input id="from" type="text" placeholder="JFK or New York" spellcheck="false" autocapitalize="off">
+            <div class="matches" aria-live="polite"></div>
+          </div>
+          <div class="place">
+            <label for="to">To</label>
+            <input id="to" type="text" placeholder="LHR or London" spellcheck="false" autocapitalize="off">
+            <div class="matches" aria-live="polite"></div>
+          </div>
+          <div class="when">
+            <label for="departure">Departure, your local time</label>
+            <input id="departure" type="datetime-local">
+          </div>
+          <button class="btn btn-sign" type="submit">Check my flight</button>
+          <p class="problem" id="problem" role="alert"></p>
+        </form>
+        <section class="answer" id="answer" aria-live="polite" hidden></section>
+      </section>
+
+      <div class="after">
+        <section class="in-app">
+          <div>
+            <h2>The forecast on your route, with the airport weather</h2>
+            <p>Aviation Weather for iPhone puts SIGMET, G-AIRMET and PIREP on your route together with METAR and TAF for both ends, free. Pro adds the turbulence layer up to 48 hours ahead.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/layers.webp" alt="Map layers in the Aviation Weather app, turbulence among them" width="330" height="717" loading="lazy"></div>
+        </section>
+      </div>
+    </div>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="wrap">
+        <h2 id="related-title">Other regions</h2>
+        <div class="tool-cards">
+          <a class="tool-card" href="/tools/turbulence-forecast/asia.html"><b>Asia turbulence forecast</b> India, China, Southeast Asia, Korea and Japan, in 3-hour steps, with the SIGMETs in force.</a>
+          <a class="tool-card" href="/tools/turbulence-forecast/africa.html"><b>Africa turbulence forecast</b> The whole continent, in 3-hour steps, from the Mediterranean to the Cape.</a>
+          <a class="tool-card" href="/tools/turbulence-forecast/europe.html"><b>Europe turbulence forecast</b> European airspace from Portugal to the Black Sea, in 3-hour steps, with the SIGMETs in force.</a>
+        </div>
+        <a class="btn btn-ghost" href="/tools/turbulence-forecast.html">World turbulence forecast</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>
