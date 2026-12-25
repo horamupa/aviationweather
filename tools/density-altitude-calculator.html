@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Density Altitude Calculator: Current DA at Any Airport</title>
-  <meta name="description" content="Density altitude calculator for pilots: pressure altitude, ISA deviation and density altitude from elevation, altimeter, temperature and dew point, or a METAR.">
+  <meta name="description" content="Density altitude calculator in ft or m and °C or °F: pressure altitude, ISA deviation and density altitude from elevation, altimeter, temperature or a METAR.">
   <meta name="theme-color" content="#1d6fc0">
   <link rel="canonical" href="https://aviationweather.pro/tools/density-altitude-calculator.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Density altitude calculator">
-  <meta property="og:description" content="Pressure altitude, ISA deviation and density altitude from the field elevation, altimeter and temperature, or from the last METAR of any airport.">
+  <meta property="og:description" content="Pressure altitude, ISA deviation and density altitude in ft or m and °C or °F, from the field elevation, altimeter and temperature or the last METAR of any airport.">
   <meta property="og:url" content="https://aviationweather.pro/tools/density-altitude-calculator.html">
   <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
   <meta property="og:image:width" content="1200">
@@ -45,7 +45,7 @@
     <div class="tool-head">
       <div class="wrap">
         <h1>Density altitude calculator</h1>
-        <p class="lede">Type the field elevation, altimeter and temperature, or pick an airport to use its last METAR.</p>
+        <p class="lede">Type the field elevation, altimeter and temperature in feet or metres, °C or °F, or pick an airport to use its last METAR.</p>
       </div>
     </div>
 
@@ -53,7 +53,12 @@
       <div class="tool">
         <div class="inputs">
           <div>
-            <label for="elevation">Elevation, ft</label>
+            <div class="label-row">
+              <label for="elevation">Elevation</label>
+              <div class="choice unit" id="length-unit" role="group" aria-label="Elevation unit">
+                <button type="button" value="ft" aria-pressed="true">ft</button><button type="button" value="m" aria-pressed="false">m</button>
+              </div>
+            </div>
             <input id="elevation" type="number" step="any" min="-1500" max="20000" value="5000" autocomplete="off" aria-describedby="problem">
           </div>
           <div>
@@ -61,11 +66,16 @@
             <input id="altimeter" type="number" inputmode="decimal" step="any" min="25" max="1100" value="29.92" autocomplete="off" aria-describedby="problem">
           </div>
           <div>
-            <label for="temperature">Temperature, °C</label>
+            <div class="label-row">
+              <label for="temperature">Temperature</label>
+              <div class="choice unit" id="temperature-unit" role="group" aria-label="Temperature and dew point unit">
+                <button type="button" value="C" aria-pressed="true">°C</button><button type="button" value="F" aria-pressed="false">°F</button>
+              </div>
+            </div>
             <input id="temperature" type="number" step="any" min="-100" max="60" value="30" autocomplete="off" aria-describedby="problem">
           </div>
           <div>
-            <label for="dew">Dew point, °C</label>
+            <label for="dew">Dew point, <span id="dew-unit">°C</span></label>
             <input id="dew" type="number" step="any" min="-100" max="60" placeholder="optional" autocomplete="off" aria-describedby="problem">
           </div>
         </div>
@@ -89,6 +99,7 @@
             </div>
             <noscript><p>The calculator needs JavaScript to change these numbers.</p></noscript>
           </div>
+          <div class="scale-box" id="scale-box"><div class="scale" role="img" aria-label="Field elevation 5,000 ft, pressure altitude 5,000 ft, density altitude 7,810 ft"><div class="scale-row is-temperature"><span class="gap-label" style="left:48.03%;transform:translateX(-48.03%)">temperature +2,810 ft</span><span class="gap" style="left:20.02%;width:56.02%"></span></div><div class="scale-axis"><span class="tick" style="left:0%"></span><span class="tick-label" style="left:0%;transform:translateX(-0%)">4,000</span><span class="tick" style="left:20%"></span><span class="tick-label" style="left:20%;transform:translateX(-50%)">5,000</span><span class="tick" style="left:40%"></span><span class="tick-label" style="left:40%;transform:translateX(-50%)">6,000</span><span class="tick" style="left:60%"></span><span class="tick-label" style="left:60%;transform:translateX(-50%)">7,000</span><span class="tick" style="left:80%"></span><span class="tick-label" style="left:80%;transform:translateX(-50%)">8,000</span><span class="tick" style="left:100%"></span><span class="tick-label" style="left:100%;transform:translateX(-100%)">9,000</span><span class="mark-line is-elev" style="left:20%"></span><span class="mark-line is-pa" style="left:20.02%"></span><span class="mark-line is-da" style="left:76.04%"></span></div><div class="scale-marks" style="height:100px"><span class="mark is-elev" style="left:20%;transform:translateX(-50%);top:0px"><b>ELEV</b>5,000 ft</span><span class="mark is-pa" style="left:20.02%;transform:translateX(-50%);top:50px"><b>PA</b>5,000 ft</span><span class="mark is-da" style="left:76.04%;transform:translateX(-50%);top:0px"><b>DA</b>7,810 ft</span></div></div></div>
         </div>
 
         <form class="find" id="search" autocomplete="off">
@@ -122,15 +133,64 @@
         </section>
 
         <section>
+          <h2>What is density altitude</h2>
+          <p>Density altitude is the altitude in the standard atmosphere where the air is as dense as the air around you. The FAA's <a href="https://www.faa.gov/sites/faa.gov/files/13_phak_ch11.pdf">Pilot's Handbook of Aeronautical Knowledge, chapter 11</a>, defines it as pressure altitude corrected for nonstandard temperature. Whatever the altimeter shows, the airplane performs as if it were at the density altitude.</p>
+          <p>The handbook's example: at a pressure altitude of 5,000 ft a POH ground run is 790 ft on a standard day. At 20 °C above standard the density altitude is above 7,000 ft and the ground run is closer to 1,000 ft. This calculator gives 7,270 ft for that day.</p>
+        </section>
+
+        <section>
+          <h2>What raises density altitude</h2>
+          <p>Thin air comes from four things, alone or together (<a href="https://www.faa.gov/sites/faa.gov/files/06_phak_ch4.pdf">PHAK chapter 4</a>):</p>
+          <ul>
+            <li><b>High elevation.</b> The higher the field, the thinner the air before any weather: ELEV on the scale.</li>
+            <li><b>Low pressure.</b> An altimeter setting below 29.92 inHg puts the pressure altitude above the field: the pressure gap.</li>
+            <li><b>Heat.</b> Warm air expands and weighs less per cubic foot: the temperature gap.</li>
+            <li><b>Humidity.</b> Moist air is less dense than dry air. The handbook gives no rule of thumb for it; type the dew point and it joins the temperature gap.</li>
+          </ul>
+          <p>Cold, dry air under high pressure at a low field gives a low density altitude, sometimes below sea level.</p>
+        </section>
+
+        <section>
+          <h2>How high density altitude affects takeoff and climb</h2>
+          <ul>
+            <li><b>Longer takeoff roll.</b> The airplane lifts off at the same indicated airspeed as at sea level, but in thinner air that is a higher true airspeed, and it takes longer to reach.</li>
+            <li><b>Less power and thrust.</b> An unsupercharged engine takes in less air and loses power as soon as the air thins; a supercharged one holds its power up to its critical altitude. The propeller is less efficient in thin air, and the wing makes less lift (<a href="https://www.faa.gov/sites/faa.gov/files/06_phak_ch4.pdf">PHAK chapter 4</a>).</li>
+            <li><b>Weaker climb.</b> Altitude raises the power required and lowers the power available, so the rate of climb falls (<a href="https://www.faa.gov/sites/faa.gov/files/13_phak_ch11.pdf">PHAK chapter 11</a>).</li>
+            <li><b>Longer landing.</b> Landing distance grows about 3.5% for each 1,000 ft, because touchdown comes at a higher true airspeed.</li>
+          </ul>
+          <p>Before a hot or high departure, take the pressure altitude and temperature to the takeoff and climb charts in your AFM or POH. Those charts, not this page, give the distances for your airplane, weight and runway.</p>
+        </section>
+
+        <section>
           <h2>How to calculate density altitude</h2>
           <p>Density altitude is pressure altitude corrected for temperature. Work it out in three steps:</p>
           <ol>
-            <li>Pressure altitude = field elevation + (29.92 − altimeter) × 1,000. With QNH in hPa, add 30 ft for every hPa below 1013 and take 30 ft off for every hPa above it.</li>
-            <li>Standard temperature at that pressure altitude = 15 °C − 2 °C per 1,000 ft.</li>
+            <li>Pressure altitude = field elevation + (29.92 − altimeter) × 1,000. 29.92 inHg (1013.25 hPa) is standard sea-level pressure. With QNH in hPa, add 30 ft for every hPa below 1013 and take 30 ft off for every hPa above it.</li>
+            <li>Standard temperature at that pressure altitude = 15 °C − 2 °C per 1,000 ft. The standard atmosphere is 15 °C (59 °F) at sea level and cools about 2 °C (3.5 °F) per 1,000 ft.</li>
             <li>Density altitude ≈ pressure altitude + 120 ft × (OAT − standard temperature).</li>
           </ol>
           <p>At a 5,000 ft field with 29.92 the standard temperature is 5 °C. At 30 °C that is 5,000 + 120 × 25 = 8,000 ft. The calculator above gives 7,810 ft: it uses the standard atmosphere itself, not the 120 ft shortcut.</p>
-          <p>Humid air is lighter than dry air at the same temperature, so a dew point raises density altitude. A dew point of 20 °C adds about 340 ft to the same 5,000 ft field at 30 °C. The first step is worked through with more examples in <a href="/blog/how-to-calculate-pressure-altitude.html">how to calculate pressure altitude</a>.</p>
+          <p>A dew point of 20 °C adds about 340 ft to the same 5,000 ft field at 30 °C. The first step is worked through with more examples in <a href="/blog/how-to-calculate-pressure-altitude.html">how to calculate pressure altitude</a>.</p>
+        </section>
+
+        <section>
+          <h2>Density altitude on an E6B or the FAA chart</h2>
+          <p>On the computer side of an E6-B the density altitude window does the temperature step. From the <a href="https://asa2fly.com/content/support-files/product-manuals/E6B-Instructor-Manual.pdf">ASA E6-B instructor manual</a>:</p>
+          <ol>
+            <li>Work out the pressure altitude, with the steps above or the <a href="/tools/pressure-altitude-calculator.html">pressure altitude calculator</a>.</li>
+            <li>Turn the wheel until the pressure altitude sits opposite the outside air temperature in °C in the window.</li>
+            <li>Read the density altitude under the density altitude arrow.</li>
+          </ol>
+          <p>ASA calls the wheel's answer an approximation. To check a reading, these are the exact values for dry air:</p>
+          <table class="codes">
+            <thead><tr><th>Pressure altitude</th><th>OAT</th><th>Density altitude</th></tr></thead>
+            <tbody>
+              <tr><td>2,000 ft</td><td>25 °C</td><td>3,610 ft</td></tr>
+              <tr><td>5,000 ft</td><td>35 °C</td><td>8,330 ft</td></tr>
+              <tr><td>7,000 ft</td><td>15 °C</td><td>8,600 ft</td></tr>
+            </tbody>
+          </table>
+          <p>The FAA chart works the same way on paper. Sample problem 1 in <a href="https://www.faa.gov/sites/faa.gov/files/13_phak_ch11.pdf">PHAK chapter 11</a> (Figure 11-22): field elevation 5,883 ft, altimeter 30.10, 70 °F. The table gives −165 ft, so the pressure altitude is 5,718 ft, and the chart reads about 7,700 ft. Type the same numbers above with °F on and the calculator gives 5,720 ft and 7,710 ft. The <a href="/tools/e6b-computer-online.html">E6B computer online</a> has the rest of the flight computer.</p>
         </section>
       </div>
     </div>
