@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pilot Logbook App for iPhone: Free, With Recency Counts</title>
+  <meta name="description" content="A free pilot logbook app for iPhone: flight totals, 61.57 recency counts, flight review and medical dates, CSV export. Try it on this page before you install.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/pages/pilot-logbook.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free pilot logbook for iPhone">
+  <meta property="og:description" content="Log a flight in tenths and see your hours and the last day your landings, approaches and flight review count. Try it in the browser.">
+  <meta property="og:url" content="https://aviationweather.pro/pages/pilot-logbook.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/pages/pilot-logbook.css">
+  <script type="module" src="/pages/pilot-logbook.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid lb-hero">
+        <div class="hero-copy">
+          <h1>Free pilot logbook for iPhone</h1>
+          <p class="lede">Log a flight in tenths. The app adds up your hours and shows the last day your landings, approaches and flight review count.</p>
+          <div class="cta-row">
+            <a class="btn btn-sign" href="https://apps.apple.com/app/id6832997655"><svg aria-hidden="true" viewBox="0 0 17 20" width="15" height="18"><path fill="currentColor" d="M14.2 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5 1.3 0 1.7-.8 3.3-.8 1.5 0 1.9.8 3.3.8 1.4 0 2.2-1.2 3-2.5 1-1.4 1.4-2.8 1.4-2.8s-2.4-1-2.4-4.1zM11.7 3c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>Download on the App Store</a>
+            <a class="btn btn-ghost" id="lb-try" href="#logbook-demo">Add a flight</a>
+          </div>
+          <p class="facts">Every logbook feature is free. No account. iPhone, iOS 18 or later.</p>
+        </div>
+        <div class="lb-device">
+          <div class="phone" id="logbook-demo" role="group" aria-label="The app's logbook, working">
+            <div class="lb-screen">
+              <div class="lb-main">
+<div class="lb-bar">
+<h2>Logbook</h2>
+<button type="button" data-act="export" aria-label="Export logbook"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 15V3.5M8 7l4-3.5L16 7M7 11H5v9.5h14V11h-2"/></svg></button>
+<button type="button" data-act="add" aria-label="Add flight"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button>
+</div>
+<h3>Recency</h3>
+<div class="lb-group">
+<div class="lb-row" data-row="landings-singleLand"><span>Landings, 90 days</span><b>16 of 3 · to Mar 9</b></div>
+<div class="lb-row" data-row="night-singleLand"><span>Night full stop, 90 days</span><b class="lb-caution">2 of 3</b></div>
+<div class="lb-row" data-row="approaches"><span>Approaches, 6 calendar months</span><b class="lb-caution">3 of 6</b></div>
+<div class="lb-row" data-row="holding"><span>Holding, 6 calendar months</span><b>Dec 2 · to Jun 30</b></div>
+<div class="lb-row" data-row="review"><span>Flight review</span><b>to Apr 30, 2028</b></div>
+<button type="button" class="lb-row" data-act="medical" data-row="medical"><span>Medical</span><b>Not logged</b></button>
+</div>
+<p class="lb-foot">Counts only flights logged here. If your instrument recency lapsed before these flights, an IPC is still required. The landing rows apply with anyone on board, the approach rows to any IFR flight as PIC. 14 CFR 61.57 asks for takeoffs too, flown by you, in the same category, class and type. The approach rows do not check tracking or category. Your logbook decides.</p>
+<details class="lb-group" id="lb-totals">
+<summary class="lb-row" data-row="total"><span>Logged here</span><b>10.5 h</b></summary>
+<div class="lb-row" data-row="total-PIC"><span>PIC</span><b>10.5 h</b></div>
+<div class="lb-row" data-row="total-SIC"><span>SIC</span><b>0.0 h</b></div>
+<div class="lb-row" data-row="total-Dual received"><span>Dual received</span><b>0.0 h</b></div>
+<div class="lb-row" data-row="total-Solo"><span>Solo</span><b>0.0 h</b></div>
+<div class="lb-row" data-row="total-Night"><span>Night</span><b>0.8 h</b></div>
+<div class="lb-row" data-row="total-Cross-country"><span>Cross-country</span><b>7.2 h</b></div>
+<div class="lb-row" data-row="total-Instrument"><span>Instrument</span><b>0.0 h</b></div>
+<div class="lb-row" data-row="total-Simulated instrument"><span>Simulated instrument</span><b>0.6 h</b></div>
+<div class="lb-row" data-row="total-Landings"><span>Landings</span><b>20</b></div>
+<div class="lb-row" data-row="total-Approaches"><span>Approaches</span><b>3</b></div>
+</details>
+<h3>December 2026 · 4.7 h</h3>
+<div class="lb-group">
+<button type="button" class="lb-flight" data-act="edit" data-id="sample-0">Dec 15 · KGCK–KICT · 1.4<small>Piper PA-28 · N12345 · PIC</small></button>
+<button type="button" class="lb-flight" data-act="edit" data-id="sample-1">Dec 9 · KICT–KGCK · 2.1<small>Piper PA-28 · N12345 · PIC</small></button>
+<button type="button" class="lb-flight" data-act="edit" data-id="sample-2">Dec 2 · KICT–KICT · 1.2<small>Piper PA-28 · N12345 · PIC</small></button>
+</div>
+<h3>November 2026 · 2.7 h</h3>
+<div class="lb-group">
+<button type="button" class="lb-flight" data-act="edit" data-id="sample-3">Nov 24 · KSLN–KICT · 1.0<small>Piper PA-28 · N12345 · PIC</small></button>
+<button type="button" class="lb-flight" data-act="edit" data-id="sample-4">Nov 24 · KICT–KSLN · 0.9<small>Piper PA-28 · N12345 · PIC</small></button>
+<button type="button" class="lb-flight" data-act="edit" data-id="sample-5">Nov 3 · KICT–KICT · 0.8<small>Piper PA-28 · N12345 · PIC</small></button>
+</div>
+<h3>October 2026 · 1.8 h</h3>
+<div class="lb-group">
+<button type="button" class="lb-flight" data-act="edit" data-id="sample-6">Oct 20 · KICT–KICT · 1.8<small>Piper PA-28 · N12345 · PIC</small></button>
+</div>
+<h3>April 2026 · 1.3 h</h3>
+<div class="lb-group">
+<button type="button" class="lb-flight" data-act="edit" data-id="sample-7">Apr 13 · KICT–KICT · 1.3<small>Piper PA-28 · N12345 · PIC</small></button>
+</div>
+              </div>
+              <div class="lb-sheet" role="dialog" aria-labelledby="lb-sheet-title" hidden></div>
+              <p class="lb-hidden" role="status"></p>
+            </div>
+          </div>
+          <p class="lb-note" id="lb-note">Sample flights. Add yours, or <button type="button" id="lb-sample">start with an empty logbook</button>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lb-section" aria-labelledby="counts-title">
+      <div class="wrap">
+        <h2 id="counts-title">What the logbook counts for you</h2>
+        <p>Each line is a count and its last day. It turns orange when you are short, and 30 days before a flight review or medical runs out.</p>
+        <table class="lb-table">
+          <thead><tr><th scope="col">Line</th><th scope="col">What counts</th><th scope="col">Last day</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Landings <a href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-D/part-61/subpart-A/section-61.57#p-61.57(a)">14 CFR 61.57(a)</a></th><td>Three in 90 days, to carry passengers. Each aircraft class has its own line, and so do tailwheel full stops.</td><td data-label="Last day">90 days after your third newest landing</td></tr>
+            <tr><th scope="row">Night full stop <a href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-D/part-61/subpart-A/section-61.57#p-61.57(b)">14 CFR 61.57(b)</a></th><td>Three in 90 days, to carry passengers from 1 hour after sunset to 1 hour before sunrise. For the airport you land at, the app shows those hours on its local clock.</td><td data-label="Last day">90 days after your third newest night full stop</td></tr>
+            <tr><th scope="row">Approaches and holding <a href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-D/part-61/subpart-A/section-61.57#p-61.57(c)">14 CFR 61.57(c)</a></th><td>Six approaches and a hold in 6 calendar months, on flights with actual or simulated instrument time.</td><td data-label="Last day">End of the 6th month after the older of your sixth newest approach and your newest hold. Then 6 months to make it up, then an IPC</td></tr>
+            <tr><th scope="row">Flight review <a href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-D/part-61/subpart-A/section-61.56#p-61.56(c)">14 CFR 61.56(c)</a></th><td>The newest flight you marked as a completed review or checkride.</td><td data-label="Last day">End of the 24th month after it</td></tr>
+            <tr><th scope="row">Medical <a href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-D/part-61/subpart-A/section-61.23#p-61.23(d)">14 CFR 61.23(d)</a></th><td>Your exam date and the validity you pick for your class and age, or the BasicMed course.</td><td data-label="Last day">End of the 60th, 24th, 12th or 6th month after it</td></tr>
+          </tbody>
+        </table>
+        <p class="lb-safety"><b>A count is not a go.</b> It covers only flights logged here. 61.57 also asks for three takeoffs, for you as sole manipulator of the controls, and for the same category, class and type if a type rating is required. For instruments it adds intercepting and tracking courses. The app splits landings by class and leaves the rest to you. Decide from your own logbook before you carry passengers or file IFR.</p>
+      </div>
+    </section>
+
+    <section class="lb-section" aria-labelledby="faa-title">
+      <div class="wrap">
+        <h2 id="faa-title">What the FAA requires in a pilot logbook</h2>
+        <p><a href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-D/part-61/subpart-A/section-61.51#p-61.51(b)">14 CFR 61.51(b)</a> lists the entries for each flight you log toward a certificate, a rating, a flight review or recent experience. This is where each one goes.</p>
+        <table class="lb-table">
+          <thead><tr><th scope="col">61.51 asks for</th><th scope="col">In the app</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Date</th><td>Date</td></tr>
+            <tr><th scope="row">Total flight time</th><td>Total time, in tenths</td></tr>
+            <tr><th scope="row">Where you departed and arrived</th><td>From and To</td></tr>
+            <tr><th scope="row">Type and identification of the aircraft</th><td>Aircraft, Registration and Class</td></tr>
+            <tr><th scope="row">Solo, pilot in command, second in command</th><td>Role: Solo, PIC, PIC and dual received, or SIC</td></tr>
+            <tr><th scope="row">Flight training received</th><td>Role: Dual received. The instructor's signature goes on paper</td></tr>
+            <tr><th scope="row">Day or night</th><td>Night hours, Day landings and Night full stop</td></tr>
+            <tr><th scope="row">Actual and simulated instrument</th><td>Instrument and Simulated instrument</td></tr>
+            <tr><th scope="row">Name of the safety pilot</th><td>Remarks</td></tr>
+            <tr><th scope="row">Place and type of each approach <small>61.51(g)(3), for instrument recency</small></th><td>Remarks, next to the Approaches count</td></tr>
+            <tr><th scope="row">Ground training, simulator and training device sessions, night vision goggles</th><td>No field. Keep these in another logbook</td></tr>
+          </tbody>
+        </table>
+        <p class="lb-after">Not sure what goes in a column? See <a href="/blog/how-to-fill-out-pilot-logbook.html">how to fill out a pilot logbook</a>, with example rows.</p>
+      </div>
+    </section>
+
+    <section class="lb-section" aria-labelledby="csv-title">
+      <div class="wrap">
+        <h2 id="csv-title">Your flights leave as a CSV file</h2>
+        <p>One row per flight, 22 columns, for Excel, Numbers or Google Sheets. This is the file for the flights in the phone above.</p>
+        <div class="lb-file">
+          <p id="lb-file">AviationWeather-logbook-2026-12-25.csv</p>
+          <div class="lb-csv" id="lb-csv" tabindex="0" role="region" aria-labelledby="lb-file">
+<table>
+<thead><tr><th scope="col">Date</th><th scope="col">From</th><th scope="col">To</th><th scope="col">Aircraft Type</th><th scope="col">Registration</th><th scope="col">Total</th><th scope="col">PIC</th><th scope="col">SIC</th><th scope="col">Dual Received</th><th scope="col">Solo</th><th scope="col">Night</th><th scope="col">Cross Country</th><th scope="col">Instrument</th><th scope="col">Simulated Instrument</th><th scope="col">Landings</th><th scope="col">Night Landings</th><th scope="col">Approaches</th><th scope="col">Holds</th><th scope="col">Class</th><th scope="col">Flight Review</th><th scope="col">IPC</th><th scope="col">Remarks</th></tr></thead>
+<tbody>
+<tr><td>2026-04-13</td><td>KICT</td><td>KICT</td><td>Piper PA-28</td><td>N12345</td><td>1.3</td><td>1.3</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>4</td><td>0</td><td>0</td><td>0</td><td>ASEL</td><td>1</td><td>0</td><td>Flight review</td></tr>
+<tr><td>2026-10-20</td><td>KICT</td><td>KICT</td><td>Piper PA-28</td><td>N12345</td><td>1.8</td><td>1.8</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>1.8</td><td>0.0</td><td>0.0</td><td>2</td><td>0</td><td>0</td><td>0</td><td>ASEL</td><td>0</td><td>0</td><td>KMHK and back</td></tr>
+<tr><td>2026-11-03</td><td>KICT</td><td>KICT</td><td>Piper PA-28</td><td>N12345</td><td>0.8</td><td>0.8</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>3</td><td>0</td><td>0</td><td>0</td><td>ASEL</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>2026-11-24</td><td>KICT</td><td>KSLN</td><td>Piper PA-28</td><td>N12345</td><td>0.9</td><td>0.9</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.9</td><td>0.0</td><td>0.0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>ASEL</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>2026-11-24</td><td>KSLN</td><td>KICT</td><td>Piper PA-28</td><td>N12345</td><td>1.0</td><td>1.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>1.0</td><td>0.0</td><td>0.0</td><td>2</td><td>0</td><td>0</td><td>0</td><td>ASEL</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>2026-12-02</td><td>KICT</td><td>KICT</td><td>Piper PA-28</td><td>N12345</td><td>1.2</td><td>1.2</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.6</td><td>3</td><td>0</td><td>3</td><td>1</td><td>ASEL</td><td>0</td><td>0</td><td>KICT ILS 01L, ILS 19R, RNAV (GPS) Y 14; hold; safety pilot J. Smith</td></tr>
+<tr><td>2026-12-09</td><td>KICT</td><td>KGCK</td><td>Piper PA-28</td><td>N12345</td><td>2.1</td><td>2.1</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.8</td><td>2.1</td><td>0.0</td><td>0.0</td><td>3</td><td>2</td><td>0</td><td>0</td><td>ASEL</td><td>0</td><td>0</td><td></td></tr>
+<tr><td>2026-12-15</td><td>KGCK</td><td>KICT</td><td>Piper PA-28</td><td>N12345</td><td>1.4</td><td>1.4</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>1.4</td><td>0.0</td><td>0.0</td><td>2</td><td>0</td><td>0</td><td>0</td><td>ASEL</td><td>0</td><td>0</td><td></td></tr>
+</tbody>
+</table>
+          </div>
+        </div>
+        <div class="lb-save">
+          <button type="button" class="btn btn-sign" id="lb-download">Download CSV</button>
+          <p>Flights you add here are gone when you close or reload this page. The file keeps them.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lb-section" aria-labelledby="fit-title">
+      <div class="wrap">
+        <h2 id="fit-title">Student, private or sport pilot: does it fit?</h2>
+        <dl class="lb-fit">
+          <dt>Student pilot logbook</dt>
+          <dd>Pick Dual received or Solo for each flight and the hours add up. Your instructor has to sign the training time (<a href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-D/part-61/subpart-A/section-61.51#p-61.51(h)">61.51(h)</a>), and your logbook rides along on every solo cross-country (<a href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-D/part-61/subpart-A/section-61.51#p-61.51(i)">61.51(i)(2)</a>). The app takes no signatures, so keep a paper book too.</dd>
+          <dt>Private pilot logbook</dt>
+          <dd>This is the closest fit: 90-day landings by day and night, the flight review and the medical on one screen. The instructor's endorsement for the review stays in the logbook they signed (<a href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-D/part-61/subpart-A/section-61.56#p-61.56(c)">61.56(c)(2)</a>).</dd>
+          <dt>Sport pilot logbook</dt>
+          <dd>Hours and landings work the same way. You must carry your logbook or other evidence of your endorsements on all flights (<a href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-D/part-61/subpart-A/section-61.51#p-61.51(i)">61.51(i)(3)</a>), so the signed pages stay in your flight bag.</dd>
+        </dl>
+        <div class="lb-other">
+          <h3>Choose another logbook if</h3>
+          <ul>
+            <li>you use Android or an iPad</li>
+            <li>you want instructor signatures and endorsements inside the app</li>
+            <li>you have an old logbook to import</li>
+            <li>you log airline flying: with an airliner selected, the app hides the logbook</li>
+          </ul>
+          <p><a href="https://myflightbook.com/">MyFlightbook</a> is free too. It runs in any browser and on iOS and Android, imports spreadsheets and holds digital signatures and endorsements. If you need those, take it.</p>
+          <p>Ours is for a pilot who wants no account, and the logbook on the same iPhone as the METAR, the runway wind and the weight and balance. For the rest, <a href="/tools/pilot-apps/logbook.html">compare pilot logbook apps</a> by price and platform.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq lb-faq" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <h2 id="faq-title">Pilot logbook questions</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Is a pilot logbook required?</summary>
+            <p>Yes, for the time you need to prove. <a href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-D/part-61/subpart-A/section-61.51#p-61.51(a)">14 CFR 61.51(a)</a> makes you record the training and experience you use for a certificate, a rating, a flight review or recent flight experience.</p>
+          </details>
+          <details>
+            <summary>Can I use an electronic logbook instead of paper?</summary>
+            <p>61.51(a) asks for a record “in a manner acceptable to the Administrator” and does not name paper. Keep endorsements and signed training entries on paper, because this app cannot sign them.</p>
+          </details>
+          <details>
+            <summary>Where are my flights stored?</summary>
+            <p>On your iPhone and in its backups. Deleting the app deletes them, and the app cannot read a CSV back in. Export the file now and then and keep it somewhere else. The <a href="/privacy.html">privacy policy</a> says what the app does send.</p>
+          </details>
+          <details>
+            <summary>How much does the pilot logbook cost?</summary>
+            <p>Nothing. The app is free to download and the logbook is not part of Pro. Pro adds forecast map layers, an hourly point forecast and wind along the route for $29.99 a year after a 7-day free trial, or $4.99 a month.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="download" aria-labelledby="download-title">
+      <div class="wrap download-row">
+        <img src="/img/icon.webp" alt="" width="96" height="96">
+        <div>
+          <h2 id="download-title">Log the next flight before you tie down.</h2>
+          <p>Aviation Weather is on the App Store for iPhone. The logbook is free.</p>
+        </div>
+        <a class="btn btn-sign" href="https://apps.apple.com/app/id6832997655">Download on the App Store</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>
