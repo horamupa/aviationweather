@@ -1,0 +1,70 @@
+/* Ground speed calculator, on top of home.css, tool.css and wind-triangle.css. */
+.tool-head h1 { font-size: clamp(32px, 4.5vw, 52px); }
+.tool { display: flex; flex-direction: column; }
+.tool [hidden] { display: none; }
+.tool .label { font-size: 15px; color: var(--muted); margin-bottom: 6px; }
+.choices { display: flex; justify-content: space-between; gap: 16px 32px; margin-bottom: 20px; }
+.choices > div:first-child { flex: 0 1 560px; }
+.choices > div:last-child { flex: 0 1 240px; }
+.choice { display: flex; }
+.choice button { flex: 1 1 auto; min-height: 48px; padding: 0 8px; font-size: 17px; font-weight: 600; line-height: 1.15; background: var(--night); border: 1px solid #4a6078; margin-left: -1px; }
+.choice button:first-child { border-radius: 10px 0 0 10px; margin-left: 0; }
+.choice button:last-child { border-radius: 0 10px 10px 0; }
+.choice [aria-pressed="true"] { background: var(--sign); border-color: var(--sign); color: var(--ink); }
+
+.inputs { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.tool input, .tool select { scroll-margin: 130px 0 16px; }
+.tool select { min-height: 48px; width: 100%; padding: 0 36px 0 14px; appearance: none; text-overflow: ellipsis; font: 400 18px/1 var(--display); color: var(--text);
+  background: var(--night) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%239db0c6' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center; border: 1px solid #4a6078; border-radius: 10px; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) 68px; gap: 0 8px; }
+.pair label { grid-column: 1 / -1; }
+
+.leg { display: grid; grid-template-columns: 1fr 1fr 130px 250px auto; gap: 12px 14px; align-items: end; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.leg h2, .leg > p { grid-column: 1 / -1; }
+.leg h2 { font-size: 22px; }
+.leg > p { margin: 0; }
+.leg > p:empty { display: none; }
+.leg-note { font-size: 17px; }
+.leg .place { position: relative; }
+.leg .matches { top: calc(100% + 6px); min-width: min(340px, 82vw); }
+.leg [aria-invalid="true"] { border-color: var(--sign); }
+.leg .btn { border: 0; color: var(--ink); min-height: 48px; justify-content: center; }
+
+.result.triangle { gap: 48px; }
+.numbers { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 32px; align-items: start; }
+.numbers .big { font-size: clamp(32px, 3.6vw, 44px); }
+.numbers > div.wide { grid-column: span 2; }
+.send { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.send .btn { background: none; border: 0; min-height: 44px; }
+.send input { flex: 1 1 260px; width: auto; }
+
+.how { width: 100%; justify-self: center; }
+.how ol { margin: 0; padding-left: 22px; }
+.how b { color: var(--text); font-weight: 600; }
+.notam { font-family: var(--mono); font-size: 16px; color: var(--text) !important; }
+
+@media (max-width: 1000px) {
+  .leg { grid-template-columns: 1fr 1fr; }
+  .leg .btn { grid-column: 1 / -1; }
+}
+@media (max-width: 700px) {
+  .choices { flex-direction: column; gap: 10px; margin-bottom: 14px; }
+  .choices > div { flex: none !important; }
+  /* The buttons speak for themselves; the groups keep their names for screen readers. */
+  .choices .label { display: none; }
+  .choice button { min-height: 44px; padding: 0 6px; font-size: 16px; }
+  .inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .inputs > div, .inputs > div:nth-child(-n+2) { grid-column: auto; }
+  /* The answer right under the boxes, the airports after it. */
+  .leg { order: 1; gap: 12px; }
+  .leg .place + .place .matches { left: auto; right: 0; }
+  .result.triangle { gap: 20px; }
+  .triangle figure { order: 1; justify-self: center; }
+  /* A line for each number, so the answer stays on the screen with the boxes. */
+  .numbers { grid-template-columns: 1fr; gap: 0; }
+  .numbers > div { display: grid; grid-template-columns: 1fr auto; gap: 0 16px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .numbers > div.wide { grid-column: auto; }
+  .numbers .big { grid-area: 1 / 2 / span 2; margin: 0; }
+  .numbers p:empty { display: none; }
+  .notam { font-size: 14px; }
+}

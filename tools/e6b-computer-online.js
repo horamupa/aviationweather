@@ -2,35 +2,17 @@
 
 import { trueAirspeed } from "./airspeed.js";
 import { altimeterHPa, QNH_HPA, TEMPERATURE_C, thousands } from "./atmosphere.js";
+import { holdCourse, trianglePaths, windTriangle } from "./wind-triangle.js";
 
-// MARK: Math, the same rules as the app's PilotCore (WindTriangle, CruiseSpeed, FuelReserve) and its E6B screens
+export { trianglePaths, windTriangle };
+
+// MARK: Math, the same rules as the app's PilotCore (CruiseSpeed, FuelReserve) and its E6B screens; the wind triangle is in wind-triangle.js
 
 const RAD = Math.PI / 180;
 
 /// To the next or the previous multiple of 1/`parts`, past floating point noise.
 const up = (value, parts = 1) => Math.ceil(value * parts - 1e-9) / parts + 0;
 const down = (value, parts = 1) => Math.floor(value * parts + 1e-9) / parts + 0;
-
-/// 1…360: north is 360, not 0.
-const compass = degrees => ((Math.round(degrees) - 1) % 360 + 360) % 360 + 1;
-
-/// Heading and ground speed that hold a true course, in whole degrees and knots. `correction` is positive to the right.
-/// `variation` is positive west, `null` when not typed. `null` when the wind is too strong to hold the course.
-export function windTriangle({ course, tas, from, speed, variation = null }) {
-  const angle = (from - course) * RAD;
-  const across = speed * Math.sin(angle);
-  if (Math.abs(across) > tas) return null;
-  const correction = Math.asin(across / tas);
-  const groundSpeed = Math.round(tas * Math.cos(correction) - speed * Math.cos(angle));
-  if (groundSpeed < 1) return null;
-  // The shown course plus the shown correction, so the numbers on the page add up.
-  const correctionShown = Math.round(correction / RAD) + 0;
-  const trueHeading = compass(Math.round(course) + correctionShown);
-  return {
-    correction: correctionShown, trueHeading, groundSpeed,
-    magneticHeading: variation === null ? null : compass(trueHeading + Math.round(variation)),
-  };
-}
 
 /// Minutes in "1:30", "130" (the last two digits are minutes), "90" and "1.5" (hours). `null` when empty, NaN when it is no time.
 export function parseTime(text) {
@@ -147,33 +129,6 @@ export function problem(values) {
   return null;
 }
 
-// MARK: Drawing
-
-const RADIUS = 84;
-const point = ([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`;
-
-/// An arrow with an open head, as an SVG path.
-function arrow([x1, y1], [x2, y2]) {
-  const length = Math.hypot(x2 - x1, y2 - y1);
-  if (length < 1) return "";
-  const head = Math.min(11, length * 0.6), turn = Math.atan2(y2 - y1, x2 - x1);
-  const barb = side => [x2 - head * Math.cos(turn + side), y2 - head * Math.sin(turn + side)];
-  return `M${point([x1, y1])}L${point([x2, y2])}M${point(barb(0.5))}L${point([x2, y2])}L${point(barb(-0.5))}`;
-}
-
-/// The triangle with north up, centred in the circle: the airplane through the air, the wind that carries it, the track over the ground.
-export function trianglePaths({ course, tas, from, speed }) {
-  const vector = (degrees, length) => [length * Math.sin(degrees * RAD), -length * Math.cos(degrees * RAD)];
-  const correction = Math.asin(speed * Math.sin((from - course) * RAD) / tas);
-  const air = vector(course + correction / RAD, tas), wind = vector(from + 180, speed);
-  const corners = [[0, 0], air, [air[0] + wind[0], air[1] + wind[1]]];
-  const middle = axis => (Math.min(...corners.map(corner => corner[axis])) + Math.max(...corners.map(corner => corner[axis]))) / 2;
-  const centre = [middle(0), middle(1)];
-  const scale = RADIUS / Math.max(...corners.map(([x, y]) => Math.hypot(x - centre[0], y - centre[1])));
-  const [start, nose, end] = corners.map(([x, y]) => [(x - centre[0]) * scale, (y - centre[1]) * scale]);
-  return { heading: arrow(start, nose), wind: arrow(nose, end), course: arrow(start, end) };
-}
-
 // MARK: Page
 
 const $ = id => document.getElementById(id);
@@ -223,7 +178,7 @@ const RENDER = {
     set("correction", !result ? "—" : turn ? `${Math.abs(turn)}° ${turn > 0 ? "right" : "left"}` : "0°");
     set("gs", result ? `${result.groundSpeed} kt` : "—");
     offer("use-gs", result?.groundSpeed, result ? `Use ${result.groundSpeed} kt for leg time` : "Use for leg time");
-    const paths = result ? trianglePaths(typed) : { heading: "", wind: "", course: "" };
+    const paths = result ? trianglePaths({ ...typed, heading: holdCourse(typed).heading }) : { heading: "", wind: "", course: "" };
     for (const name in paths) $(`line-${name}`).setAttribute("d", paths[name]);
   },
 

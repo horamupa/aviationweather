@@ -1,0 +1,11 @@
+/* The wind triangle drawing of the E6B and the ground speed calculator, on top of tool.css. */
+figure { margin: 0; }
+.triangle svg { display: block; }
+.triangle .ticks-30 { stroke: #4a6078; stroke-width: 2; }
+.triangle text { font-size: 15px; fill: var(--muted); }
+.line { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.of-heading { stroke: var(--text); color: var(--text); }
+.of-course { stroke: var(--sign); color: var(--sign); }
+.of-wind { stroke: #64aaf2; color: #64aaf2; }
+.triangle figcaption { margin-top: 10px; display: flex; justify-content: center; gap: 16px; font-size: 15px; }
+.triangle figcaption span::before { content: ""; display: inline-block; width: 14px; height: 3px; margin-right: 6px; vertical-align: middle; border-radius: 2px; background: currentColor; }

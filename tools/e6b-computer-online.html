@@ -19,9 +19,11 @@
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
   <link rel="stylesheet" href="/css/home.css">
   <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/wind-triangle.css">
   <link rel="stylesheet" href="/tools/e6b-computer-online.css">
   <link rel="modulepreload" href="/tools/airspeed.js">
   <link rel="modulepreload" href="/tools/atmosphere.js">
+  <link rel="modulepreload" href="/tools/wind-triangle.js">
   <script type="module" src="/tools/e6b-computer-online.js"></script>
 </head>
 <body>
@@ -315,7 +317,7 @@
           <p>Work the leg in this order, because each answer goes into the next step. The numbers are the ones the calculator opens with.</p>
           <ol>
             <li><b>True airspeed.</b> TAS = calibrated airspeed ÷ √(air density ÷ sea level density). At 6,500 ft with 30.10 set and 10 °C outside, 105 kt calibrated is 117 kt true. Use the temperature at your cruising altitude, not the one at the field. The altimeter part is worked through in <a href="/blog/how-to-calculate-pressure-altitude.html">how to calculate pressure altitude</a>.</li>
-            <li><b>Wind correction and ground speed.</b> The sine of the correction angle = wind speed × sin(wind angle) ÷ TAS. Ground speed = TAS × cos(correction) − wind speed × cos(wind angle). On a course of 080° with the wind from 130° at 18 kt, the angle is 50°. You hold 7° to the right, fly 087° true and make 105 kt. Add a west variation or subtract an east one: 10° W makes the heading 097° magnetic. Take the wind at your altitude from the <a href="/tools/winds-aloft.html">winds aloft forecast</a>.</li>
+            <li><b>Wind correction and ground speed.</b> The sine of the correction angle = wind speed × sin(wind angle) ÷ TAS. Ground speed = TAS × cos(correction) − wind speed × cos(wind angle). On a course of 080° with the wind from 130° at 18 kt, the angle is 50°. You hold 7° to the right, fly 087° true and make 105 kt. Add a west variation or subtract an east one: 10° W makes the heading 097° magnetic. Take the wind at your altitude from the <a href="/tools/winds-aloft.html">winds aloft forecast</a>, or let the <a href="/tools/ground-speed-calculator.html">ground speed calculator</a> fill it in between two airports.</li>
             <li><b>Leg time.</b> Time = distance ÷ ground speed × 60. For 85 nm at 105 kt that is 49 minutes.</li>
             <li><b>Fuel.</b> Trip fuel = fuel flow × minutes ÷ 60. At 9 gal/h, 49 minutes takes 7.4 gal. Add 1.5 gal for taxi and climb and 6.8 gal for a 45 minute reserve, and you need 15.7 gal.</li>
           </ol>

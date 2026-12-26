@@ -1,4 +1,4 @@
-// The app's GFS turbulence tiles without a page: a value from 0 to 1 every 0.25° at FL300, FL240 and FL180, a frame every 3 hours.
+// The app's GFS tiles without a page, a frame every 3 hours: turbulence from 0 to 1 every 0.25° at FL300, FL240 and FL180, and the wind from 3,000 ft to FL300.
 // Format: README of the ga-tiles repository. winds-aloft.js reads the wind of the same tiles with its own copy of the decoder.
 
 const ROOT = "https://ga-tiles.aviationweather.pro/";
@@ -9,8 +9,8 @@ export const CATEGORIES = ["none", "low", "medium", "high"];
 /// 0 none, 1 low, 2 medium, 3 high: the steps of the app. `null` without data.
 export const category = value => value === null ? null : value >= 0.75 ? 3 : value >= 0.5 ? 2 : value >= 0.25 ? 1 : 0;
 
-/// The first channel of an 8-bit RGB PNG without its header row. Read by hand: private browsing adds noise to pixels read from a canvas.
-async function decode(buffer) {
+/// The bytes of an 8-bit RGB PNG, its header row first. Read by hand: private browsing adds noise to pixels read from a canvas.
+async function unpack(buffer) {
   const view = new DataView(buffer), bytes = new Uint8Array(buffer), data = [];
   for (let at = 8; at < bytes.length;) {
     const length = view.getUint32(at);
@@ -28,8 +28,13 @@ async function decode(buffer) {
       out[i] = raw[y * (stride + 1) + 1 + x] + (filter === 1 ? left : filter === 2 ? up : filter === 3 ? (left + up) >> 1 : filter === 4 ? (pa <= pb && pa <= pc ? left : pb <= pc ? up : corner) : 0);
     }
   }
-  const header = new DataView(out.buffer, 0, 8), min = header.getFloat32(0, true), max = header.getFloat32(4, true);
-  return { bytes: Uint8Array.from({ length: NODES * NODES }, (_, i) => out[stride + i * 3]), min, step: (max - min) / 254 };
+  return out;
+}
+
+/// One of the three channels without the header row, which holds the least and the greatest value of each.
+function channel(out, index) {
+  const header = new DataView(out.buffer, index * 8, 8), min = header.getFloat32(0, true), max = header.getFloat32(4, true);
+  return { bytes: Uint8Array.from({ length: NODES * NODES }, (_, i) => out[(NODES + i) * 3 + index]), min, step: (max - min) / 254 };
 }
 
 /// The tile of a place and its position between the nodes of the tile.
@@ -67,7 +72,7 @@ export function field(run, frame, hPa) {
       const paths = new Set(places.map(({ lat, lon }) => path(locate(lat, lon))));
       await Promise.all([...paths].map(tile => {
         if (!loading.has(tile)) {
-          loading.set(tile, get(`${ROOT}hazards/v1/${tile}`).then(response => response.arrayBuffer()).then(decode).then(result => loaded.set(tile, result)));
+          loading.set(tile, get(`${ROOT}hazards/v1/${tile}`).then(response => response.arrayBuffer()).then(unpack).then(out => channel(out, 0)).then(result => loaded.set(tile, result)));
           loading.get(tile).catch(() => loading.delete(tile));
         }
         return loading.get(tile);
@@ -86,4 +91,32 @@ export function field(run, frame, hPa) {
       };
     },
   };
+}
+
+// MARK: Wind
+
+const WIND_HPA = [900, 850, 800, 750, 700, 600, 500, 400, 300];
+const hPaAt = ft => 1013.25 * (1 - 0.0019812 * ft / 288.15) ** 5.25588;
+const winds = new Map();
+
+/// u and v in knots at one level; `null` where the level lies under the model's ground.
+async function windAt(run, frame, hPa, place) {
+  const { row, column, across, down } = locate(place.lat, place.lon), path = `${stamp(run)}/${stamp(frame)}/${hPa}/3/${row}/${column}.png`;
+  if (!winds.has(path)) {
+    winds.set(path, get(`${ROOT}wind/v1/${path}`).then(response => response.arrayBuffer()).then(unpack).then(out => [channel(out, 0), channel(out, 1)]));
+    winds.get(path).catch(() => winds.delete(path));
+  }
+  const [u, v] = (await winds.get(path)).map(part => read(part, across, down));
+  return u === null || v === null ? null : { u, v };
+}
+
+/// Where the forecast wind blows from, in degrees true, and its speed in knots, at a pressure altitude from 3,000 ft to FL300.
+/// Linear in log pressure between two levels, as in winds-aloft.js; 3,000 ft takes the lowest level. `null` too close to the ground.
+export async function windAloft(run, frame, ft, place) {
+  const p = Math.max(Math.min(hPaAt(ft), WIND_HPA[0]), WIND_HPA.at(-1)), i = Math.max(1, WIND_HPA.findIndex(hPa => hPa <= p));
+  const [low, high] = await Promise.all([WIND_HPA[i - 1], WIND_HPA[i]].map(hPa => windAt(run, frame, hPa, place)));
+  const part = Math.log(WIND_HPA[i - 1] / p) / Math.log(WIND_HPA[i - 1] / WIND_HPA[i]);
+  if (!low || !high && part > 0) return null;
+  const u = low.u + (part && (high.u - low.u) * part), v = low.v + (part && (high.v - low.v) * part), speed = Math.hypot(u, v);
+  return { from: speed < 0.05 ? 0 : (Math.atan2(-u, -v) * 180 / Math.PI + 360) % 360, speed };
 }

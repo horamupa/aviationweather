@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ground Speed Calculator with Wind Correction Angle</title>
+  <meta name="description" content="Ground speed calculator for pilots: wind correction angle, true and magnetic heading, headwind and leg time from your numbers or the forecast wind aloft.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/ground-speed-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ground speed calculator with wind correction angle">
+  <meta property="og:description" content="Ground speed, heading, wind correction angle and leg time from your numbers, or from two airports and the forecast wind.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/ground-speed-calculator.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/wind-triangle.css">
+  <link rel="stylesheet" href="/tools/ground-speed-calculator.css">
+  <link rel="modulepreload" href="/tools/atmosphere.js">
+  <link rel="modulepreload" href="/tools/wind-triangle.js">
+  <link rel="modulepreload" href="/tools/airport-route.js">
+  <link rel="modulepreload" href="/tools/airports.js">
+  <link rel="modulepreload" href="/tools/forecast-tiles.js">
+  <link rel="modulepreload" href="/tools/map-view.js">
+  <link rel="modulepreload" href="/tools/turbulence-forecast-data.js">
+  <script type="module" src="/tools/ground-speed-calculator.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="tool-head">
+      <div class="wrap">
+        <h1>Ground speed calculator with wind correction angle</h1>
+        <p class="lede">Type your course, true airspeed and wind, or pick two airports and an altitude to use the forecast wind.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="tool" id="ground-speed">
+        <div class="choices">
+          <div>
+            <p class="label" id="find-label">Find</p>
+            <div class="choice" id="find" role="group" aria-labelledby="find-label">
+              <button type="button" value="heading" aria-pressed="true">Heading</button>
+              <button type="button" value="track" aria-pressed="false">Track</button>
+              <button type="button" value="airspeed" aria-pressed="false">True airspeed</button>
+              <button type="button" value="wind" aria-pressed="false">Wind</button>
+            </div>
+          </div>
+          <div>
+            <p class="label" id="unit-label">Units</p>
+            <div class="choice" id="unit" role="group" aria-labelledby="unit-label">
+              <button type="button" value="kt" aria-pressed="true">kt</button>
+              <button type="button" value="mph" aria-pressed="false">mph</button>
+              <button type="button" value="km/h" aria-pressed="false">km/h</button>
+            </div>
+          </div>
+        </div>
+        <div class="inputs">
+          <div class="box" hidden>
+            <label for="heading" id="heading-label">True heading, °</label>
+            <input id="heading" type="text" inputmode="decimal" maxlength="20" value="283" autocomplete="off" spellcheck="false" aria-describedby="problem">
+          </div>
+          <div class="box">
+            <label for="course" id="course-label">True course, °</label>
+            <input id="course" type="text" inputmode="decimal" maxlength="20" value="275" autocomplete="off" spellcheck="false" aria-describedby="problem">
+          </div>
+          <div class="box">
+            <label for="tas" id="tas-label">True airspeed, kt</label>
+            <input id="tas" type="text" inputmode="decimal" maxlength="20" value="120" autocomplete="off" spellcheck="false" aria-describedby="problem">
+          </div>
+          <div class="box" hidden>
+            <label for="gs" id="gs-label">Ground speed, kt</label>
+            <input id="gs" type="text" inputmode="decimal" maxlength="20" value="101" autocomplete="off" spellcheck="false" aria-describedby="problem">
+          </div>
+          <div class="box">
+            <label for="from" id="from-label">Wind from, ° true</label>
+            <input id="from" type="text" inputmode="decimal" maxlength="20" value="320" autocomplete="off" spellcheck="false" aria-describedby="problem">
+          </div>
+          <div class="box">
+            <label for="speed" id="speed-label">Wind speed, kt</label>
+            <input id="speed" type="text" inputmode="decimal" maxlength="20" value="25" autocomplete="off" spellcheck="false" aria-describedby="problem">
+          </div>
+          <div class="box pair">
+            <label for="variation" id="variation-label">Variation, °</label>
+            <input id="variation" type="text" inputmode="decimal" maxlength="20" value="10" autocomplete="off" spellcheck="false" aria-describedby="problem">
+            <select id="side" aria-label="Side of the variation"><option selected>W</option><option>E</option></select>
+          </div>
+          <div class="box">
+            <label for="distance" id="distance-label">Distance, nm</label>
+            <input id="distance" type="text" inputmode="decimal" maxlength="20" value="120" autocomplete="off" spellcheck="false" aria-describedby="problem">
+          </div>
+        </div>
+        <p class="problem" id="problem" role="status"></p>
+
+        <form class="leg" id="leg" autocomplete="off" novalidate aria-labelledby="leg-title">
+          <h2 id="leg-title">Use a real leg</h2>
+          <div class="place">
+            <label for="leg-from">From</label>
+            <input id="leg-from" type="text" placeholder="KPHL" spellcheck="false" autocapitalize="characters" aria-describedby="leg-note">
+            <div class="matches" aria-live="polite"></div>
+          </div>
+          <div class="place">
+            <label for="leg-to">To</label>
+            <input id="leg-to" type="text" placeholder="KPIT" spellcheck="false" autocapitalize="characters" aria-describedby="leg-note">
+            <div class="matches" aria-live="polite"></div>
+          </div>
+          <div>
+            <label for="leg-altitude">Altitude, ft</label>
+            <input id="leg-altitude" type="text" value="6,000" maxlength="10" spellcheck="false" aria-describedby="leg-note">
+          </div>
+          <div>
+            <label for="leg-time">Forecast time</label>
+            <select id="leg-time"><option value="">Nearest to now</option></select>
+          </div>
+          <button class="btn btn-sign" type="submit">Fill in the leg</button>
+          <p class="leg-note" id="leg-note" role="status"></p>
+        </form>
+
+        <div class="result triangle" id="result">
+          <figure>
+            <svg viewBox="-120 -120 240 240" width="240" height="240" aria-hidden="true">
+              <circle r="112"/>
+              <path class="ticks-30" d="M53.5 -92.7L56.0 -97.0M92.7 -53.5L97.0 -56.0M107.0 -0.0L112.0 -0.0M92.7 53.5L97.0 56.0M53.5 92.7L56.0 97.0M0.0 107.0L0.0 112.0M-53.5 92.7L-56.0 97.0M-92.7 53.5L-97.0 56.0M-107.0 0.0L-112.0 0.0M-92.7 -53.5L-97.0 -56.0M-53.5 -92.7L-56.0 -97.0"/>
+              <text y="-94" text-anchor="middle">N</text>
+              <path class="line of-heading" id="line-heading" d="M81.7 19.6L-81.7 -19.6M-73.5 -12.2L-81.7 -19.6L-71.1 -22.4"/>
+              <path class="line of-course" id="line-course" d="M81.7 19.6L-59.2 7.2M-50.0 13.3L-59.2 7.2L-49.1 2.8"/>
+              <path class="line of-wind" id="line-wind" d="M-81.7 -19.6L-59.2 7.2M-61.4 -3.5L-59.2 7.2L-69.4 3.2"/>
+            </svg>
+            <figcaption><span class="of-heading">Heading</span> <span class="of-course" id="name-course">Course</span> <span class="of-wind">Wind</span></figcaption>
+          </figure>
+          <div>
+            <div class="numbers" id="numbers" aria-live="polite" aria-atomic="true">
+              <div>
+                <p class="name">Ground speed</p>
+                <p class="big">101 kt</p>
+                <p></p>
+              </div>
+              <div>
+                <p class="name">Heading</p>
+                <p class="big">293°</p>
+                <p>magnetic (283° true)</p>
+              </div>
+              <div>
+                <p class="name">Wind correction</p>
+                <p class="big">8° right</p>
+                <p></p>
+              </div>
+              <div>
+                <p class="name">Headwind</p>
+                <p class="big">18 kt</p>
+                <p></p>
+              </div>
+              <div>
+                <p class="name">Crosswind</p>
+                <p class="big">18 kt</p>
+                <p>from the right</p>
+              </div>
+              <div>
+                <p class="name">Leg time</p>
+                <p class="big">1:11</p>
+                <p></p>
+              </div>
+            </div>
+            <div class="send">
+              <button class="btn btn-ghost btn-small" id="copy" type="button">Copy link</button>
+              <input id="link" type="text" readonly hidden aria-label="Link to these numbers">
+            </div>
+          </div>
+        </div>
+        <noscript><p class="problem">The calculator needs JavaScript to change these numbers.</p></noscript>
+      </div>
+
+      <div class="prose">
+        <section class="in-app">
+          <div>
+            <h2>Wind correction in the app's free E6B</h2>
+            <p>Aviation Weather for iPhone decodes the METAR and TAF for your departure and destination. Its free E6B for general aviation aircraft works out the same wind correction. Pro adds headwind, ground speed and flight time along the whole route.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/e6b.webp" alt="Tools in the Aviation Weather app: logbook, weight and balance, true airspeed, wind correction, time, speed and distance, fuel, density altitude, wind components" width="330" height="717" loading="lazy"></div>
+        </section>
+
+        <section class="how">
+          <h2>How to calculate ground speed and wind correction angle</h2>
+          <p class="notam">sin(WCA) = wind speed × sin(wind angle) ÷ TAS</p>
+          <p class="notam">GS = TAS × cos(WCA) − wind speed × cos(wind angle)</p>
+          <p>The wind angle is the wind direction minus the true course. For a course of 275°, 120 kt true airspeed and wind from 320° at 25 kt:</p>
+          <ol>
+            <li><b>Wind angle.</b> 320 − 275 = 45°, from the right.</li>
+            <li><b>Wind correction angle.</b> 25 × sin 45° = 17.7 kt of crosswind. 17.7 ÷ 120 = 0.147, and the angle with that sine is 8°. Turn right, into the wind.</li>
+            <li><b>Ground speed.</b> 120 × cos 8° = 118.7 kt. Take off the 17.7 kt headwind and 101 kt is left.</li>
+            <li><b>True heading.</b> True course plus a correction to the right, or minus one to the left: 275 + 8 = 283°.</li>
+            <li><b>Magnetic heading.</b> Add west variation or subtract east: 283 + 10 = 293°. Then apply the deviation card of your compass.</li>
+          </ol>
+        </section>
+      </div>
+    </div>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <h2 id="faq-title">Ground speed questions</h2>
+        <div class="faq-list">
+          <details>
+            <summary>How do I convert true airspeed to ground speed?</summary>
+            <p>Subtract the headwind or add the tailwind, then take off a little for the crab. With 120 kt TAS and an 18 kt headwind that leaves about 102 kt, and holding 8° into the wind costs one more: 101 kt. To go from ground speed back to true airspeed, pick True airspeed under Find.</p>
+          </details>
+          <details>
+            <summary>What is the difference between course, heading and track?</summary>
+            <p>Course is the line you plan to fly over the ground. Heading is where the nose points. Track is the line you really make over the ground. With the right wind correction, track and course are the same.</p>
+          </details>
+          <details>
+            <summary>Is the wind correction angle the same as the crab angle?</summary>
+            <p>Yes, when you hold the course: both are the angle between the nose and the path over the ground. Drift is the same angle seen the other way: the wind pushes you left, so you crab right. For landing, work out the runway wind with the <a href="/tools/crosswind-calculator.html">crosswind calculator</a>.</p>
+          </details>
+          <details>
+            <summary>Is the wind true or magnetic?</summary>
+            <p>True in winds aloft forecasts, METARs and TAFs, so it goes with a true course. ATIS and tower winds are magnetic. The full list is in <a href="/blog/metar-wind-true-or-magnetic.html">is METAR wind true or magnetic</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="wrap">
+        <h2 id="related-title">More free tools</h2>
+        <div class="tool-cards">
+          <a class="tool-card" href="/tools/e6b-computer-online.html"><b>E6B computer online</b> Carry the ground speed on into fuel with reserve, plus true airspeed, crosswind and unit conversions.</a>
+          <a class="tool-card" href="/tools/winds-aloft.html"><b>Winds aloft forecast</b> Wind and temperature from 3,000 ft to FL300 over any airport.</a>
+          <a class="tool-card" href="/tools/true-airspeed-calculator.html"><b>True airspeed calculator</b> TAS and density altitude from CAS, altitude, altimeter and temperature.</a>
+          <a class="tool-card" href="/tools/crosswind-calculator.html"><b>Crosswind calculator</b> Crosswind and headwind on the runway, with gusts and your own limit.</a>
+        </div>
+        <a class="btn btn-ghost" href="/tools/">All free tools</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

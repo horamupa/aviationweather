@@ -1,11 +1,13 @@
 // Turbulence forecast: the GFS clear-air turbulence field on a map, the warnings and pilot reports over it, and a check of one route.
 // The functions above "MARK: Page" are pure: the static pages were written with the same ones.
 
-import { airport as airportOf } from "./airports.js";
+import { airportField, airportLabel, along, distance, loadAirports, searchAirports, shortCode } from "./airport-route.js";
 import { CATEGORIES, LEVELS, category, field, manifest } from "./forecast-tiles.js";
 import { Camera, glyph, html, outlines, project, svg, unproject, wireMap } from "./map-view.js";
 import { ageText, decode, face, feedURL, parseFeed, sentence, thinned } from "./pirep-reports.js";
 import { MAJORS, MONTHS, REGIONS } from "./turbulence-forecast-data.js";
+
+export { airportLabel, along, distance, searchAirports, shortCode };
 
 const MINUTE = 60000, HOUR = 60 * MINUTE, RAD = Math.PI / 180;
 const AHEAD = 48, STEP = 3;
@@ -143,20 +145,6 @@ const count = (number, one, many = `${one}s`) => `${number} ${number === 1 ? one
 
 // MARK: Route
 
-/// Great circle distance in nautical miles.
-export function distance(a, b) {
-  const h = Math.sin((b.lat - a.lat) * RAD / 2) ** 2 + Math.cos(a.lat * RAD) * Math.cos(b.lat * RAD) * Math.sin((b.lon - a.lon) * RAD / 2) ** 2;
-  return 2 * Math.asin(Math.min(1, Math.sqrt(h))) / RAD * 60;
-}
-
-/// The place at a part of the great circle, 0 to 1.
-export function along(a, b, part) {
-  const angle = distance(a, b) / 60 * RAD, from = Math.sin((1 - part) * angle) / Math.sin(angle), to = Math.sin(part * angle) / Math.sin(angle);
-  const vector = ({ lat, lon }) => [Math.cos(lat * RAD) * Math.cos(lon * RAD), Math.cos(lat * RAD) * Math.sin(lon * RAD), Math.sin(lat * RAD)];
-  const p = vector(a), q = vector(b), [x, y, z] = p.map((value, i) => value * from + q[i] * to);
-  return { lat: Math.atan2(z, Math.hypot(x, y)) / RAD, lon: Math.atan2(y, x) / RAD };
-}
-
 /// The frame nearest to a time; `undefined` when the run does not reach it.
 export function frameAt(frames, at) {
   const near = frames.reduce((best, frame) => Math.abs(Date.parse(frame) - at) < Math.abs(Date.parse(best) - at) ? frame : best, frames[0]);
@@ -236,34 +224,6 @@ export function sigmetSentences(under, departure, minutes) {
     if (found.length > 1) return `${found.length} ${name} SIGMETs cover parts of ${isWhole ? "the flight" : from && to !== total ? `the flight, ${when}` : when}.`;
     return `${/^[aeiou]/.test(name) ? "An" : "A"} ${name} SIGMET covers ${when}, ${layerText(found[0].warning)}.`;
   });
-}
-
-// MARK: Airports
-
-const plain = text => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().trim().replace(/\s+/g, " ");
-const hasIATA = ({ codes }) => codes.some(code => /^[A-Z]{3}$/.test(code));
-/// The place in the list of large airports, -1 for the others. The coordinates tell Cape Town from Cleburne, both CPT.
-const majorIndex = ({ codes, lat, lon }) => MAJORS.findIndex(major => codes.includes(major.code) && Math.abs(major.lat - lat) < 0.2 && Math.abs(major.lon - lon) < 0.2);
-/// "JFK" for passengers, the first code when there is no IATA one.
-export const shortCode = ({ codes }) => codes.find(code => /^[A-Z]{3}$/.test(code)) ?? codes[0];
-export const airportLabel = airport => `${shortCode(airport)} ${airport.city || airport.name}`;
-
-/// The exact code first, then the city, then the start of a code, then the name. Large airports lead within each.
-export function searchAirports(list, text) {
-  const query = plain(text);
-  if (!query) return [];
-  const rank = airport => airport.codes.includes(query) ? 0 : plain(airport.city).startsWith(query) ? 1
-    : airport.codes.some(code => code.startsWith(query)) ? 2 : plain(airport.name).includes(query) ? 3 : 4;
-  const found = list.map(airport => ({ airport, rank: rank(airport) })).filter(({ rank }) => rank < 4);
-  if (!found.length && query.includes(" ")) {
-    // "JFK New York", the label this page writes itself.
-    const code = query.split(" ").find(word => /^[A-Z0-9]{3,4}$/.test(word) && list.some(({ codes }) => codes.includes(word)));
-    return code ? searchAirports(list, code) : [];
-  }
-  const order = ({ airport, rank }) => [rank, (majorIndex(airport) + MAJORS.length + 1) % (MAJORS.length + 1), hasIATA(airport) ? 0 : 1, -airport.runways.length];
-  return found.map(item => ({ ...item, order: order(item) }))
-    .sort((a, b) => { const i = a.order.findIndex((value, i) => value !== b.order[i]); return i < 0 ? 0 : a.order[i] - b.order[i]; })
-    .slice(0, 8).map(({ airport }) => airport);
 }
 
 // MARK: Time
@@ -805,40 +765,9 @@ async function loadRegions() {
 
 // MARK: Route on the page
 
-let airports;
-const loadAirports = () => airports ??= json("/data/airports.json").then(rows => rows.map(airportOf)).catch(error => { airports = undefined; throw error; });
 /// The airports picked in the two boxes: { from, to }.
 const ends = {};
-
-function wireBox(id) {
-  const input = $(id), matches = input.parentElement.querySelector(".matches"), say = text => matches.replaceChildren(html("p", "", text));
-  const pick = airport => { ends[id] = airport; input.value = airportLabel(airport); matches.replaceChildren(); };
-  input.onfocus = () => { input.select(); loadAirports().catch(() => {}); };
-  input.oninput = async () => {
-    const text = input.value;
-    delete ends[id];
-    const list = await loadAirports().catch(() => null);
-    if (text !== input.value) return;
-    const found = searchAirports(list ?? [], text);
-    if (text.trim() && !found.length) return say(list ? "No airport found. Try its code, name or city." : "The airport list did not load. Try again.");
-    matches.replaceChildren(...found.map(airport => {
-      const button = html("button", "", shortCode(airport), html("span", "", [airport.name, airport.city].filter(Boolean).join(", ")));
-      button.type = "button";
-      button.onclick = () => { pick(airport); (id === "from" ? $("to") : $("departure")).focus(); };
-      return button;
-    }));
-  };
-  input.parentElement.onkeydown = event => {
-    const buttons = [...matches.querySelectorAll("button")], step = { ArrowDown: 1, ArrowUp: -1 }[event.key], stops = [input, ...buttons];
-    if (event.key === "Escape") { matches.replaceChildren(); input.focus(); }
-    if (event.key === "Enter" && event.target === input && buttons.length) { event.preventDefault(); buttons[0].click(); }
-    if (!step || stops.length === 1) return;
-    event.preventDefault();
-    stops.at((stops.indexOf(event.target) + step) % stops.length).focus();
-  };
-  input.parentElement.addEventListener("focusout", event => { if (!input.parentElement.contains(event.relatedTarget)) setTimeout(() => matches.replaceChildren(), 150); });
-  return pick;
-}
+const endField = (id, next) => airportField($(id), { onPick: airport => { ends[id] = airport; }, onClear: () => { delete ends[id]; }, next: $(next) });
 
 const inputTime = at => new Date(at - new Date(at).getTimezoneOffset() * MINUTE).toISOString().slice(0, 16);
 
@@ -1019,7 +948,7 @@ async function start() {
     choose({ hour: 0, picked: null });
   };
 
-  submit.pick = { from: wireBox("from"), to: wireBox("to") };
+  submit.pick = { from: endField("from", "to"), to: endField("to", "departure") };
   $("departure").value = inputTime(Math.ceil(Date.now() / HOUR) * HOUR);
   $("route").onsubmit = event => { event.preventDefault(); submit(); };
   if ($("regions")) new IntersectionObserver(([{ isIntersecting }], observer) => {
