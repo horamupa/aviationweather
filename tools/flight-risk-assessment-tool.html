@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flight Risk Assessment Tool (FRAT): Free Online Score</title>
+  <meta name="description" content="Free flight risk assessment tool with the FAA Safety Team's points. Add your airports, get the last METAR scored, see what to fix first and print the sheet.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/flight-risk-assessment-tool.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Flight risk assessment tool">
+  <meta property="og:description" content="Score your flight with the FAA Safety Team's points, see what to fix before you go and print the sheet.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/flight-risk-assessment-tool.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/flight-risk-assessment-tool.css">
+  <link rel="modulepreload" href="/tools/flight-risk-assessment-tool-data.js">
+  <link rel="modulepreload" href="/tools/airport-route.js">
+  <link rel="modulepreload" href="/tools/airports.js">
+  <link rel="modulepreload" href="/tools/map-view.js">
+  <link rel="modulepreload" href="/tools/turbulence-forecast-data.js">
+  <script type="module" src="/tools/flight-risk-assessment-tool.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="tool-head">
+      <div class="wrap">
+        <h1>Flight risk assessment tool</h1>
+        <p class="lede">Score your flight with the FAA Safety Team's points and see what to fix before you go.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="tool" id="flight-risk">
+        <div class="risk">
+          <div>
+            <a class="bar is-moderate" id="bar" href="#answer"><b>16</b> <span>Moderate risk</span> <u>See what to fix</u></a>
+            <div class="choices">
+              <div>
+                <p class="label" id="plan-label">Flight rules</p>
+                <div class="choice" id="plan" role="group" aria-labelledby="plan-label">
+                <button type="button" value="vfr" aria-pressed="true">VFR</button>
+                <button type="button" value="ifr" aria-pressed="false">IFR</button>
+                </div>
+              </div>
+              <div>
+                <p class="label" id="hours-label">Hours in type</p>
+                <div class="choice" id="hours" role="group" aria-labelledby="hours-label">
+                <button type="button" value="under50" aria-pressed="false">Under 50</button>
+                <button type="button" value="to100" aria-pressed="true">50 to 100</button>
+                <button type="button" value="over100" aria-pressed="false">Over 100</button>
+                </div>
+              </div>
+            </div>
+            <form class="route" id="route" autocomplete="off" novalidate>
+              <div class="place">
+                <label for="from">From</label>
+                <input id="from" type="text" placeholder="KAPA" spellcheck="false" autocapitalize="characters" aria-describedby="route-note">
+                <div class="matches" aria-live="polite"></div>
+              </div>
+              <div class="place">
+                <label for="to">To</label>
+                <input id="to" type="text" placeholder="KCOS" spellcheck="false" autocapitalize="characters" aria-describedby="route-note">
+                <div class="matches" aria-live="polite"></div>
+              </div>
+              <button class="btn btn-sign" id="score-weather" type="submit">Score the last METAR</button>
+              <p class="route-note" id="route-note" role="status"></p>
+            </form>
+            <div class="reports" id="reports" hidden>
+              <div id="report-lines"></div>
+              <p>This is the weather now. For your arrival time, <a href="/blog/tafs.html">read the TAF</a>.</p>
+            </div>
+            <div class="rows" id="rows">
+          <fieldset>
+            <legend>Pilot</legend>
+            <label class="row"><input type="checkbox" value="type50"><span>Less than 50 hours in this aircraft or avionics type</span><b>+5</b><small data-reason="type50"></small></label>
+            <label class="row"><input type="checkbox" value="recent"><span>Less than 15 hours in the last 90 days</span><b>+3</b><small data-reason="recent"></small></label>
+            <label class="row"><input type="checkbox" value="work" checked><span>Flight will occur after work</span><b>+4</b><small data-reason="work"></small></label>
+            <label class="row"><input type="checkbox" value="sleep"><span>Less than 8 hours of sleep before the flight</span><b>+5</b><small data-reason="sleep"></small></label>
+            <label class="row"><input type="checkbox" value="dual"><span>Dual instruction in the last 90 days</span><b>−1</b><small data-reason="dual"></small></label>
+            <label class="row"><input type="checkbox" value="wings"><span>WINGS phase completed in the last 6 months</span><b>−3</b><small data-reason="wings"></small></label>
+            <label class="row"><input type="checkbox" value="rated"><span>Instrument rating, current and proficient</span><b>−3</b><small data-reason="rated"></small></label>
+          </fieldset>
+          <fieldset>
+            <legend>Flight conditions</legend>
+            <label class="row"><input type="checkbox" value="night" checked><span>Twilight or night</span><b>+5</b><small data-reason="night"></small></label>
+            <label class="row"><input type="checkbox" value="wind"><span>Surface wind over 15 kt</span><b>+4</b><small data-reason="wind"></small></label>
+            <label class="row"><input type="checkbox" value="crosswind"><span>Crosswind over 7 kt</span><b>+4</b><small data-reason="crosswind"></small></label>
+            <label class="row"><input type="checkbox" value="mountains"><span>Mountainous terrain</span><b>+4</b><small data-reason="mountains"></small></label>
+          </fieldset>
+          <fieldset>
+            <legend>Airport</legend>
+            <label class="row"><input type="checkbox" value="untowered" checked><span>Non-towered airport, or tower closed at departure or arrival</span><b>+5</b><small data-reason="untowered"></small></label>
+            <label class="row"><input type="checkbox" value="short"><span>Runway shorter than 3,000 ft</span><b>+3</b><small data-reason="short"></small></label>
+            <label class="row"><input type="checkbox" value="soft"><span>Wet or soft field runway</span><b>+3</b><small data-reason="soft"></small></label>
+            <label class="row"><input type="checkbox" value="obstacles"><span>Obstacles on approach or departure</span><b>+3</b><small data-reason="obstacles"></small></label>
+          </fieldset>
+          <fieldset data-plan="vfr">
+            <legend>VFR flight</legend>
+            <label class="row"><input type="checkbox" value="vceiling" checked><span>Ceiling under 3,000 ft AGL</span><b>+2</b><small data-reason="vceiling"></small></label>
+            <label class="row"><input type="checkbox" value="vvisibility"><span>Visibility under 5 SM</span><b>+2</b><small data-reason="vvisibility"></small></label>
+            <label class="row"><input type="checkbox" value="vreport"><span>No weather reporting at the destination</span><b>+4</b><small data-reason="vreport"></small></label>
+            <label class="row"><input type="checkbox" value="filed"><span>Flight plan filed and activated</span><b>−2</b><small data-reason="filed"></small></label>
+            <label class="row"><input type="checkbox" value="following"><span>ATC flight following used</span><b>−3</b><small data-reason="following"></small></label>
+          </fieldset>
+          <fieldset data-plan="ifr" hidden>
+            <legend>IFR flight</legend>
+            <label class="row"><input type="checkbox" value="iceiling"><span>Ceiling under 1,000 ft AGL</span><b>+2</b><small data-reason="iceiling"></small></label>
+            <label class="row"><input type="checkbox" value="ivisibility"><span>Visibility under 3 SM</span><b>+2</b><small data-reason="ivisibility"></small></label>
+            <label class="row"><input type="checkbox" value="ireport"><span>No weather reporting at the destination</span><b>+4</b><small data-reason="ireport"></small></label>
+          </fieldset>
+          <fieldset data-plan="ifr" hidden>
+            <legend>Best available approach</legend>
+            <label class="row"><input type="radio" name="approach" value="precision"><span>Precision approach</span><b>−2</b></label>
+            <label class="row"><input type="radio" name="approach" value="nonprecision"><span>Non-precision approach</span><b>+3</b></label>
+            <label class="row"><input type="radio" name="approach" value="none"><span>No instrument approach</span><b>+4</b></label>
+            <label class="row"><input type="radio" name="approach" value="circling"><span>Circling approach</span><b>+7</b></label>
+          </fieldset>
+          <fieldset>
+            <legend>The FAA points do not cover these</legend>
+            <label class="row" data-plan="vfr"><input type="checkbox" value="imc"><span>VFR with a ceiling under 1,000 ft or visibility under 3 SM</span><small data-reason="imc"></small></label>
+            <label class="row"><input type="checkbox" value="storms"><span>Thunderstorms near the route</span><small data-reason="storms"></small></label>
+            <label class="row"><input type="checkbox" value="ice"><span>Icing forecast, no approved ice protection</span><small data-reason="ice"></small></label>
+            <label class="row"><input type="checkbox" value="fuel"><span>Fuel and reserve not worked out</span><small data-reason="fuel"></small></label>
+            <label class="row"><input type="checkbox" value="balance"><span>Weight and balance or runway performance not checked</span><small data-reason="balance"></small></label>
+            <label class="row"><input type="checkbox" value="maintenance"><span>Open maintenance item</span><small data-reason="maintenance"></small></label>
+            <label class="row"><input type="checkbox" value="unfit"><span>Illness, medication or alcohol</span><small data-reason="unfit"></small></label>
+            <label class="row"><input type="checkbox" value="pressure"><span>Someone is waiting, or you must be back today</span><small data-reason="pressure"></small></label>
+          </fieldset>
+            </div>
+          </div>
+          <div class="answer" id="answer" tabindex="-1">
+            <h2>Your flight risk score</h2>
+            <div class="verdict" id="verdict" role="status"><p class="total"><b>16</b> <span class="band is-moderate">Moderate risk</span></p><p class="advice">Bring down the items with the most points. If it stays moderate, talk the flight through with an instructor or a FAASTeam Representative.</p></div>
+            <div class="scale" id="scale" aria-hidden="true"><i style="left:53.3%"></i><span class="is-low" style="flex-grow:15">under 15</span><span class="is-moderate" style="flex-grow:5">15–20</span><span class="is-high" style="flex-grow:10">over 20</span></div>
+            <div class="fixes" id="fixes"><h3>Fix first</h3><ol><li><p><b>Leave in daylight</b> <span>16 → 11, low risk</span></p><p class="why">Twilight or night +5</p><input type="text" maxlength="160" data-note="night" value="" placeholder="Your mitigation" aria-label="Your mitigation: Twilight or night" autocomplete="off"></li><li><p><b>Use airports with an open tower</b> <span>16 → 11, low risk</span></p><p class="why">Non-towered airport, or tower closed at departure or arrival +5</p><input type="text" maxlength="160" data-note="untowered" value="" placeholder="Your mitigation" aria-label="Your mitigation: Non-towered airport, or tower closed at departure or arrival" autocomplete="off"></li><li><p><b>Fly on a day off</b> <span>16 → 12, low risk</span></p><p class="why">Flight will occur after work +4</p><input type="text" maxlength="160" data-note="work" value="" placeholder="Your mitigation" aria-label="Your mitigation: Flight will occur after work" autocomplete="off"></li><li><p><b>Wait for a ceiling of 3,000 ft or more</b> <span>16 → 14, low risk</span></p><p class="why">Ceiling under 3,000 ft AGL +2</p><input type="text" maxlength="160" data-note="vceiling" value="" placeholder="Your mitigation" aria-label="Your mitigation: Ceiling under 3,000 ft AGL" autocomplete="off"></li></ol><h3>Points you can still take off</h3><ul><li><p><b>File and activate a VFR flight plan</b> <span>16 → 14, low risk</span></p></li><li><p><b>Use ATC flight following</b> <span>16 → 13, low risk</span></p></li></ul></div>
+          </div>
+        </div>
+        <div class="keep">
+          <h2>Keep the sheet</h2>
+          <div><label for="pilot">Pilot</label><input id="pilot" type="text" maxlength="60" autocomplete="off"></div>
+          <div><label for="aircraft">Aircraft</label><input id="aircraft" type="text" maxlength="60" autocomplete="off" spellcheck="false"></div>
+          <div><label for="date">Date</label><input id="date" type="date"></div>
+          <div class="actions">
+            <button class="btn btn-sign" id="print" type="button">Print or save PDF</button>
+            <button class="btn btn-ghost" id="print-blank" type="button">Print blank form</button>
+            <button class="btn btn-ghost" id="copy" type="button">Copy link</button>
+            <button class="btn btn-ghost" id="clear" type="button">Clear answers</button>
+            <input id="link" type="text" readonly hidden aria-label="Link to these answers">
+          </div>
+        </div>
+        <noscript><p class="problem">The score needs JavaScript. The points and ranges below work without it.</p></noscript>
+      </div>
+
+      <div class="prose">
+        <section class="in-app">
+          <div>
+            <h2>The weather behind the score, on your iPhone</h2>
+            <p>Aviation Weather decodes the METAR and TAF for your departure and destination, checks the runway wind against your own limits, and counts your 14 CFR 61.57 recency in the logbook. All of that is free.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/runway.webp" alt="Runway wind in the Aviation Weather app: headwind and crosswind on runway 03 within a 20 knot limit" width="330" height="717" loading="lazy"></div>
+        </section>
+
+        <section>
+          <h2>FAA flight risk assessment points and score ranges</h2>
+          <p>Add up the points of every line that applies. They come from the <a href="https://www.faasafety.gov/gslac/alc/libview_normal.aspx?id=103987">FAA Safety Team's FAAST FRAT</a> of 23 June 2015.</p>
+          <div class="scroll">
+            <table class="codes points">
+              <thead><tr><th scope="col">Applies to the flight</th><th scope="col">Points</th></tr></thead>
+              <tbody>
+                <tr><th colspan="2" scope="rowgroup">Pilot</th></tr>
+                <tr><td>Less than 50 hours in this aircraft or avionics type</td><td>+5</td></tr>
+                <tr><td>Less than 15 hours in the last 90 days</td><td>+3</td></tr>
+                <tr><td>Flight will occur after work</td><td>+4</td></tr>
+                <tr><td>Less than 8 hours of sleep before the flight</td><td>+5</td></tr>
+                <tr><td>Dual instruction in the last 90 days</td><td>−1</td></tr>
+                <tr><td>WINGS phase completed in the last 6 months</td><td>−3</td></tr>
+                <tr><td>Instrument rating, current and proficient</td><td>−3</td></tr>
+              </tbody>
+              <tbody>
+                <tr><th colspan="2" scope="rowgroup">Flight conditions</th></tr>
+                <tr><td>Twilight or night</td><td>+5</td></tr>
+                <tr><td>Surface wind over 15 kt</td><td>+4</td></tr>
+                <tr><td>Crosswind over 7 kt</td><td>+4</td></tr>
+                <tr><td>Mountainous terrain</td><td>+4</td></tr>
+              </tbody>
+              <tbody>
+                <tr><th colspan="2" scope="rowgroup">Airport</th></tr>
+                <tr><td>Non-towered airport, or tower closed at departure or arrival</td><td>+5</td></tr>
+                <tr><td>Runway shorter than 3,000 ft</td><td>+3</td></tr>
+                <tr><td>Wet or soft field runway</td><td>+3</td></tr>
+                <tr><td>Obstacles on approach or departure</td><td>+3</td></tr>
+              </tbody>
+              <tbody>
+                <tr><th colspan="2" scope="rowgroup">VFR flight</th></tr>
+                <tr><td>Ceiling under 3,000 ft AGL</td><td>+2</td></tr>
+                <tr><td>Visibility under 5 SM</td><td>+2</td></tr>
+                <tr><td>No weather reporting at the destination</td><td>+4</td></tr>
+                <tr><td>Flight plan filed and activated</td><td>−2</td></tr>
+                <tr><td>ATC flight following used</td><td>−3</td></tr>
+              </tbody>
+              <tbody>
+                <tr><th colspan="2" scope="rowgroup">IFR flight</th></tr>
+                <tr><td>Ceiling under 1,000 ft AGL</td><td>+2</td></tr>
+                <tr><td>Visibility under 3 SM</td><td>+2</td></tr>
+                <tr><td>No weather reporting at the destination</td><td>+4</td></tr>
+              </tbody>
+              <tbody>
+                <tr><th colspan="2" scope="rowgroup">Best available approach, IFR</th></tr>
+                <tr><td>Precision approach</td><td>−2</td></tr>
+                <tr><td>Non-precision approach</td><td>+3</td></tr>
+                <tr><td>No instrument approach</td><td>+4</td></tr>
+                <tr><td>Circling approach</td><td>+7</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="scroll">
+            <table class="codes ranges"><thead><tr><th scope="col">Flight</th><th scope="col">Low</th><th scope="col">Moderate</th><th scope="col">High</th></tr></thead><tbody><tr><th scope="row">VFR, under 100 hours in type</th><td>5 to 15</td><td>15 to 20</td><td>over 20</td></tr><tr><th scope="row">VFR, over 100 hours in type</th><td>15 to 20</td><td>20 to 25</td><td>over 25</td></tr><tr><th scope="row">IFR, under 100 hours in type</th><td>20 to 25</td><td>25 to 30</td><td>over 30</td></tr><tr><th scope="row">IFR, over 100 hours in type</th><td>25 to 30</td><td>30 to 35</td><td>over 35</td></tr></tbody></table>
+          </div>
+          <p>The FAA's ranges share their end numbers. In the first row 15 counts as moderate here, and so does 20, because high starts above it. A total under the low range counts as low.</p>
+        </section>
+      </div>
+    </div>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <h2 id="faq-title">FRAT questions</h2>
+        <div class="faq-list">
+          <details>
+            <summary>What is a good FRAT score?</summary>
+            <p>One well inside the low range. For VFR with under 100 hours in type that is below 15; 15 to 20 is moderate and over 20 is high. With more hours in type, or under IFR, the ranges start higher. The score shows you which items to bring down and when to ask someone else to look at the plan.</p>
+          </details>
+          <details>
+            <summary>Why use a FRAT for every flight?</summary>
+            <p>In your head you weigh risks one at a time and miss what they add up to. Wanting to go also bends the answer. The <a href="https://www.faa.gov/general/flight-risk-assessment-tool-frat-faa-safety-team">FAA Safety Team</a> advises writing it down: you see all the risks together, away from the pressure of departure, and you have a record of what you did about each one.</p>
+          </details>
+          <details>
+            <summary>Can a low score still be a no-go?</summary>
+            <p>Yes. The FAA says the tool is not made to take the go or no-go decision for you. One item can stop a flight whatever the total: ice without approved protection, an open maintenance item, a pilot who is ill. Get an official weather briefing too. The pilot in command decides.</p>
+          </details>
+          <details>
+            <summary>Is this the official FAA form?</summary>
+            <p>No. The points and ranges are the same as in the FAA Safety Team's spreadsheet, but the FAA has not reviewed or approved this page.</p>
+          </details>
+          <details>
+            <summary>Is a flight risk assessment required by law?</summary>
+            <p>For helicopter air ambulance operators, yes: <a href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-G/part-135/subpart-L/section-135.617">14 CFR 135.617</a> requires a preflight risk analysis on the operator's own worksheet, under FAA-approved procedures. This page does not replace that worksheet. If you fly for an operator, use the form in its manual.</p>
+          </details>
+          <details>
+            <summary>Does it work for IFR?</summary>
+            <p>Yes. Pick IFR and the ceiling and visibility lines change to 1,000 ft and 3 SM, the best available approach joins the score, and the ranges move up to the FAA's IFR ones.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="wrap">
+        <h2 id="related-title">More free tools</h2>
+        <div class="tool-cards">
+          <a class="tool-card" href="/tools/crosswind-calculator.html"><b>Crosswind calculator</b> Crosswind and headwind on every runway of an airport, with gusts and your own limit.</a>
+          <a class="tool-card" href="/tools/density-altitude-calculator.html"><b>Density altitude calculator</b> Density altitude from elevation, altimeter and temperature, or the last METAR.</a>
+          <a class="tool-card" href="/tools/weight-and-balance.html"><b>Weight and balance calculator</b> Zero fuel, takeoff and landing weight and CG against the envelope.</a>
+          <a class="tool-card" href="/pages/pilot-logbook.html"><b>Pilot logbook</b> Your hours and 61.57 recency counts, with a CSV to download.</a>
+        </div>
+        <a class="btn btn-ghost" href="/tools/">All free tools</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+  <div id="sheet"></div>
+</body>
+</html>
