@@ -1,0 +1,23 @@
+/* App table and envelope chart on /blog/weight-and-balance-app.html, on top of home.css and article.css. */
+.wba-table { min-width: 700px; }
+.article .wba-table { font-size: 16px; }
+.wba-table th small { font-weight: 400; }
+
+.wba-chart { margin: 28px 0 0; }
+.wba-chart figcaption { margin-top: 12px; font-size: 16px; line-height: 1.45; color: var(--muted); }
+.wba-chart figcaption a { color: var(--sign); }
+.wb-chart { display: block; width: 100%; height: auto; background: var(--night); border: 1px solid var(--line); border-radius: 14px; }
+.wb-chart .grid { stroke: var(--line); }
+.wb-chart :is(.tick, .axis) { font: 400 15px var(--display); fill: var(--muted); }
+.wb-chart .env { fill: rgba(29, 111, 192, 0.28); }
+.wb-chart .edge { fill: none; stroke: #4a90d9; stroke-width: 2; }
+.wb-chart .limit { stroke: var(--muted); stroke-dasharray: 6 5; }
+.wb-chart .burn { fill: none; stroke: var(--text); stroke-width: 1.5; }
+.wb-chart .pt circle { fill: var(--vfr); stroke: var(--night); stroke-width: 2; }
+.wb-chart .pt text { font: 600 16px var(--display); fill: var(--text); }
+.wb-chart .pt.out circle { fill: var(--sign); }
+
+@media (max-width: 700px) {
+  .wb-chart .tick { font-size: 18px; }
+  .wb-chart .pt text { font-size: 20px; }
+}
