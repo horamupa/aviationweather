@@ -68,16 +68,17 @@ export const loadAirports = () => airports ??= fetch("/data/airports.json", { si
 
 /// Wires a text input that has a `.matches` box beside it: search as you type, arrows, Enter and Escape.
 /// `onPick` gets the airport, `onClear` runs when the text changes, `next` gets the focus after a choice. Returns a function that picks an airport from code.
-export function airportField(input, { onPick, onClear, next }) {
+/// `load` and `search` replace the airport list, as the AWOS and ASOS phone numbers page does with its stations.
+export function airportField(input, { onPick, onClear, next, load = loadAirports, search = searchAirports }) {
   const matches = input.parentElement.querySelector(".matches"), say = text => matches.replaceChildren(html("p", "", text));
   const pick = airport => { input.value = airportLabel(airport); matches.replaceChildren(); onPick(airport); };
-  input.onfocus = () => { input.select(); loadAirports().catch(() => {}); };
+  input.onfocus = () => { input.select(); load().catch(() => {}); };
   input.oninput = async () => {
     const text = input.value;
     onClear();
-    const list = await loadAirports().catch(() => null);
+    const list = await load().catch(() => null);
     if (text !== input.value) return;
-    const found = searchAirports(list ?? [], text);
+    const found = search(list ?? [], text);
     if (text.trim() && !found.length) return say(list ? "No airport found. Try its code, name or city." : "The airport list did not load. Try again.");
     matches.replaceChildren(...found.map(airport => {
       const button = html("button", "", shortCode(airport), html("span", "", [airport.name, airport.city].filter(Boolean).join(", ")));
