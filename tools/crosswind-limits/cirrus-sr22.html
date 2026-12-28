@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cirrus SR22 Crosswind Limit: 21 Knots Demonstrated</title>
+  <meta name="description" content="The Cirrus SR22 crosswind limit is 21 knots demonstrated for the G6 and the SR22T, and it is not limiting. Check your runway and wind against the figure.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/crosswind-limits/cirrus-sr22.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cirrus SR22 crosswind limit">
+  <meta property="og:description" content="The Cirrus SR22 crosswind limit is 21 knots demonstrated for the G6 and the SR22T, and it is not limiting. Check your runway and wind against the figure.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/crosswind-limits/cirrus-sr22.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/crosswind-limits.css">
+  <link rel="modulepreload" href="/tools/crosswind-limits-data.js">
+  <link rel="modulepreload" href="/tools/runway-wind.js">
+  <script type="module" src="/tools/crosswind-limits.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" class="xl">
+    <div class="tool-head">
+      <div class="wrap">
+        <h1>Cirrus SR22 crosswind limit</h1>
+        <div class="xl-top"><p><b>21 kt</b>demonstrated for takeoff and landing, SR22 G6 and SR22T G6. Not considered limiting</p></div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="tool xw" id="xw" data-type="cirrus-sr22">
+        <div>
+          <h2>Check today's wind</h2>
+          <form class="xw-form" id="xw-form" autocomplete="off" onsubmit="return false">
+            <div><label for="xw-type">Aircraft</label><select id="xw-type"><option value="cessna-172">Cessna 172</option><option value="cessna-150">Cessna 150</option><option value="cessna-152">Cessna 152</option><option value="cessna-182">Cessna 182</option><option value="diamond-da40">Diamond DA40</option><option value="cirrus-sr22" selected>Cirrus SR22</option><option value="boeing-737">Boeing 737</option><option value="boeing-747">Boeing 747</option><option value="boeing-777">Boeing 777</option><option value="boeing-787">Boeing 787</option><option value="airbus-a320">Airbus A320</option><option value="airbus-a380">Airbus A380</option></select></div>
+            <div><label for="xw-version">Version</label><select id="xw-version"><option value="sr22-g6" selected>SR22 G6</option><option value="sr22t-g6">SR22T G6</option></select></div>
+            <a class="xw-page" id="xw-page" href="/tools/crosswind-limits/cirrus-sr22.html" hidden>All figures</a>
+            <fieldset class="xw-phase xw-wide" aria-label="Phase">
+              <label><input type="radio" name="xw-phase" value="takeoff">Takeoff</label>
+              <label><input type="radio" name="xw-phase" value="landing" checked>Landing</label>
+            </fieldset>
+            <div class="xw-wide" hidden><label for="xw-flaps">Flaps</label><select id="xw-flaps"></select></div>
+            <div class="xw-wide" hidden><label for="xw-surface">Runway surface</label><select id="xw-surface"></select></div>
+            <div><label for="xw-runway">Runway or heading</label><input id="xw-runway" type="text" value="16" maxlength="4" autocapitalize="characters" spellcheck="false" aria-describedby="xw-problem"></div>
+            <div><label for="xw-wind">Wind</label><input id="xw-wind" type="text" value="210/22G28" maxlength="24" autocapitalize="characters" spellcheck="false" placeholder="310/18G25" aria-describedby="xw-problem xw-hint"></div>
+            <p class="xw-hint"><span id="xw-example">Example wind. </span><span id="xw-hint">Tower or ATIS wind: magnetic, like the runway number. For a METAR, pick the airport.</span></p>
+            <p class="problem xw-wide" id="xw-problem" role="status"></p>
+            <div class="xw-find"><label for="xw-airport">Airport, last METAR</label><input id="xw-airport" type="text" placeholder="KAPA or Denver" autocapitalize="characters" spellcheck="false"><div class="matches" aria-live="polite"></div></div>
+            <div><label for="xw-limit">My own limit, kt</label><input id="xw-limit" type="number" inputmode="decimal" min="0" max="60" step="any" placeholder="e.g. 12"></div>
+            <div class="xw-field" id="xw-field" hidden><p id="xw-source" role="status"></p><p class="source-text" id="xw-metar"></p><div class="xw-ends" id="xw-ends" role="group" aria-label="Runways, most headwind first"></div></div>
+          </form>
+        </div>
+        <div>
+          <div class="xw-pair">
+            <div><p class="name" id="xw-name">Published figure</p><p class="big" id="xw-figure">21 kt</p><p id="xw-status">demonstrated</p></div>
+            <div id="xw-result" style="display:contents"><div><p class="name">Your crosswind</p><p class="big" id="xw-cross">16.9 G 21.5 kt</p><p id="xw-side">from the right. Headwind 14.1 kt.</p></div>
+              <div class="xw-wide">
+                <div id="xw-scale"><svg class="xw-scale" viewBox="0 0 360 96" role="img" aria-label="Crosswind 16.9, 21.5 in gusts knots. 21 kt demonstrated."><path class="xw-axis" d="M14 40H346"/><path class="xw-tick" d="M14.0 40v8"/><text class="xw-num" x="14.0" y="62" text-anchor="middle">0</text><path class="xw-tick" d="M69.3 40v8"/><text class="xw-num" x="69.3" y="62" text-anchor="middle">10</text><path class="xw-tick" d="M124.7 40v8"/><path class="xw-tick" d="M180.0 40v8"/><text class="xw-num" x="180.0" y="62" text-anchor="middle">30</text><path class="xw-tick" d="M235.3 40v8"/><text class="xw-num" x="235.3" y="62" text-anchor="middle">40</text><path class="xw-tick" d="M290.7 40v8"/><text class="xw-num" x="290.7" y="62" text-anchor="middle">50</text><path class="xw-tick" d="M346.0 40v8"/><text class="xw-num" x="346.0" y="62" text-anchor="middle">60</text><path class="xw-main" d="M130.2 26V72"/><text class="xw-main" x="130.2" y="86" text-anchor="middle">21 kt demonstrated</text><path class="xw-steady" d="M14 34H107.5"/><path class="xw-gust" d="M107.5 34H133.0"/><text class="xw-wind" x="133.0" y="18" text-anchor="middle">16.9 G 21.5 kt across</text></svg></div>
+                <p class="xw-lines warning" id="xw-lines" aria-live="polite">21.5 kt in the gusts: 0.5 kt above the 21 kt demonstrated.</p>
+                <p class="xw-note" id="xw-note"></p>
+                <button class="btn btn-ghost" id="xw-copy" type="button">Copy result</button>
+              </div>
+            </div>
+          </div>
+          <noscript><p>The check needs JavaScript. The figures below work without it.</p></noscript>
+        </div>
+        <p class="xw-safe">The handbook of your aircraft comes first, and your own limit is usually lower. A figure for a dry runway does not hold on a wet or contaminated one.</p>
+      </div>
+
+      <div class="prose">
+        <section class="in-app">
+          <div>
+            <h2>Your own crosswind limits, checked in the app</h2>
+            <p>Aviation Weather for iPhone shows headwind and crosswind with gusts on the runway you pick and checks them against the takeoff and landing limits you set. Magnetic variation is applied for you, and it is free.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/runway.webp" alt="Runway wind in the Aviation Weather app: headwind and crosswind on runway 03 within a 20 knot limit" width="330" height="717" loading="lazy"></div>
+        </section>
+        <section>
+          <h2>SR22 crosswind figures by version</h2>
+          <div class="scroll"><table class="codes"><thead><tr><th scope="col">Version</th><th scope="col">Takeoff, kt</th><th scope="col">Landing, kt</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">SR22 G6</th><td class="kt">21</td><td class="kt">21</td><td>demonstrated</td></tr><tr><th scope="row">SR22T G6</th><td class="kt">21</td><td class="kt">21</td><td>demonstrated</td></tr></tbody></table></div>
+          <p>The G6 figure is in handbook 13772-006 for serials 4435 and on, also quoted in <a href="https://rotatepilot.com/guides/cirrus-sr22-guide">Rotate's guide to the SR22</a>. The SR22T figure is <a href="https://www.boldmethod.com/learn-to-fly/maneuvers/how-maximum-demonstrated-crosswind-is-calculated-ga-aircraft/">listed by Boldmethod</a> for a dry runway. For an earlier SR22 take the figure from your own handbook.</p>
+        </section>
+        <section>
+          <h2>Is 21 knots a limit?</h2>
+          <p>No. The handbook says that demonstrated crosswind “is not considered to be limiting”. In the section on crosswind landings it goes further:</p>
+          <blockquote>The maximum allowable crosswind velocity is dependent upon pilot capability as well as aircraft limitations. Operation in direct crosswinds of 21 knots has been demonstrated.</blockquote>
+          <p>Flying schools, clubs and insurers often do treat the number as a limit. Ask before you rent.</p>
+        </section>
+        <section>
+          <h2>How much wind that is</h2>
+          <p>The strongest wind that stays within the figure, by its angle to the runway, rounded down to a whole knot. Use the gust, not the steady wind.</p>
+          <div class="scroll"><table class="codes"><thead><tr><th scope="col">Figure</th><th scope="col">30° off</th><th scope="col">45° off</th><th scope="col">60° off</th><th scope="col">90° off</th></tr></thead><tbody><tr><th scope="row">21 kt</th><td class="kt">42 kt</td><td class="kt">29 kt</td><td class="kt">24 kt</td><td class="kt">21 kt</td></tr></tbody></table></div>
+          <p>Half of the wind is across at 30° and seven tenths at 45°. From 60° on, count all of it.</p>
+        </section>
+        <section>
+          <h2>What the Cirrus figure covers</h2>
+          <p>Cirrus words it a little wider than Cessna: adequate control during taxi, takeoff and landing. That matters on the ramp, where a gust from the side acts on the airplane while the rudder has little air over it.</p>
+          <p>The 21 kt sits between the <a href="/tools/crosswind-limits/diamond-da40.html">DA40 XLT at 20 kt and the DA40 NG at 25 kt</a>. A <a href="/tools/crosswind-limits/cessna-182.html">Cessna 182T</a> was demonstrated to 15 kt.</p>
+        </section>
+        <section>
+          <h2>More crosswind limits</h2>
+          <p class="xl-links"><a href="/tools/crosswind-limits/diamond-da40.html">Diamond DA40 crosswind limit</a><a href="/tools/crosswind-limits/cessna-182.html">Cessna 182 crosswind limit</a><a href="/tools/crosswind-limits/cessna-172.html">Cessna 172 crosswind limit</a><a href="/tools/crosswind-limits.html">Crosswind limits for 79 aircraft versions</a><a href="/tools/crosswind-calculator.html">Crosswind calculator</a><a href="/tools/weight-and-balance/cirrus-sr22.html">Cirrus SR22 and SR22T weight and balance</a></p>
+        </section>
+        <section class="xl-end">
+          <h2>METAR, runway wind and your limits on one screen</h2>
+          <p>Aviation Weather is a free weather app for pilots on iPhone, with decoded METAR and TAF for both ends of the flight.</p>
+          <a class="btn btn-sign" href="/">See Aviation Weather</a>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

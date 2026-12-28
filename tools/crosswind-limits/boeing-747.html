@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boeing 747 Crosswind Limit: 30 Knots Demonstrated</title>
+  <meta name="description" content="The Boeing 747 crosswind limit is 30 knots demonstrated for the 747-400, with a 36 knot dry landing guideline. See every version, wet, slush and ice figures.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/crosswind-limits/boeing-747.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Boeing 747 crosswind limit">
+  <meta property="og:description" content="The Boeing 747 crosswind limit is 30 knots demonstrated for the 747-400, with a 36 knot dry landing guideline. See every version, wet, slush and ice figures.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/crosswind-limits/boeing-747.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/crosswind-limits.css">
+  <link rel="modulepreload" href="/tools/crosswind-limits-data.js">
+  <link rel="modulepreload" href="/tools/runway-wind.js">
+  <script type="module" src="/tools/crosswind-limits.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" class="xl">
+    <div class="tool-head">
+      <div class="wrap">
+        <h1>Boeing 747 crosswind limit</h1>
+        <div class="xl-top"><p><b>30 kt</b>demonstrated, 747-400</p><p><b>36 kt</b>Boeing's landing guideline for a dry runway</p></div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="tool xw" id="xw" data-type="boeing-747">
+        <div>
+          <h2>Check today's wind</h2>
+          <form class="xw-form" id="xw-form" autocomplete="off" onsubmit="return false">
+            <div><label for="xw-type">Aircraft</label><select id="xw-type"><option value="cessna-172">Cessna 172</option><option value="cessna-150">Cessna 150</option><option value="cessna-152">Cessna 152</option><option value="cessna-182">Cessna 182</option><option value="diamond-da40">Diamond DA40</option><option value="cirrus-sr22">Cirrus SR22</option><option value="boeing-737">Boeing 737</option><option value="boeing-747" selected>Boeing 747</option><option value="boeing-777">Boeing 777</option><option value="boeing-787">Boeing 787</option><option value="airbus-a320">Airbus A320</option><option value="airbus-a380">Airbus A380</option></select></div>
+            <div><label for="xw-version">Version</label><select id="xw-version"><option value="boeing-747-100-200">747-100/200</option><option value="boeing-747sp">747SP</option><option value="boeing-747-400" selected>747-400</option></select></div>
+            <a class="xw-page" id="xw-page" href="/tools/crosswind-limits/boeing-747.html" hidden>All figures</a>
+            <fieldset class="xw-phase xw-wide" aria-label="Phase">
+              <label><input type="radio" name="xw-phase" value="takeoff">Takeoff</label>
+              <label><input type="radio" name="xw-phase" value="landing" checked>Landing</label>
+            </fieldset>
+            <div class="xw-wide" hidden><label for="xw-flaps">Flaps</label><select id="xw-flaps"></select></div>
+            <div class="xw-wide"><label for="xw-surface">Runway surface</label><select id="xw-surface"><option value="" selected>Demonstrated figure</option><option value="dry">Dry: guideline</option><option value="wet">Wet: guideline</option><option value="water">Standing water or slush: guideline</option><option value="snow">Snow, not melting: guideline</option><option value="ice">Ice, not melting: guideline</option></select></div>
+            <div><label for="xw-runway">Runway or heading</label><input id="xw-runway" type="text" value="24" maxlength="4" autocapitalize="characters" spellcheck="false" aria-describedby="xw-problem"></div>
+            <div><label for="xw-wind">Wind</label><input id="xw-wind" type="text" value="300/34" maxlength="24" autocapitalize="characters" spellcheck="false" placeholder="310/18G25" aria-describedby="xw-problem xw-hint"></div>
+            <p class="xw-hint"><span id="xw-example">Example wind. </span><span id="xw-hint">Tower or ATIS wind: magnetic, like the runway number. For a METAR, pick the airport.</span></p>
+            <p class="problem xw-wide" id="xw-problem" role="status"></p>
+            <div class="xw-find"><label for="xw-airport">Airport, last METAR</label><input id="xw-airport" type="text" placeholder="KAPA or Denver" autocapitalize="characters" spellcheck="false"><div class="matches" aria-live="polite"></div></div>
+            <div><label for="xw-limit">My own limit, kt</label><input id="xw-limit" type="number" inputmode="decimal" min="0" max="60" step="any" placeholder="e.g. 12"></div>
+            <div class="xw-field" id="xw-field" hidden><p id="xw-source" role="status"></p><p class="source-text" id="xw-metar"></p><div class="xw-ends" id="xw-ends" role="group" aria-label="Runways, most headwind first"></div></div>
+          </form>
+        </div>
+        <div>
+          <div class="xw-pair">
+            <div><p class="name" id="xw-name">Published figure</p><p class="big" id="xw-figure">30 kt</p><p id="xw-status">demonstrated</p></div>
+            <div id="xw-result" style="display:contents"><div><p class="name">Your crosswind</p><p class="big" id="xw-cross">29.5 kt</p><p id="xw-side">from the right. Headwind 17.0 kt.</p></div>
+              <div class="xw-wide">
+                <div id="xw-scale"><svg class="xw-scale" viewBox="0 0 360 116" role="img" aria-label="Crosswind 29.5 knots. 30 kt demonstrated, 36 kt guideline, dry."><path class="xw-axis" d="M14 40H346"/><path class="xw-tick" d="M14.0 40v8"/><text class="xw-num" x="14.0" y="62" text-anchor="middle">0</text><path class="xw-tick" d="M69.3 40v8"/><text class="xw-num" x="69.3" y="62" text-anchor="middle">10</text><path class="xw-tick" d="M124.7 40v8"/><text class="xw-num" x="124.7" y="62" text-anchor="middle">20</text><path class="xw-tick" d="M180.0 40v8"/><path class="xw-tick" d="M235.3 40v8"/><text class="xw-num" x="235.3" y="62" text-anchor="middle">40</text><path class="xw-tick" d="M290.7 40v8"/><text class="xw-num" x="290.7" y="62" text-anchor="middle">50</text><path class="xw-tick" d="M346.0 40v8"/><text class="xw-num" x="346.0" y="62" text-anchor="middle">60</text><path class="xw-main" d="M180.0 26V72"/><path class="xw-other" d="M213.2 26V92"/><text class="xw-main" x="180.0" y="86" text-anchor="middle">30 kt demonstrated</text><text class="xw-other" x="213.2" y="106" text-anchor="middle">36 kt guideline, dry</text><path class="xw-steady" d="M14 34H177.2"/><text class="xw-wind" x="177.2" y="18" text-anchor="middle">29.5 kt across</text></svg></div>
+                <p class="xw-lines" id="xw-lines" aria-live="polite">29.5 kt: 0.5 kt below the 30 kt demonstrated, 6.5 kt below the 36 kt Boeing landing guideline for a dry runway.</p>
+                <p class="xw-note" id="xw-note"></p>
+                <button class="btn btn-ghost" id="xw-copy" type="button">Copy result</button>
+              </div>
+            </div>
+          </div>
+          <noscript><p>The check needs JavaScript. The figures below work without it.</p></noscript>
+        </div>
+        <p class="xw-safe">The manual of your aircraft and your airline's limit come first. A figure for a dry runway does not hold on a wet or contaminated one.</p>
+      </div>
+
+      <div class="prose">
+        <section class="in-app">
+          <div>
+            <h2>Your own crosswind limits, checked in the app</h2>
+            <p>Aviation Weather for iPhone shows headwind and crosswind with gusts on the runway you pick and checks them against the takeoff and landing limits you set. Magnetic variation is applied for you, and it is free.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/runway.webp" alt="Runway wind in the Aviation Weather app: headwind and crosswind on runway 03 within a 20 knot limit" width="330" height="717" loading="lazy"></div>
+        </section>
+        <section>
+          <h2>747 crosswind figures by version</h2>
+          <div class="scroll"><table class="codes"><thead><tr><th scope="col">Version</th><th scope="col">Takeoff, kt</th><th scope="col">Landing, kt</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">747-100/200</th><td class="kt">28</td><td class="kt">28</td><td>demonstrated</td></tr><tr><th scope="row">747SP</th><td class="kt">34</td><td class="kt">32</td><td>demonstrated</td></tr><tr><th scope="row">747-400</th><td class="kt">30</td><td class="kt">30</td><td>demonstrated</td></tr></tbody></table></div>
+          <p>From table 2 of the <a href="https://reports.nlr.nl/server/api/core/bitstreams/81ef0555-fb3f-4be3-a3c6-5b5c5f66325c/content">NLR report TP-2001-217</a>, which took the values from the FAA and the manufacturers. The short 747SP has separate figures, and the takeoff figure is the higher one.</p>
+        </section>
+        <section>
+          <h2>747 landing crosswind by runway condition</h2>
+          <dl class="xl-bars"><div class="is-shown"><dt>747-400 demonstrated</dt><dd style="--kt:30">30 kt</dd></div><div><dt>Dry</dt><dd style="--kt:36">36 kt</dd></div><div><dt>Wet</dt><dd style="--kt:32">32 kt</dd></div><div><dt>Standing water or slush</dt><dd style="--kt:20">20 kt</dd></div><div><dt>Snow, not melting</dt><dd style="--kt:25">25 kt</dd></div><div><dt>Ice, not melting</dt><dd style="--kt:15">15 kt</dd></div></dl>
+          <p>Boeing's landing guidelines, as printed in the <a href="https://reports.nlr.nl/server/api/core/bitstreams/81ef0555-fb3f-4be3-a3c6-5b5c5f66325c/content">NLR report TP-2001-217</a> of May 2001. They come from piloted simulation and engineering analysis and are not demonstrated values. An airline can use lower numbers, and your current manual comes first.</p>
+          <p>The 747 has the lowest guidelines of the five Boeing types in that table: 36 kt dry against 40 kt for the 737, 757 and 767 and 45 kt for the 777.</p>
+        </section>
+        <section>
+          <h2>Three airlines, three limits for one 747-400</h2>
+          <div class="scroll"><table class="codes"><thead><tr><th scope="col">Landing</th><th scope="col">Dry</th><th scope="col">Wet</th><th scope="col">Ice, slush, water</th></tr></thead><tbody><tr><th scope="row">Airline A</th><td class="kt">36 kt</td><td class="kt">32 kt</td><td class="kt">15 kt</td></tr><tr><th scope="row">Airline B</th><td class="kt">30 kt</td><td class="kt">25 kt</td><td class="kt">10 kt</td></tr><tr><th scope="row">Airline C</th><td class="kt">30 kt</td><td class="kt">25 kt</td><td class="kt">5 kt</td></tr></tbody></table></div>
+          <p>These limits include gusts and are from figure 6 of the same report. Airline A used Boeing's revised guidelines. The other two stayed at the demonstrated 30 kt on a dry runway and cut deeper on a slippery one.</p>
+        </section>
+        <section>
+          <h2>Is 30 knots a limit?</h2>
+          <p>Not for Boeing. The NLR report explains that because the demonstrated crosswinds of Boeing aircraft are not considered limiting, Boeing can advise operators to go higher. The airline decides, and its number binds the crew.</p>
+        </section>
+        <section>
+          <h2>How much wind that is</h2>
+          <p>The strongest wind that stays within the figure, by its angle to the runway, rounded down to a whole knot. Use the gust, not the steady wind.</p>
+          <div class="scroll"><table class="codes"><thead><tr><th scope="col">Figure</th><th scope="col">30° off</th><th scope="col">45° off</th><th scope="col">60° off</th><th scope="col">90° off</th></tr></thead><tbody><tr><th scope="row">30 kt, demonstrated</th><td class="kt">60 kt</td><td class="kt">42 kt</td><td class="kt">34 kt</td><td class="kt">30 kt</td></tr><tr><th scope="row">36 kt, dry guideline</th><td class="kt">72 kt</td><td class="kt">50 kt</td><td class="kt">41 kt</td><td class="kt">36 kt</td></tr><tr><th scope="row">15 kt, ice</th><td class="kt">30 kt</td><td class="kt">21 kt</td><td class="kt">17 kt</td><td class="kt">15 kt</td></tr></tbody></table></div>
+        </section>
+        <section>
+          <h2>More crosswind limits</h2>
+          <p class="xl-links"><a href="/tools/crosswind-limits/boeing-777.html">Boeing 777 crosswind limit</a><a href="/tools/crosswind-limits/boeing-787.html">Boeing 787 crosswind limit</a><a href="/tools/crosswind-limits/airbus-a380.html">Airbus A380 crosswind limit</a><a href="/tools/crosswind-limits/boeing-737.html">Boeing 737 crosswind limit</a><a href="/tools/crosswind-limits.html">Crosswind limits for 79 aircraft versions</a><a href="/tools/crosswind-calculator.html">Crosswind calculator</a><a href="/blog/rcam.html">Runway condition codes and the RCAM</a></p>
+        </section>
+        <section class="xl-end">
+          <h2>METAR, runway wind and your limits on one screen</h2>
+          <p>Aviation Weather is a free weather app for pilots on iPhone, with decoded METAR and TAF for both ends of the flight.</p>
+          <a class="btn btn-sign" href="/">See Aviation Weather</a>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

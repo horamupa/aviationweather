@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cessna 172 Crosswind Limit: 15 or 20 Knots Demonstrated</title>
+  <meta name="description" content="The Cessna 172 crosswind limit is 15 knots demonstrated with full flaps, 20 with flaps 10° in newer 172S handbooks. Check your runway and wind against it.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/crosswind-limits/cessna-172.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cessna 172 crosswind limit">
+  <meta property="og:description" content="The Cessna 172 crosswind limit is 15 knots demonstrated with full flaps, 20 with flaps 10° in newer 172S handbooks. Check your runway and wind against it.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/crosswind-limits/cessna-172.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/crosswind-limits.css">
+  <link rel="modulepreload" href="/tools/crosswind-limits-data.js">
+  <link rel="modulepreload" href="/tools/runway-wind.js">
+  <script type="module" src="/tools/crosswind-limits.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" class="xl">
+    <div class="tool-head">
+      <div class="wrap">
+        <h1>Cessna 172 crosswind limit</h1>
+        <div class="xl-top"><p><b>15 kt</b>demonstrated, landing with full flaps, and the only figure in older handbooks</p><p><b>20 kt</b>demonstrated in newer 172S handbooks: takeoff with flaps UP or 10°, landing with flaps 10°</p></div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="tool xw" id="xw" data-type="cessna-172">
+        <div>
+          <h2>Check today's wind</h2>
+          <form class="xw-form" id="xw-form" autocomplete="off" onsubmit="return false">
+            <div><label for="xw-type">Aircraft</label><select id="xw-type"><option value="cessna-172" selected>Cessna 172</option><option value="cessna-150">Cessna 150</option><option value="cessna-152">Cessna 152</option><option value="cessna-182">Cessna 182</option><option value="diamond-da40">Diamond DA40</option><option value="cirrus-sr22">Cirrus SR22</option><option value="boeing-737">Boeing 737</option><option value="boeing-747">Boeing 747</option><option value="boeing-777">Boeing 777</option><option value="boeing-787">Boeing 787</option><option value="airbus-a320">Airbus A320</option><option value="airbus-a380">Airbus A380</option></select></div>
+            <div><label for="xw-version">Version</label><select id="xw-version"><option value="172n">172N (1977)</option><option value="172s">172S, earlier</option><option value="172s-2" selected>172S, handbook -02</option></select></div>
+            <a class="xw-page" id="xw-page" href="/tools/crosswind-limits/cessna-172.html" hidden>All figures</a>
+            <fieldset class="xw-phase xw-wide" aria-label="Phase">
+              <label><input type="radio" name="xw-phase" value="takeoff">Takeoff</label>
+              <label><input type="radio" name="xw-phase" value="landing" checked>Landing</label>
+            </fieldset>
+            <div class="xw-wide"><label for="xw-flaps">Flaps</label><select id="xw-flaps"><option value="FULL" selected>FULL</option><option value="10°">10°</option></select></div>
+            <div class="xw-wide" hidden><label for="xw-surface">Runway surface</label><select id="xw-surface"></select></div>
+            <div><label for="xw-runway">Runway or heading</label><input id="xw-runway" type="text" value="27" maxlength="4" autocapitalize="characters" spellcheck="false" aria-describedby="xw-problem"></div>
+            <div><label for="xw-wind">Wind</label><input id="xw-wind" type="text" value="310/18G25" maxlength="24" autocapitalize="characters" spellcheck="false" placeholder="310/18G25" aria-describedby="xw-problem xw-hint"></div>
+            <p class="xw-hint"><span id="xw-example">Example wind. </span><span id="xw-hint">Tower or ATIS wind: magnetic, like the runway number. For a METAR, pick the airport.</span></p>
+            <p class="problem xw-wide" id="xw-problem" role="status"></p>
+            <div class="xw-find"><label for="xw-airport">Airport, last METAR</label><input id="xw-airport" type="text" placeholder="KAPA or Denver" autocapitalize="characters" spellcheck="false"><div class="matches" aria-live="polite"></div></div>
+            <div><label for="xw-limit">My own limit, kt</label><input id="xw-limit" type="number" inputmode="decimal" min="0" max="60" step="any" placeholder="e.g. 12"></div>
+            <div class="xw-field" id="xw-field" hidden><p id="xw-source" role="status"></p><p class="source-text" id="xw-metar"></p><div class="xw-ends" id="xw-ends" role="group" aria-label="Runways, most headwind first"></div></div>
+          </form>
+        </div>
+        <div>
+          <div class="xw-pair">
+            <div><p class="name" id="xw-name">Published figure</p><p class="big" id="xw-figure">15 kt</p><p id="xw-status">demonstrated with full flaps</p></div>
+            <div id="xw-result" style="display:contents"><div><p class="name">Your crosswind</p><p class="big" id="xw-cross">11.6 G 16.1 kt</p><p id="xw-side">from the right. Headwind 13.7 kt.</p></div>
+              <div class="xw-wide">
+                <div id="xw-scale"><svg class="xw-scale" viewBox="0 0 360 116" role="img" aria-label="Crosswind 11.6, 16.1 in gusts knots. 15 kt flaps FULL, 20 kt flaps 10°."><path class="xw-axis" d="M14 40H346"/><path class="xw-tick" d="M14.0 40v8"/><text class="xw-num" x="14.0" y="62" text-anchor="middle">0</text><path class="xw-tick" d="M69.3 40v8"/><text class="xw-num" x="69.3" y="62" text-anchor="middle">10</text><path class="xw-tick" d="M124.7 40v8"/><path class="xw-tick" d="M180.0 40v8"/><text class="xw-num" x="180.0" y="62" text-anchor="middle">30</text><path class="xw-tick" d="M235.3 40v8"/><text class="xw-num" x="235.3" y="62" text-anchor="middle">40</text><path class="xw-tick" d="M290.7 40v8"/><text class="xw-num" x="290.7" y="62" text-anchor="middle">50</text><path class="xw-tick" d="M346.0 40v8"/><text class="xw-num" x="346.0" y="62" text-anchor="middle">60</text><path class="xw-main" d="M97.0 26V72"/><path class="xw-other" d="M124.7 26V92"/><text class="xw-main" x="97.0" y="86" text-anchor="middle">15 kt flaps FULL</text><text class="xw-other" x="124.7" y="106" text-anchor="middle">20 kt flaps 10°</text><path class="xw-steady" d="M14 34H78.2"/><path class="xw-gust" d="M78.2 34H103.1"/><text class="xw-wind" x="103.1" y="18" text-anchor="middle">11.6 G 16.1 kt across</text></svg></div>
+                <p class="xw-lines warning" id="xw-lines" aria-live="polite">16.1 kt in the gusts: 1.1 kt above the 15 kt demonstrated with full flaps, 3.9 kt below the 20 kt demonstrated with flaps 10°.</p>
+                <p class="xw-note" id="xw-note"></p>
+                <button class="btn btn-ghost" id="xw-copy" type="button">Copy result</button>
+              </div>
+            </div>
+          </div>
+          <noscript><p>The check needs JavaScript. The figures below work without it.</p></noscript>
+        </div>
+        <p class="xw-safe">The handbook of your aircraft comes first, and your own limit is usually lower. A figure for a dry runway does not hold on a wet or contaminated one.</p>
+      </div>
+
+      <div class="prose">
+        <section class="in-app">
+          <div>
+            <h2>Your own crosswind limits, checked in the app</h2>
+            <p>Aviation Weather for iPhone shows headwind and crosswind with gusts on the runway you pick and checks them against the takeoff and landing limits you set. Magnetic variation is applied for you, and it is free.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/runway.webp" alt="Runway wind in the Aviation Weather app: headwind and crosswind on runway 03 within a 20 knot limit" width="330" height="717" loading="lazy"></div>
+        </section>
+        <section>
+          <h2>Cessna 172 crosswind figures by version</h2>
+          <div class="scroll"><table class="codes"><thead><tr><th scope="col">Version</th><th scope="col">Takeoff, kt</th><th scope="col">Landing, kt</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">172N (1977)</th><td class="kt">15</td><td class="kt">15</td><td>demonstrated</td></tr><tr><th scope="row">172S, earlier</th><td class="kt">15</td><td class="kt">15</td><td>demonstrated</td></tr><tr><th scope="row">172S, handbook -02</th><td class="kt">20</td><td class="kt">15 <small>flaps FULL</small><br>20 <small>flaps 10°</small></td><td>demonstrated</td></tr></tbody></table></div>
+          <p>The 172N figure is Cessna's own, quoted in <a href="https://data.ntsb.gov/carol-repgen/api/Aviation/ReportMain/GenerateNewestReport/29777/pdf">NTSB report LAX97LA166</a>. The earlier 172S figure is in <a href="https://kerrville.cap.gov/media/cms/C172SP_IM_2005_navIII_B45C89F810DC8.pdf">manual 172SPHAUS-03</a> for the NAV III. The two-figure version is in <a href="https://txwg.cap.gov/media/cms/N769CP_36D3BCCD33047.pdf">handbook 172SPHBUS-02</a>, revision 2 of 18 November 2010.</p>
+        </section>
+        <section>
+          <h2>15 or 20 knots: check your handbook revision</h2>
+          <div class="scroll"><table class="codes"><thead><tr><th scope="col">172SPHBUS-02</th><th scope="col">Takeoff</th><th scope="col">Landing</th></tr></thead><tbody><tr><th scope="row">Flaps UP</th><td class="kt">20 kt</td><td>no figure</td></tr><tr><th scope="row">Flaps 10°</th><td class="kt">20 kt</td><td class="kt">20 kt</td></tr><tr><th scope="row">Flaps FULL</th><td>not a takeoff setting</td><td class="kt">15 kt</td></tr></tbody></table></div>
+          <p>Revision 2 covers the 172S with G1000 and the GFC 700 autopilot: serials 172S10468, 172S10507, 172S10640, 172S10656 and on. The part number is printed at the bottom of every handbook page. If yours ends in -00, or your airplane has an earlier serial, the figure is 15 kt for takeoff and landing.</p>
+          <p>For a crosswind above 15 kt the same handbook prefers a takeoff with flaps UP, if the field length allows it. For landing it asks for the minimum flap setting the field length needs.</p>
+        </section>
+        <section>
+          <h2>Is 15 knots a limit?</h2>
+          <p>No. The handbook calls it a demonstrated value that “is not considered to be limiting”. An older 172 handbook, <a href="https://www.aopa.org/news-and-media/all-news/2019/february/flight-training-magazine/accident-report-bare-minimums">quoted by the NTSB</a>, puts it this way:</p>
+          <blockquote>The maximum allowable crosswind velocity is dependent upon pilot capability rather than aircraft limitations. With average pilot technique, direct crosswinds of 15 knots can be handled with safety.</blockquote>
+          <p>That line was quoted in the report on a 172 that went out of control on runway 26 with wind from 190° at 9 kt, gusting 17: 16 kt across in the gust. Your school, club or insurer can still make 15 kt a hard limit.</p>
+        </section>
+        <section>
+          <h2>Cessna 172 crosswind on a wet or snowy runway</h2>
+          <p>The US pages of the handbook give no figure for a contaminated runway. One supplement in the same manual does. It is <a href="https://kerrville.cap.gov/media/cms/C172SP_IM_2005_navIII_B45C89F810DC8.pdf">supplement 8</a>, FAA approved for 172S airplanes flown in Russia and the CIS, where these are operating limits:</p>
+          <div class="scroll"><table class="codes"><thead><tr><th scope="col">Paved runway</th><th scope="col">Maximum crosswind</th></tr></thead><tbody><tr><th scope="row">Dry, or good braking</th><td class="kt">15 kt</td></tr><tr><th scope="row">Average braking, friction 0.4</th><td class="kt">9 kt</td></tr><tr><th scope="row">Poor braking, friction 0.3</th><td class="kt">5 kt</td></tr><tr><th scope="row">Water or slush under 10 mm</th><td class="kt">5 kt</td></tr><tr><th scope="row">Loose snow under 30 mm</th><td class="kt">5 kt</td></tr></tbody></table></div>
+          <p>They do not bind a US airplane. They do show how fast the margin goes when the tires lose grip.</p>
+        </section>
+        <section>
+          <h2>How windy is too windy for a Cessna 172?</h2>
+          <p>The strongest wind that stays within the figure, by its angle to the runway, rounded down to a whole knot. Use the gust, not the steady wind.</p>
+          <div class="scroll"><table class="codes"><thead><tr><th scope="col">Figure</th><th scope="col">30° off</th><th scope="col">45° off</th><th scope="col">60° off</th><th scope="col">90° off</th></tr></thead><tbody><tr><th scope="row">15 kt</th><td class="kt">30 kt</td><td class="kt">21 kt</td><td class="kt">17 kt</td><td class="kt">15 kt</td></tr><tr><th scope="row">20 kt</th><td class="kt">40 kt</td><td class="kt">28 kt</td><td class="kt">23 kt</td><td class="kt">20 kt</td></tr></tbody></table></div>
+          <p>So a 30 kt wind 30° off the nose is already at the 15 kt figure, and straight across the runway 15 kt is enough. A student or a pilot out of practice should stop well before that.</p>
+        </section>
+        <section>
+          <h2>More crosswind limits</h2>
+          <p class="xl-links"><a href="/tools/crosswind-limits/cessna-152.html">Cessna 152 crosswind limit</a><a href="/tools/crosswind-limits/cessna-182.html">Cessna 182 crosswind limit</a><a href="/tools/crosswind-limits/diamond-da40.html">Diamond DA40 crosswind limit</a><a href="/tools/crosswind-limits.html">Crosswind limits for 79 aircraft versions</a><a href="/tools/crosswind-calculator.html">Crosswind calculator</a><a href="/tools/weight-and-balance/cessna-172s.html">Cessna 172S weight and balance</a></p>
+        </section>
+        <section class="xl-end">
+          <h2>METAR, runway wind and your limits on one screen</h2>
+          <p>Aviation Weather is a free weather app for pilots on iPhone, with decoded METAR and TAF for both ends of the flight.</p>
+          <a class="btn btn-sign" href="/">See Aviation Weather</a>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,111 @@
+/* Crosswind limits hub and type pages, on top of tool.css. Text sits in one centred column. */
+.xl .prose { width: min(46em, 100%); margin-inline: auto; }
+.xl .prose > section { max-width: none; min-width: 0; }
+.xl.is-hub .tool-head .wrap { width: min(46em, 100% - 32px); }
+.xl [hidden] { display: none !important; }
+
+/* The figure on the first screen */
+.xl-top { display: flex; flex-wrap: wrap; gap: 12px 48px; margin-top: 20px; }
+.xl-top p { color: var(--on-sky); font-size: 18px; line-height: 1.35; max-width: 19em; }
+.xl-top b { display: block; color: #fff; font-size: clamp(44px, 6vw, 68px); line-height: 1; letter-spacing: -0.02em; margin-bottom: 6px; white-space: nowrap; }
+.xl .tool-head { padding-top: 36px; }
+
+/* The check */
+.xw { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 48px; align-items: start; }
+.xw h2 { font-size: 24px; }
+.xw-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; align-items: end; margin-top: 16px; }
+.xw-wide { grid-column: 1 / -1; }
+.xw-form select { min-height: 48px; width: 100%; padding: 0 40px 0 14px; appearance: none; font: 400 18px/1.2 var(--display); color: var(--text); text-overflow: ellipsis;
+  background: var(--night) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%239db0c6' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center; border: 1px solid #4a6078; border-radius: 10px; }
+.xw-form [aria-invalid="true"] { border-color: var(--sign); }
+.xw-phase { display: grid; grid-template-columns: 1fr 1fr; margin: 0; padding: 0; border: 1px solid #4a6078; border-radius: 10px; min-width: 0; }
+.tool .xw-phase label { position: relative; display: grid; place-items: center; min-height: 46px; margin: 0; font-size: 17px; font-weight: 600; color: var(--text); cursor: pointer; border-radius: 9px; }
+.tool .xw-phase label:has(:checked) { background: var(--text); color: var(--night); }
+.tool .xw-phase label:has(:focus-visible) { outline: 3px solid var(--sign); outline-offset: 2px; }
+.tool .xw-phase input { position: absolute; inset: 0; opacity: 0; min-height: 0; cursor: pointer; }
+.xw-hint { grid-column: 1 / -1; font-size: 15px; color: var(--muted); }
+#xw-example { color: var(--sign); }
+.xw-find { position: relative; }
+.xw-find .matches { top: calc(100% + 6px); }
+.xw-page { grid-column: 1 / -1; color: var(--sign); font-size: 17px; }
+
+.xw-field { grid-column: 1 / -1; }
+.xw-field p { font-size: 16px; color: var(--muted); }
+.xw-ends { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.xw-ends button { min-width: 64px; min-height: 48px; padding: 4px 10px; font-size: 17px; font-weight: 600; line-height: 1.2; background: var(--night); border: 1px solid #4a6078; border-radius: 8px; }
+.xw-ends small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
+.xw-ends [aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--night); }
+.xw-ends [aria-pressed="true"] small { color: var(--night); }
+
+.xw-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.xw-pair p { font-size: 16px; line-height: 1.35; color: var(--muted); }
+.xw-pair .name { font-size: 17px; font-weight: 600; color: var(--text); }
+.xw-pair .big { margin: 4px 0 6px; font-size: clamp(28px, 3vw, 40px); font-weight: 700; line-height: 1; letter-spacing: -0.02em; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.xw-scale { display: block; width: 100%; height: auto; margin-top: 18px; background: var(--night); border-radius: 14px; }
+.xw-scale text { font: 400 13px var(--display); fill: var(--muted); paint-order: stroke; stroke: var(--night); stroke-width: 5px; stroke-linejoin: round; }
+.xw-scale path { fill: none; }
+.xw-axis, .xw-tick { stroke: #4a6078; stroke-width: 1.5; }
+.xw-steady { stroke: var(--text); stroke-width: 8; }
+.xw-gust { stroke: var(--text); stroke-width: 8; stroke-dasharray: 3 3; }
+.xw-scale text.xw-wind { font-weight: 700; font-size: 15px; fill: var(--text); }
+path.xw-main { stroke: var(--sign); stroke-width: 3; }
+.xw-scale text.xw-main { font-weight: 700; fill: var(--sign); }
+path.xw-other { stroke: #4a90d9; stroke-width: 2; }
+.xw-scale text.xw-other { fill: #8fc0f2; }
+path.xw-own { stroke: var(--vfr); stroke-width: 2; stroke-dasharray: 4 3; }
+.xw-scale text.xw-own { fill: #59cf80; }
+.xw-lines { margin-top: 16px; font-size: 19px; font-weight: 600; line-height: 1.4; }
+.xw-note { margin-top: 8px; font-size: 16px; color: var(--muted); }
+.xw-note:empty { display: none; }
+.xw .btn-ghost { margin-top: 18px; min-height: 48px; background: none; border: 0; }
+.xw-safe { grid-column: 1 / -1; padding-top: 18px; border-top: 1px solid var(--line); font-size: 16px; color: var(--muted); }
+
+/* Tables and bars */
+.xl .codes td, .xl .codes th { font-variant-numeric: tabular-nums; }
+.xl .codes td.kt { font-weight: 600; color: var(--text); white-space: nowrap; }
+.xl .codes td small { font-size: 15px; font-weight: 400; color: var(--muted); }
+.xl blockquote { margin: 18px 0 0; padding: 4px 0 4px 20px; border-left: 3px solid var(--sign); font-size: 20px; line-height: 1.45; }
+.xl-bars { margin: 20px 0 0; display: grid; gap: 10px; }
+.xl-bars div { display: grid; grid-template-columns: 12.5em minmax(0, 1fr); gap: 16px; align-items: center; }
+.xl-bars dt { font-size: 17px; color: #c3d0de; }
+.xl-bars dd { margin: 0; display: flex; align-items: center; gap: 10px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.xl-bars dd::before { content: ""; width: calc(var(--kt) / 60 * 100%); height: 18px; border-radius: 0 4px 4px 0; background: #4a90d9; }
+.xl-bars .is-shown dd::before { background: var(--sign); }
+.xl-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.xl-end .btn { margin-top: 20px; color: var(--ink); }
+
+/* Hub */
+.xl-find { margin-top: 24px; }
+.xl-find label { display: block; font-size: 15px; color: var(--on-sky); margin-bottom: 6px; }
+.xl-find input { width: 100%; min-height: 48px; padding: 0 14px; font: 400 18px/1 var(--display); color: var(--text); background: var(--night); border: 1px solid #4a6078; border-radius: 10px; }
+.xl-find input::placeholder { color: var(--muted); }
+.xl-show { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.xl-show button { min-height: 44px; padding: 0 14px; font: 600 16px/1 var(--display); color: #fff; background: none; border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 10px; cursor: pointer; }
+.xl-show button[aria-pressed="true"] { background: #fff; color: var(--sky-deep); }
+.xl.is-hub .prose { padding-top: 32px; }
+.xl-count { color: var(--muted); font-size: 16px; }
+.prose .xl-count { margin: 0 0 -32px; }
+.xl-table { table-layout: fixed; }
+.xl-table th:nth-child(2), .xl-table th:nth-child(3) { width: 21%; }
+.xl-table th:last-child { width: 21%; }
+
+@media (max-width: 900px) {
+  .xw { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  .xl .tool-head { padding: 28px 0 92px; }
+  .xl.is-hub .tool-head { padding-bottom: 28px; }
+  .xl-top { gap: 12px 28px; }
+  .xl-top p { font-size: 16px; max-width: 10.5em; }
+  .xw-form > div:nth-child(-n+2) { grid-column: 1 / -1; }
+  .xl .codes { font-size: 16px; }
+  .xl .codes th, .xl .codes td { padding-right: 10px; }
+  .xl .codes th:last-child, .xl .codes td:last-child { padding-right: 0; }
+  .xl .codes td:last-child { font-size: 15px; }
+  .xl .codes td.kt small { display: block; font-size: 14px; white-space: normal; }
+  .xl-table th:nth-child(2), .xl-table th:nth-child(3) { width: 18%; }
+  .xl-table th:last-child { width: 26%; }
+  .xl .codes thead th { font-size: 14px; }
+  .xl-bars div { grid-template-columns: 7.5em minmax(0, 1fr); gap: 12px; }
+  .xl-bars dt { font-size: 15px; line-height: 1.3; }
+}

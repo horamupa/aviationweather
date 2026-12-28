@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diamond DA40 Crosswind Limit: 20 or 25 Knots by Version</title>
+  <meta name="description" content="The DA40 crosswind limit is 20 knots demonstrated for the XLT and the DA40 D, and 25 knots for the DA40 NG. Check your runway and wind against it.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/crosswind-limits/diamond-da40.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Diamond DA40 crosswind limit">
+  <meta property="og:description" content="The DA40 crosswind limit is 20 knots demonstrated for the XLT and the DA40 D, and 25 knots for the DA40 NG. Check your runway and wind against it.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/crosswind-limits/diamond-da40.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/crosswind-limits.css">
+  <link rel="modulepreload" href="/tools/crosswind-limits-data.js">
+  <link rel="modulepreload" href="/tools/runway-wind.js">
+  <script type="module" src="/tools/crosswind-limits.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" class="xl">
+    <div class="tool-head">
+      <div class="wrap">
+        <h1>Diamond DA40 crosswind limit</h1>
+        <div class="xl-top"><p><b>20 kt</b>demonstrated, DA40 XLT and DA40 D</p><p><b>25 kt</b>demonstrated, DA40 NG</p></div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="tool xw" id="xw" data-type="diamond-da40">
+        <div>
+          <h2>Check today's wind</h2>
+          <form class="xw-form" id="xw-form" autocomplete="off" onsubmit="return false">
+            <div><label for="xw-type">Aircraft</label><select id="xw-type"><option value="cessna-172">Cessna 172</option><option value="cessna-150">Cessna 150</option><option value="cessna-152">Cessna 152</option><option value="cessna-182">Cessna 182</option><option value="diamond-da40" selected>Diamond DA40</option><option value="cirrus-sr22">Cirrus SR22</option><option value="boeing-737">Boeing 737</option><option value="boeing-747">Boeing 747</option><option value="boeing-777">Boeing 777</option><option value="boeing-787">Boeing 787</option><option value="airbus-a320">Airbus A320</option><option value="airbus-a380">Airbus A380</option></select></div>
+            <div><label for="xw-version">Version</label><select id="xw-version"><option value="da40-xlt" selected>DA40 XLT</option><option value="da40-ng">DA40 NG</option><option value="da40-d">DA40 D</option></select></div>
+            <a class="xw-page" id="xw-page" href="/tools/crosswind-limits/diamond-da40.html" hidden>All figures</a>
+            <fieldset class="xw-phase xw-wide" aria-label="Phase">
+              <label><input type="radio" name="xw-phase" value="takeoff">Takeoff</label>
+              <label><input type="radio" name="xw-phase" value="landing" checked>Landing</label>
+            </fieldset>
+            <div class="xw-wide" hidden><label for="xw-flaps">Flaps</label><select id="xw-flaps"></select></div>
+            <div class="xw-wide" hidden><label for="xw-surface">Runway surface</label><select id="xw-surface"></select></div>
+            <div><label for="xw-runway">Runway or heading</label><input id="xw-runway" type="text" value="24" maxlength="4" autocapitalize="characters" spellcheck="false" aria-describedby="xw-problem"></div>
+            <div><label for="xw-wind">Wind</label><input id="xw-wind" type="text" value="290/20G27" maxlength="24" autocapitalize="characters" spellcheck="false" placeholder="310/18G25" aria-describedby="xw-problem xw-hint"></div>
+            <p class="xw-hint"><span id="xw-example">Example wind. </span><span id="xw-hint">Tower or ATIS wind: magnetic, like the runway number. For a METAR, pick the airport.</span></p>
+            <p class="problem xw-wide" id="xw-problem" role="status"></p>
+            <div class="xw-find"><label for="xw-airport">Airport, last METAR</label><input id="xw-airport" type="text" placeholder="KAPA or Denver" autocapitalize="characters" spellcheck="false"><div class="matches" aria-live="polite"></div></div>
+            <div><label for="xw-limit">My own limit, kt</label><input id="xw-limit" type="number" inputmode="decimal" min="0" max="60" step="any" placeholder="e.g. 12"></div>
+            <div class="xw-field" id="xw-field" hidden><p id="xw-source" role="status"></p><p class="source-text" id="xw-metar"></p><div class="xw-ends" id="xw-ends" role="group" aria-label="Runways, most headwind first"></div></div>
+          </form>
+        </div>
+        <div>
+          <div class="xw-pair">
+            <div><p class="name" id="xw-name">Published figure</p><p class="big" id="xw-figure">20 kt</p><p id="xw-status">demonstrated</p></div>
+            <div id="xw-result" style="display:contents"><div><p class="name">Your crosswind</p><p class="big" id="xw-cross">15.4 G 20.7 kt</p><p id="xw-side">from the right. Headwind 12.8 kt.</p></div>
+              <div class="xw-wide">
+                <div id="xw-scale"><svg class="xw-scale" viewBox="0 0 360 96" role="img" aria-label="Crosswind 15.4, 20.7 in gusts knots. 20 kt demonstrated."><path class="xw-axis" d="M14 40H346"/><path class="xw-tick" d="M14.0 40v8"/><text class="xw-num" x="14.0" y="62" text-anchor="middle">0</text><path class="xw-tick" d="M69.3 40v8"/><text class="xw-num" x="69.3" y="62" text-anchor="middle">10</text><path class="xw-tick" d="M124.7 40v8"/><path class="xw-tick" d="M180.0 40v8"/><text class="xw-num" x="180.0" y="62" text-anchor="middle">30</text><path class="xw-tick" d="M235.3 40v8"/><text class="xw-num" x="235.3" y="62" text-anchor="middle">40</text><path class="xw-tick" d="M290.7 40v8"/><text class="xw-num" x="290.7" y="62" text-anchor="middle">50</text><path class="xw-tick" d="M346.0 40v8"/><text class="xw-num" x="346.0" y="62" text-anchor="middle">60</text><path class="xw-main" d="M124.7 26V72"/><text class="xw-main" x="124.7" y="86" text-anchor="middle">20 kt demonstrated</text><path class="xw-steady" d="M14 34H99.2"/><path class="xw-gust" d="M99.2 34H128.5"/><text class="xw-wind" x="128.5" y="18" text-anchor="middle">15.4 G 20.7 kt across</text></svg></div>
+                <p class="xw-lines warning" id="xw-lines" aria-live="polite">20.7 kt in the gusts: 0.7 kt above the 20 kt demonstrated.</p>
+                <p class="xw-note" id="xw-note"></p>
+                <button class="btn btn-ghost" id="xw-copy" type="button">Copy result</button>
+              </div>
+            </div>
+          </div>
+          <noscript><p>The check needs JavaScript. The figures below work without it.</p></noscript>
+        </div>
+        <p class="xw-safe">The handbook of your aircraft comes first, and your own limit is usually lower. A figure for a dry runway does not hold on a wet or contaminated one.</p>
+      </div>
+
+      <div class="prose">
+        <section class="in-app">
+          <div>
+            <h2>Your own crosswind limits, checked in the app</h2>
+            <p>Aviation Weather for iPhone shows headwind and crosswind with gusts on the runway you pick and checks them against the takeoff and landing limits you set. Magnetic variation is applied for you, and it is free.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/runway.webp" alt="Runway wind in the Aviation Weather app: headwind and crosswind on runway 03 within a 20 knot limit" width="330" height="717" loading="lazy"></div>
+        </section>
+        <section>
+          <h2>DA40 crosswind figures by version</h2>
+          <div class="scroll"><table class="codes"><thead><tr><th scope="col">Version</th><th scope="col">Takeoff, kt</th><th scope="col">Landing, kt</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">DA40 XLT</th><td class="kt">20</td><td class="kt">20</td><td>demonstrated</td></tr><tr><th scope="row">DA40 NG</th><td class="kt">25</td><td class="kt">25</td><td>demonstrated</td></tr><tr><th scope="row">DA40 D</th><td class="kt">20</td><td class="kt">20</td><td>demonstrated</td></tr></tbody></table></div>
+          <p>Diamond lists the XLT and the NG in its <a href="https://www.diamondaircraft.com/en/private-owners/aircraft/da40/tech-specs/">DA40 technical specifications</a>. The DA40 D figure is in the French BEA's <a href="https://bea.aero/en/investigation-reports/notified-events/detail/accident-to-the-diamond-da40-d-registered-f-hpyb-on-18-12-2019-at-brest-bretagne-ad/">report on F-HPYB</a>, and the flight manual 6.01.05-E has the same 20 kt.</p>
+        </section>
+        <section>
+          <h2>DA40 NG and XLT: why 25 against 20</h2>
+          <div class="scroll"><table class="codes"><thead><tr><th scope="col"></th><th scope="col">DA40 NG</th><th scope="col">DA40 XLT</th></tr></thead><tbody><tr><th scope="row">Demonstrated crosswind</th><td class="kt">25 kt</td><td class="kt">20 kt</td></tr><tr><th scope="row">Maximum takeoff mass</th><td>2,888 lb</td><td>2,646 lb</td></tr><tr><th scope="row">Stall, landing configuration</th><td>58 kt CAS</td><td>52 kt IAS</td></tr><tr><th scope="row">Engine</th><td>Austro AE 300, 168 hp</td><td>Lycoming IO-360, 180 hp</td></tr></tbody></table></div>
+          <p>The NG is heavier and stalls faster, so it lands faster. More speed gives the rudder more force and makes the crab angle for the same wind smaller.</p>
+        </section>
+        <section>
+          <h2>Is it a limit?</h2>
+          <p>Not by itself. The BEA writes about the 20 kt of the DA40 D:</p>
+          <blockquote>It does not appear in the “Limitations” section of the flight manual and is therefore not restrictive.</blockquote>
+          <p>The case is a warning all the same. At Brest on 18 December 2019 the controller gave a DA40 D wind 170° at 26 kt, gusting 37, a minute before landing. The BEA counts the 20 kt <a href="https://bea.aero/en/investigation-reports/notified-events/detail/accident-to-the-diamond-da40-d-registered-f-hpyb-on-18-12-2019-at-brest-bretagne-ad/">with gusts included</a>.</p>
+        </section>
+        <section>
+          <h2>How much wind that is</h2>
+          <p>The strongest wind that stays within the figure, by its angle to the runway, rounded down to a whole knot. Use the gust, not the steady wind.</p>
+          <div class="scroll"><table class="codes"><thead><tr><th scope="col">Figure</th><th scope="col">30° off</th><th scope="col">45° off</th><th scope="col">60° off</th><th scope="col">90° off</th></tr></thead><tbody><tr><th scope="row">20 kt, XLT and D</th><td class="kt">40 kt</td><td class="kt">28 kt</td><td class="kt">23 kt</td><td class="kt">20 kt</td></tr><tr><th scope="row">25 kt, NG</th><td class="kt">50 kt</td><td class="kt">35 kt</td><td class="kt">28 kt</td><td class="kt">25 kt</td></tr></tbody></table></div>
+        </section>
+        <section>
+          <h2>More crosswind limits</h2>
+          <p class="xl-links"><a href="/tools/crosswind-limits/cirrus-sr22.html">Cirrus SR22 crosswind limit</a><a href="/tools/crosswind-limits/cessna-172.html">Cessna 172 crosswind limit</a><a href="/tools/crosswind-limits/cessna-182.html">Cessna 182 crosswind limit</a><a href="/tools/crosswind-limits.html">Crosswind limits for 79 aircraft versions</a><a href="/tools/crosswind-calculator.html">Crosswind calculator</a><a href="/tools/weight-and-balance/diamond-da40.html">Diamond DA40 weight and balance</a></p>
+        </section>
+        <section class="xl-end">
+          <h2>METAR, runway wind and your limits on one screen</h2>
+          <p>Aviation Weather is a free weather app for pilots on iPhone, with decoded METAR and TAF for both ends of the flight.</p>
+          <a class="btn btn-sign" href="/">See Aviation Weather</a>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>
