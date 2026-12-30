@@ -1,0 +1,66 @@
+/* Top of descent calculator, on top of home.css, tool.css, ground-speed-calculator.css and aviation-fuel-calculator.css. */
+#tod { scroll-margin-top: 80px; }
+.inputs .choice button { min-height: 48px; }
+.speeds { margin-top: 14px; font-size: 17px; color: var(--muted); }
+.speeds a { color: var(--sign); }
+.tool .text-button { min-height: 32px; padding: 0; font-size: 17px; text-decoration: underline; text-decoration-color: var(--sign); text-underline-offset: 4px; background: none; border: 0; }
+#to-climb { margin-top: 12px; background: none; border: 0; }
+
+.tod-result { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 24px 48px; align-items: start; scroll-margin: 80px 0 16px; }
+.tod-result .name { font-size: 19px; font-weight: 600; }
+.tod-result h2 { font-size: 22px; }
+#answer .big small { font-size: 0.45em; font-weight: 600; letter-spacing: 0; }
+#answer .verdict b { display: inline; font-size: inherit; color: var(--text); }
+#tiles { grid-column: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: stretch; }
+#tiles p:empty { display: none; }
+#profile { grid-area: 1 / 2 / span 2; }
+#profile svg { display: block; width: 100%; height: auto; }
+#profile .under { fill: var(--night); }
+#profile .line { fill: none; stroke: var(--sign); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+#profile .axis { fill: none; stroke: #4a6078; stroke-width: 1.5; stroke-dasharray: 4 5; }
+#profile circle { fill: var(--text); }
+#profile text { font: 600 17px/1 var(--display); fill: var(--text); }
+#ways, #levels, #published { grid-column: 1 / -1; }
+#ways:empty, #levels:empty, #published:empty { display: none; }
+#published { font-size: 17px; color: var(--muted); }
+:is(.ways, .levels) { width: 100%; margin-top: 10px; border-collapse: collapse; font-size: 18px; font-variant-numeric: tabular-nums; }
+:is(.ways, .levels) :is(th, td) { padding: 6px 16px 6px 0; border-top: 1px solid var(--line); text-align: left; white-space: nowrap; }
+:is(.ways, .levels) thead th { border: 0; font-size: 15px; font-weight: 400; color: var(--muted); }
+.levels :is(th, td) { padding-block: 10px; }
+.levels small { color: var(--muted); }
+.ways button { min-width: 104px; min-height: 44px; padding: 0 14px; font-size: 17px; font-weight: 600; background: var(--night); border: 1px solid #4a6078; border-radius: 8px; }
+.ways .on button { background: var(--sign); border-color: var(--sign); color: var(--ink); }
+.ways .on td { font-weight: 600; }
+
+.leg { grid-template-columns: 1fr 1fr 120px 140px 230px auto; }
+.leg.no-tas { grid-template-columns: 1fr 1fr 120px 230px auto; }
+.speeds-table td { font-variant-numeric: tabular-nums; }
+.prose .how.wide { max-width: none; }
+
+@media (max-width: 1000px) {
+  .leg, .leg.no-tas { grid-template-columns: 1fr 1fr; }
+  .tod-result { grid-template-columns: minmax(0, 1fr); }
+  #profile { grid-area: auto; }
+}
+@media (max-width: 700px) {
+  .choices { grid-template-columns: 1fr; }
+  .speeds, .tool .text-button { font-size: 16px; }
+  /* The answer first, over the boxes that change it: the parts of the result stand in the column of the tool. */
+  .choices { order: -2; }
+  #answer .big { font-size: 52px; }
+  #tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; margin-top: 18px; }
+  #tiles > div { display: block; border: 0; }
+  #profile, #ways, #levels, #published { margin-top: 22px; }
+  #profile text { font-size: 23px; }
+  :is(.ways, .levels) { font-size: 16px; }
+  :is(.ways, .levels) :is(th, td) { padding-right: 10px; }
+  /* The line under the boxes names the speeds, so the ground speed and the rate fit the screen. */
+  .levels :is(th, td):nth-child(3) { display: none; }
+  .levels { font-size: 15px; }
+  .levels :is(th, td):not(:last-child) { padding-right: 7px; }
+  .levels :is(th, td):last-child { padding-right: 0; }
+  .levels small { display: block; }
+  :is(.ways, .levels) thead th { white-space: normal; vertical-align: bottom; }
+  .ways button { min-width: 88px; padding: 0 8px; font-size: 16px; }
+  .speeds-table { min-width: 720px; }
+}

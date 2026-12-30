@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Top of Descent Calculator: Distance, Time and Rate</title>
+  <meta name="description" content="Top of descent calculator: where to start down, in how many minutes and at what rate, by angle or fpm, with speeds for 12 aircraft and the forecast wind.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/top-of-descent-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Top of descent calculator">
+  <meta property="og:description" content="Type your altitudes and ground speed, pick one of 12 aircraft, or use two airports and the forecast wind: where to start down, for how long and at what rate.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/top-of-descent-calculator.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/ground-speed-calculator.css">
+  <link rel="stylesheet" href="/tools/aviation-fuel-calculator.css">
+  <link rel="stylesheet" href="/tools/top-of-descent-calculator.css">
+  <link rel="modulepreload" href="/tools/descent.js">
+  <link rel="modulepreload" href="/tools/descent-aircraft.js">
+  <link rel="modulepreload" href="/tools/airspeed.js">
+  <link rel="modulepreload" href="/tools/ground-speed-calculator.js">
+  <link rel="modulepreload" href="/tools/atmosphere.js">
+  <link rel="modulepreload" href="/tools/wind-triangle.js">
+  <link rel="modulepreload" href="/tools/airport-route.js">
+  <link rel="modulepreload" href="/tools/airports.js">
+  <link rel="modulepreload" href="/tools/forecast-tiles.js">
+  <link rel="modulepreload" href="/tools/map-view.js">
+  <link rel="modulepreload" href="/tools/turbulence-forecast-data.js">
+  <script type="module" src="/tools/top-of-descent-calculator.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="tool-head">
+      <div class="wrap">
+        <h1>Top of descent calculator</h1>
+        <p class="lede">Type your altitudes and ground speed, or pick an aircraft.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="tool" id="tod">
+        <div class="choices">
+          <div>
+            <p class="label" id="mode-label">Calculate</p>
+            <div class="choice" id="mode" role="group" aria-labelledby="mode-label">
+              <button type="button" value="tod" aria-pressed="true">Top of descent</button>
+              <button type="button" value="fix" aria-pressed="false">Rate to cross a fix</button>
+              <button type="button" value="climb" aria-pressed="false">Top of climb</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="tod-inputs">
+          <div class="inputs">
+            <div class="box wide">
+              <label for="aircraft">Aircraft</label>
+              <select id="aircraft"><option value="own" selected>Your own numbers</option><option value="A320">Airbus A320</option><option value="A20N">Airbus A320neo</option><option value="B738">Boeing 737-800</option><option value="B38M">Boeing 737 MAX 8</option><option value="B77W">Boeing 777-300ER</option><option value="E190">Embraer E190</option><option value="PC12">Pilatus PC-12</option><option value="BE20">Beechcraft King Air 200</option><option value="C172">Cessna 172</option><option value="C182">Cessna 182</option><option value="SR22">Cirrus SR22</option><option value="P28A">Piper PA-28</option></select>
+            </div>
+            <div class="box">
+              <label for="cruise">Cruise altitude, ft or FL</label>
+              <input id="cruise" type="text" inputmode="text" maxlength="20" value="8,500" autocomplete="off" spellcheck="false" aria-describedby="problem">
+            </div>
+            <div class="box">
+              <label for="target">Target altitude, ft</label>
+              <input id="target" type="text" inputmode="text" maxlength="20" value="1,500" autocomplete="off" spellcheck="false" aria-describedby="problem">
+            </div>
+            <div class="box">
+              <label for="speed">Ground speed, kt</label>
+              <input id="speed" type="text" inputmode="decimal" maxlength="20" value="120" autocomplete="off" spellcheck="false" aria-describedby="problem">
+            </div>
+            <div class="box wide">
+              <p class="label" id="by-label">Descend by</p>
+              <div class="choice" id="by" role="group" aria-labelledby="by-label">
+                <button type="button" value="angle" aria-pressed="true">Angle</button>
+                <button type="button" value="rate" aria-pressed="false">Rate</button>
+              </div>
+            </div>
+            <div class="box">
+              <label for="angle">Path angle, °</label>
+              <input id="angle" type="text" inputmode="decimal" maxlength="20" value="3" autocomplete="off" spellcheck="false" aria-describedby="problem">
+            </div>
+            <div class="box" hidden>
+              <label for="rate">Rate of descent, fpm</label>
+              <input id="rate" type="text" inputmode="decimal" maxlength="20" value="500" autocomplete="off" spellcheck="false" aria-describedby="problem">
+            </div>
+            <div class="box">
+              <label for="level">Level off early, nm</label>
+              <input id="level" type="text" inputmode="decimal" maxlength="20" value="0" autocomplete="off" spellcheck="false" aria-describedby="problem">
+            </div>
+          </div>
+          <p class="speeds" id="speeds" hidden><span id="speeds-text"></span> <button class="text-button" id="own-speed" type="button">Type my ground speed</button></p>
+        </div>
+
+        <div id="fix-inputs" hidden>
+          <div class="inputs">
+            <div class="box">
+              <label for="fix-high">Altitude now, ft or FL</label>
+              <input id="fix-high" type="text" inputmode="text" maxlength="20" value="FL240" autocomplete="off" spellcheck="false" aria-describedby="problem">
+            </div>
+            <div class="box">
+              <label for="fix-low">Altitude at the fix, ft</label>
+              <input id="fix-low" type="text" inputmode="text" maxlength="20" value="11,000" autocomplete="off" spellcheck="false" aria-describedby="problem">
+            </div>
+            <div class="box">
+              <label for="fix-distance">Distance to the fix, nm</label>
+              <input id="fix-distance" type="text" inputmode="decimal" maxlength="20" value="40" autocomplete="off" spellcheck="false" aria-describedby="problem">
+            </div>
+            <div class="box">
+              <label for="fix-speed">Ground speed, kt</label>
+              <input id="fix-speed" type="text" inputmode="decimal" maxlength="20" value="300" autocomplete="off" spellcheck="false" aria-describedby="problem">
+            </div>
+          </div>
+        </div>
+
+        <div id="climb-inputs" hidden>
+          <div class="inputs">
+            <div class="box">
+              <label for="climb-low">Climb from, ft</label>
+              <input id="climb-low" type="text" inputmode="text" maxlength="20" value="1,500" autocomplete="off" spellcheck="false" aria-describedby="problem">
+            </div>
+            <div class="box">
+              <label for="climb-high">Cruise altitude, ft or FL</label>
+              <input id="climb-high" type="text" inputmode="text" maxlength="20" value="8,500" autocomplete="off" spellcheck="false" aria-describedby="problem">
+            </div>
+            <div class="box">
+              <label for="climb-rate">Rate of climb, fpm</label>
+              <input id="climb-rate" type="text" inputmode="decimal" maxlength="20" value="700" autocomplete="off" spellcheck="false" aria-describedby="problem">
+            </div>
+            <div class="box">
+              <label for="climb-speed">Ground speed, kt</label>
+              <input id="climb-speed" type="text" inputmode="decimal" maxlength="20" value="90" autocomplete="off" spellcheck="false" aria-describedby="problem">
+            </div>
+          </div>
+        </div>
+
+        <p class="problem" id="problem" role="status"></p>
+        <button class="btn btn-ghost btn-small" id="to-climb" type="button" hidden>Open Top of climb</button>
+
+        <div class="tod-result" id="result">
+          <div id="answer" aria-live="polite" aria-atomic="true"><p class="name">Start down</p><p class="big">22 nm <small>before</small></p><p class="verdict">to reach 1,500 ft at your target.</p></div>
+          <div class="numbers" id="tiles"><div><p class="name">Time</p><p class="big">11 min</p><p></p></div><div><p class="name">Descend at</p><p class="big">640 fpm</p><p></p></div><div><p class="name">Ground speed</p><p class="big">120 kt</p><p></p></div><div><p class="name">Lose</p><p class="big">7,000 ft</p><p></p></div></div>
+          <div id="profile"><svg viewBox="0 0 560 226" role="img" aria-label="Descent from 8,500 ft to 1,500 ft, starting 22 nm before"><path class="under" d="M20.0 52.0L120.0 52.0L150.0 60.0L210.0 76.0L270.0 92.0L330.0 108.0L390.0 124.0L450.0 140.0L510.0 156.0L540.0 164.0V200H20Z"/><path class="axis" d="M20 200H540M120.0 200V52"/><path class="line" d="M20.0 52.0L120.0 52.0L150.0 60.0L210.0 76.0L270.0 92.0L330.0 108.0L390.0 124.0L450.0 140.0L510.0 156.0L540.0 164.0"/><circle cx="120.0" cy="52" r="7"/><text x="20" y="38" text-anchor="start">8,500 ft</text><text x="134" y="38" text-anchor="start">Start down</text><text x="344" y="100" text-anchor="start">3°</text><text x="540" y="188" text-anchor="end">1,500 ft</text><text x="120" y="221" text-anchor="middle">22 nm</text><text x="540" y="221" text-anchor="end">0</text></svg></div>
+          <div id="levels"></div>
+          <p id="published"></p>
+          <div id="ways"><h2>Other ways down</h2><table class="ways"><thead><tr><th scope="col">Path or rate</th><th scope="col">Start down</th><th scope="col">Time</th><th scope="col">Works out at</th></tr></thead><tbody><tr><th scope="row"><button type="button" data-angle="2.5" aria-pressed="false">2.5°</button></th><td>27 nm</td><td>13 min</td><td>540 fpm</td></tr><tr class="on"><th scope="row"><button type="button" data-angle="3" aria-pressed="true">3°</button></th><td>22 nm</td><td>11 min</td><td>640 fpm</td></tr><tr><th scope="row"><button type="button" data-angle="3.5" aria-pressed="false">3.5°</button></th><td>19 nm</td><td>9 min</td><td>750 fpm</td></tr><tr><th scope="row"><button type="button" data-rate="500" aria-pressed="false">500 fpm</button></th><td>28 nm</td><td>14 min</td><td>2.4°</td></tr><tr><th scope="row"><button type="button" data-rate="1000" aria-pressed="false">1,000 fpm</button></th><td>14 nm</td><td>7 min</td><td>4.7°</td></tr></tbody></table></div>
+        </div>
+
+        <div class="send">
+          <button class="btn btn-ghost btn-small" id="copy" type="button">Copy link</button>
+          <button class="btn btn-ghost btn-small" id="copy-plan" type="button">Copy plan</button>
+          <textarea id="copied" rows="1" readonly hidden aria-label="Text to copy"></textarea>
+        </div>
+        <p class="caution">ATC clearances, terrain and published altitudes come before this result. Take descent speeds and limits from your POH or FCOM.</p>
+
+        <form class="leg" id="leg" autocomplete="off" novalidate aria-labelledby="leg-title">
+          <h2 id="leg-title">Use a real leg with the forecast wind</h2>
+          <div class="place">
+            <label for="leg-from">From</label>
+            <input id="leg-from" type="text" placeholder="KPHL" spellcheck="false" autocapitalize="characters" aria-describedby="leg-note">
+            <div class="matches" aria-live="polite"></div>
+          </div>
+          <div class="place">
+            <label for="leg-to">To</label>
+            <input id="leg-to" type="text" placeholder="KPIT" spellcheck="false" autocapitalize="characters" aria-describedby="leg-note">
+            <div class="matches" aria-live="polite"></div>
+          </div>
+          <div>
+            <label for="leg-altitude">Cruise altitude</label>
+            <input id="leg-altitude" type="text" value="8,500" maxlength="20" spellcheck="false" aria-describedby="leg-note">
+          </div>
+          <div>
+            <label for="leg-tas">True airspeed, kt</label>
+            <input id="leg-tas" type="text" inputmode="decimal" value="120" maxlength="20" spellcheck="false" aria-describedby="leg-note">
+          </div>
+          <div>
+            <label for="leg-time">Forecast time</label>
+            <select id="leg-time"><option value="">Nearest to now</option></select>
+          </div>
+          <button class="btn btn-sign" type="submit">Find the point</button>
+          <p class="leg-note" id="leg-note" role="status"></p>
+        </form>
+        <noscript><p class="problem">The calculator needs JavaScript to change these numbers.</p></noscript>
+      </div>
+
+      <div class="prose">
+        <section class="in-app">
+          <div>
+            <h2>A top of descent app for iPhone</h2>
+            <p>Aviation Weather decodes the METAR and TAF for your departure and destination. Its free Descent tool gives the rate of descent for a ground speed and path angle, and the distance and time to lose a height.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/e6b.webp" alt="Tools in the Aviation Weather app: logbook, weight and balance, true airspeed, wind correction, time, speed and distance, fuel, density altitude, wind components" width="330" height="717" loading="lazy"></div>
+        </section>
+
+        <section class="how">
+          <h2>How to calculate top of descent</h2>
+          <p class="notam">Distance in nm = height to lose ÷ (6,076 × tan angle)</p>
+          <p>From 8,500 ft down to 1,500 ft on a 3° path at 120 kt over the ground:</p>
+          <ol>
+            <li><b>Height to lose.</b> 8,500 − 1,500 = 7,000 ft.</li>
+            <li><b>Distance.</b> A 3° path loses 318 ft per nm: 7,000 ÷ 318 = 22 nm.</li>
+            <li><b>Time.</b> 22 ÷ 120 × 60 = 11 minutes.</li>
+            <li><b>Rate of descent.</b> 318 × 120 ÷ 60 = 636, so 640 fpm.</li>
+          </ol>
+          <p>The 3:1 rule gives 7 × 3 = 21 nm in your head, one mile less. For the rate, half the ground speed times ten gives 600 fpm.</p>
+          <p>By rate instead of angle: 7,000 ft at 500 fpm takes 14 minutes, and 14 minutes at 120 kt is 28 nm.</p>
+        </section>
+
+        <section class="how wide">
+          <h2>Descent speeds by aircraft</h2>
+          <p>Pick a name to load it into the calculator. Speeds are indicated.</p>
+          <div class="scroll"><table class="codes burns speeds-table">
+            <thead><tr><th scope="col">Aircraft</th><th scope="col">Above FL240</th><th scope="col">Down to FL100</th><th scope="col">Below FL100</th><th scope="col">Ceiling</th><th scope="col">Published by</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><button type="button" data-aircraft="A320">Airbus A320</button></th><td>M0.78, 1,000 fpm</td><td>290 kt, 3,500 fpm</td><td>250 kt, 1,500 fpm</td><td>FL390</td><td><a href="https://learningzone.eurocontrol.int/ilp/customs/ATCPFDB/details.aspx?ICAO=A320">EUROCONTROL A320</a></td></tr>
+              <tr><th scope="row"><button type="button" data-aircraft="A20N">Airbus A320neo</button></th><td>M0.78, 1,000 fpm</td><td>290 kt, 3,000 fpm</td><td>250 kt, 1,500 fpm</td><td>FL390</td><td><a href="https://learningzone.eurocontrol.int/ilp/customs/ATCPFDB/details.aspx?ICAO=A20N">EUROCONTROL A20N</a></td></tr>
+              <tr><th scope="row"><button type="button" data-aircraft="B738">Boeing 737-800</button></th><td>M0.78, 800 fpm</td><td>280 kt, 3,500 fpm</td><td>250 kt, 1,500 fpm</td><td>FL410</td><td><a href="https://learningzone.eurocontrol.int/ilp/customs/ATCPFDB/details.aspx?ICAO=B738">EUROCONTROL B738</a></td></tr>
+              <tr><th scope="row"><button type="button" data-aircraft="B38M">Boeing 737 MAX 8</button></th><td>M0.78, 1,000 fpm</td><td>290 kt, 3,500 fpm</td><td>250 kt, 1,500 fpm</td><td>FL410</td><td><a href="https://learningzone.eurocontrol.int/ilp/customs/ATCPFDB/details.aspx?ICAO=B38M">EUROCONTROL B38M</a></td></tr>
+              <tr><th scope="row"><button type="button" data-aircraft="B77W">Boeing 777-300ER</button></th><td>M0.84, 1,000 fpm</td><td>300 kt, 3,000 fpm</td><td>240 kt, 1,500 fpm</td><td>FL430</td><td><a href="https://learningzone.eurocontrol.int/ilp/customs/ATCPFDB/details.aspx?ICAO=B77W">EUROCONTROL B77W</a></td></tr>
+              <tr><th scope="row"><button type="button" data-aircraft="E190">Embraer E190</button></th><td>M0.75, 2,100 fpm</td><td>250 kt, 2,200 fpm</td><td>230 kt, 1,600 fpm</td><td>FL410</td><td><a href="https://learningzone.eurocontrol.int/ilp/customs/ATCPFDB/details.aspx?ICAO=E190">EUROCONTROL E190</a></td></tr>
+              <tr><th scope="row"><button type="button" data-aircraft="PC12">Pilatus PC-12</button></th><td>—</td><td>210 kt, 1,500 fpm</td><td>180 kt, 1,500 fpm</td><td>FL300</td><td><a href="https://learningzone.eurocontrol.int/ilp/customs/ATCPFDB/details.aspx?ICAO=PC12">EUROCONTROL PC12</a></td></tr>
+              <tr><th scope="row"><button type="button" data-aircraft="BE20">Beechcraft King Air 200</button></th><td>—</td><td>250 kt, 1,500 fpm</td><td>180 kt, 1,500 fpm</td><td>FL350</td><td><a href="https://learningzone.eurocontrol.int/ilp/customs/ATCPFDB/details.aspx?ICAO=BE20">EUROCONTROL BE20</a></td></tr>
+              <tr><th scope="row"><button type="button" data-aircraft="C172">Cessna 172</button></th><td>—</td><td>120 kt, 500 fpm</td><td>110 kt, 500 fpm</td><td>FL130</td><td><a href="https://learningzone.eurocontrol.int/ilp/customs/ATCPFDB/details.aspx?ICAO=C172">EUROCONTROL C172</a></td></tr>
+              <tr><th scope="row"><button type="button" data-aircraft="C182">Cessna 182</button></th><td>—</td><td>140 kt, 500 fpm</td><td>110 kt, 500 fpm</td><td>FL180</td><td><a href="https://learningzone.eurocontrol.int/ilp/customs/ATCPFDB/details.aspx?ICAO=C182">EUROCONTROL C182</a></td></tr>
+              <tr><th scope="row"><button type="button" data-aircraft="SR22">Cirrus SR22</button></th><td>—</td><td>140 kt, 1,000 fpm</td><td>120 kt, 1,000 fpm</td><td>FL175</td><td><a href="https://learningzone.eurocontrol.int/ilp/customs/ATCPFDB/details.aspx?ICAO=SR22">EUROCONTROL SR22</a></td></tr>
+              <tr><th scope="row"><button type="button" data-aircraft="P28A">Piper PA-28</button></th><td>—</td><td>110 kt, 500 fpm</td><td>110 kt, 500 fpm</td><td>FL120</td><td><a href="https://learningzone.eurocontrol.int/ilp/customs/ATCPFDB/details.aspx?ICAO=P28A">EUROCONTROL P28A</a></td></tr>
+            </tbody>
+          </table></div>
+          <p>Below 10,000 ft the calculator never goes over 250 kt indicated, the limit in <a href="https://www.law.cornell.edu/cfr/text/14/91.117">14 CFR 91.117</a>.</p>
+        </section>
+      </div>
+    </div>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <h2 id="faq-title">Descent questions</h2>
+        <div class="faq-list">
+          <details>
+            <summary>What is the 3:1 rule for descent?</summary>
+            <p>Allow 3 nm for every 1,000 ft you have to lose. From FL350 to 3,000 ft that is 32 × 3 = 96 nm. An exact 3° path needs 101 nm, and slowing down takes a few more: put them in Level off early.</p>
+          </details>
+          <details>
+            <summary>How long does it take to descend from 30,000 feet?</summary>
+            <p>Divide the height by the rate of descent: 20 minutes at 1,500 fpm, 15 minutes at 2,000 fpm. On a 3° path it takes 95 nm, about 15 minutes at an average ground speed of 370 kt.</p>
+          </details>
+          <details>
+            <summary>How do you calculate top of climb?</summary>
+            <p>Divide the height to gain by the average rate of climb, then multiply the minutes by the ground speed and divide by 60. From 1,500 to 8,500 ft at 700 fpm and 90 kt: 10 minutes and 15 nm. Pick Top of climb at the top of the calculator for your own numbers.</p>
+          </details>
+          <details>
+            <summary>Does wind change the top of descent?</summary>
+            <p>On a fixed path angle the distance stays the same and the wind changes the rate: a tailwind needs more fpm. At a fixed rate the time stays the same and the wind changes the distance: a tailwind means starting down earlier.</p>
+          </details>
+          <details>
+            <summary>Can I use this descent calculator for MSFS?</summary>
+            <p>Yes. Type the altitudes and the ground speed your simulator shows, or pick the A320, the 737-800 or another of the 12 aircraft. For a leg in the simulator's own weather, type the ground speed: the forecast here is for the real world.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="wrap">
+        <h2 id="related-title">More free tools</h2>
+        <div class="tool-cards">
+          <a class="tool-card" href="/tools/ground-speed-calculator.html"><b>Ground speed calculator</b> Ground speed, wind correction angle and leg time from your wind or the forecast.</a>
+          <a class="tool-card" href="/tools/winds-aloft.html"><b>Winds aloft forecast</b> Wind and temperature from 3,000 ft to FL300 over any airport.</a>
+          <a class="tool-card" href="/tools/e6b-computer-online.html"><b>E6B computer online</b> Heading, ground speed, leg time, fuel, true airspeed, crosswind and unit conversions.</a>
+          <a class="tool-card" href="/tools/true-airspeed-calculator.html"><b>True airspeed calculator</b> TAS and density altitude from CAS, altitude, altimeter and temperature.</a>
+        </div>
+        <a class="btn btn-ghost" href="/tools/">All free tools</a>
+      </div>
+    </section>
+
+    <section class="download" id="download" aria-labelledby="download-title">
+      <div class="wrap download-row">
+        <img src="/img/icon.webp" alt="" width="96" height="96">
+        <div>
+          <h2 id="download-title">Check the weather before you check the oil.</h2>
+          <p>Aviation Weather is on the App Store for iPhone. METAR and TAF are free.</p>
+        </div>
+        <a class="btn btn-sign" href="https://apps.apple.com/app/id6832997655">Download on the App Store</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>
