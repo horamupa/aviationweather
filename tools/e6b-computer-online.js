@@ -2,43 +2,19 @@
 
 import { trueAirspeed } from "./airspeed.js";
 import { altimeterHPa, QNH_HPA, TEMPERATURE_C, thousands } from "./atmosphere.js";
+import { KG_PER_LB, LB_PER_GAL, LITERS_PER_GAL, down, fuelPlan, parseTime, tenths, timeText, up } from "./fuel.js";
 import { holdCourse, trianglePaths, windTriangle } from "./wind-triangle.js";
 
-export { trianglePaths, windTriangle };
+export { fuelPlan, parseTime, timeText, trianglePaths, windTriangle };
 
-// MARK: Math, the same rules as the app's PilotCore (CruiseSpeed, FuelReserve) and its E6B screens; the wind triangle is in wind-triangle.js
+// MARK: Math, the same rules as the app's PilotCore (CruiseSpeed, FuelReserve) and its E6B screens; the wind triangle is in wind-triangle.js, fuel in fuel.js
 
 const RAD = Math.PI / 180;
-
-/// To the next or the previous multiple of 1/`parts`, past floating point noise.
-const up = (value, parts = 1) => Math.ceil(value * parts - 1e-9) / parts + 0;
-const down = (value, parts = 1) => Math.floor(value * parts + 1e-9) / parts + 0;
-
-/// Minutes in "1:30", "130" (the last two digits are minutes), "90" and "1.5" (hours). `null` when empty, NaN when it is no time.
-export function parseTime(text) {
-  const typed = text.trim();
-  if (!typed) return null;
-  if (/^(\d+[.,]\d*|[.,]\d+)$/.test(typed)) return Math.round(Number(typed.replace(",", ".")) * 60);
-  const [, hours, minutes] = typed.match(/^(\d+):([0-5]\d)$/) ?? typed.match(/^(\d+)([0-5]\d)$/) ?? [];
-  if (minutes) return hours * 60 + Number(minutes);
-  return /^\d{1,2}$/.test(typed) ? Number(typed) : NaN;
-}
-
-/// "0:49", "12:05".
-export const timeText = minutes => `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, "0")}`;
 
 /// The one of three that is missing: minutes up, whole knots, or tenths of a nautical mile.
 export const legTime = (distance, speed) => up(distance * 60 / speed);
 export const legSpeed = (distance, minutes) => Math.round(distance * 60 / minutes);
 export const legDistance = (speed, minutes) => Math.round(speed * minutes / 6) / 10;
-
-/// Every row up and the tanks down to 0.1, endurance down to the minute. `spare` is negative when short.
-export function fuelPlan({ minutes, flow, taxi, reserve, onBoard }) {
-  const trip = up(flow * minutes / 60, 10);
-  const needed = trip + up(taxi, 10) + up(flow * reserve / 60, 10);
-  const tanks = down(onBoard, 10);
-  return { trip, needed, spare: down(tanks - needed, 10), endurance: down(tanks / flow * 60) };
-}
 
 /// Magnetic heading of a runway "27" or "17L", or of three digits "268". `null` when empty, NaN for anything else.
 export function runwayHeading(text) {
@@ -57,13 +33,11 @@ export function runwayWind({ heading, from, speed }) {
   return { cross: Math.sign(cross) * up(Math.abs(cross), 10) + 0, head: down(speed * Math.cos(angle), 10) };
 }
 
-const LITERS_PER_GAL = 3.785411784, KG_PER_LB = 0.45359237;
-/// Pounds per US gallon, as in the app: 6.0 in the POH loading forms for 100LL, 6.7 for Jet A.
 const fuel = poundsPerGal => ({ gal: [1, "US gallons"], L: [1 / LITERS_PER_GAL, "Liters"], lb: [1 / poundsPerGal, "Pounds"], kg: [1 / KG_PER_LB / poundsPerGal, "Kilograms"] });
 /// Unit: its size in the first unit of the group, its name, and where its zero is when that is not zero.
 const UNITS = {
-  avgas: fuel(6),
-  jet: fuel(6.7),
+  avgas: fuel(LB_PER_GAL.avgas),
+  jet: fuel(LB_PER_GAL.jet),
   distance: { nm: [1, "Nautical miles"], sm: [1.609344 / 1.852, "Statute miles"], km: [1 / 1.852, "Kilometers"] },
   height: { ft: [1, "Feet"], m: [1 / 0.3048, "Meters"] },
   speed: { kt: [1, "Knots"], mph: [1.609344 / 1.852, "Miles per hour"], "km/h": [1 / 1.852, "Kilometers per hour"] },
@@ -133,8 +107,6 @@ export function problem(values) {
 
 const $ = id => document.getElementById(id);
 const set = (id, text) => { $(id).textContent = text; };
-/// "7.4", "1,203.0".
-const tenths = value => thousands(Math.trunc(Number(value.toFixed(1)))) + value.toFixed(1).slice(-2);
 const degrees = value => `${String(value).padStart(3, "0")}°`;
 
 /// A number, `null` for an empty box, NaN for anything else.

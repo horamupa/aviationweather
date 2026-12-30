@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aviation Fuel Calculator: Trip Fuel, Reserve and Cost</title>
+  <meta name="description" content="Aviation fuel calculator for pilots: trip fuel, a 30, 45 or 60 minute reserve, range on the fuel aboard, cost, and weight in gallons, liters, lb or kg.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/aviation-fuel-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Aviation fuel calculator">
+  <meta property="og:description" content="Pick an aircraft and a distance, or two airports: fuel with the legal reserve, what is left in the tanks, range and cost.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/aviation-fuel-calculator.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/ground-speed-calculator.css">
+  <link rel="stylesheet" href="/tools/aviation-fuel-calculator.css">
+  <link rel="modulepreload" href="/tools/fuel.js">
+  <link rel="modulepreload" href="/tools/aviation-fuel-data.js">
+  <link rel="modulepreload" href="/tools/weight-and-balance-aircraft.js">
+  <link rel="modulepreload" href="/tools/ground-speed-calculator.js">
+  <link rel="modulepreload" href="/tools/atmosphere.js">
+  <link rel="modulepreload" href="/tools/wind-triangle.js">
+  <link rel="modulepreload" href="/tools/airport-route.js">
+  <link rel="modulepreload" href="/tools/airports.js">
+  <link rel="modulepreload" href="/tools/forecast-tiles.js">
+  <link rel="modulepreload" href="/tools/map-view.js">
+  <link rel="modulepreload" href="/tools/turbulence-forecast-data.js">
+  <script type="module" src="/tools/aviation-fuel-calculator.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="tool-head">
+      <div class="wrap">
+        <h1>Aviation fuel calculator</h1>
+        <p class="lede">Pick an aircraft or type your own burn, then a distance or a flight time.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="tool" id="fuel">
+        <div class="choices">
+          <div>
+            <p class="label" id="mode-label">Calculate</p>
+            <div class="choice" id="mode" role="group" aria-labelledby="mode-label">
+              <button type="button" value="trip" aria-pressed="true">Trip</button>
+              <button type="button" value="convert" aria-pressed="false">Convert</button>
+            </div>
+          </div>
+          <div>
+            <p class="label" id="by-label">Trip from</p>
+            <div class="choice" id="by" role="group" aria-labelledby="by-label">
+              <button type="button" value="distance" aria-pressed="true">Distance</button>
+              <button type="button" value="time" aria-pressed="false">Time</button>
+            </div>
+          </div>
+          <div>
+            <p class="label" id="grade-label">Fuel</p>
+            <div class="choice" id="grade" role="group" aria-labelledby="grade-label">
+              <button type="button" value="avgas" aria-pressed="true">100LL</button>
+              <button type="button" value="jet" aria-pressed="false">Jet A</button>
+            </div>
+          </div>
+          <div>
+            <p class="label" id="unit-label">Units</p>
+            <div class="choice" id="unit" role="group" aria-labelledby="unit-label">
+              <button type="button" value="gal" aria-pressed="true">gal</button>
+              <button type="button" value="L" aria-pressed="false">L</button>
+              <button type="button" value="lb" aria-pressed="false">lb</button>
+              <button type="button" value="kg" aria-pressed="false">kg</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="trip">
+          <div class="inputs">
+            <div class="box wide">
+              <label for="aircraft">Aircraft</label>
+              <select id="aircraft"><option value="da40-xlt" selected>Diamond DA40 XLT</option><option value="da40-ng">Diamond DA40 NG</option><option value="da62">Diamond DA62</option><option value="c172s">Cessna Skyhawk 172S</option><option value="c182t">Cessna Skylane 182T</option><option value="t206h">Cessna Turbo Stationair HD</option><option value="sr22">Cirrus SR22</option><option value="archer">Piper Archer LX</option><option value="g36">Beechcraft Bonanza G36</option><option value="husky">Aviat Husky A1-C-200</option><option value="xcub">CubCrafters XCub</option><option value="own">Your own numbers</option></select>
+              <p class="fine" id="burn">8.2 gal/h at 65%, <a href="https://www.diamondaircraft.com/en/private-owners/aircraft/da40/tech-specs/">Diamond Aircraft</a>.</p>
+            </div>
+            <div class="box">
+              <label for="distance">Distance, nm</label>
+              <input id="distance" type="text" inputmode="decimal" maxlength="20" value="150" autocomplete="off" spellcheck="false" aria-describedby="problem">
+            </div>
+            <div class="box">
+              <label for="speed">Ground speed, kt</label>
+              <input id="speed" type="text" inputmode="decimal" maxlength="20" value="125" autocomplete="off" spellcheck="false" aria-describedby="problem">
+            </div>
+            <div class="box" hidden>
+              <label for="time">Flight time, h:mm</label>
+              <input id="time" type="text" inputmode="text" maxlength="20" value="1:30" autocomplete="off" spellcheck="false" aria-describedby="problem">
+            </div>
+            <div class="box">
+              <label for="flow">Fuel flow, <span class="u">gal</span>/h</label>
+              <input id="flow" type="text" inputmode="decimal" maxlength="20" value="8.2" autocomplete="off" spellcheck="false" aria-describedby="problem">
+            </div>
+            <div class="box">
+              <label for="taxi">Taxi and climb, <span class="u">gal</span></label>
+              <input id="taxi" type="text" inputmode="decimal" maxlength="20" value="1.5" autocomplete="off" spellcheck="false" aria-describedby="problem">
+            </div>
+            <div class="box">
+              <label for="on-board">Usable on board, <span class="u">gal</span></label>
+              <input id="on-board" type="text" inputmode="decimal" maxlength="20" value="50" autocomplete="off" spellcheck="false" aria-describedby="problem">
+            </div>
+            <div class="box wide">
+              <label for="reserve">Reserve (14 CFR)</label>
+              <select id="reserve"><option value="vfr-day">VFR day, 30 min (91.151)</option><option value="vfr-night">VFR night, 45 min (91.151)</option><option value="ifr">IFR, 45 min + alternate (91.167)</option><option value="heli-vfr">Helicopter VFR, 20 min (91.151)</option><option value="heli-ifr">Helicopter IFR, 30 min + alternate (91.167)</option><option value="own">Your own, 60 min or other</option></select>
+            </div>
+            <div class="box" hidden>
+              <label for="alternate">Time to alternate, h:mm</label>
+              <input id="alternate" type="text" inputmode="text" maxlength="20" value="0:30" autocomplete="off" spellcheck="false" aria-describedby="problem">
+            </div>
+            <div class="box" hidden>
+              <label for="own">Your reserve, h:mm</label>
+              <input id="own" type="text" inputmode="text" maxlength="20" value="1:00" autocomplete="off" spellcheck="false" aria-describedby="problem">
+            </div>
+            <div class="box pair">
+              <label for="price">Price per <span id="price-unit">gal</span></label>
+              <select id="currency" aria-label="Currency"><option selected>$</option><option>€</option><option>£</option></select>
+              <input id="price" type="text" inputmode="decimal" maxlength="20" value="7.15" autocomplete="off" spellcheck="false" aria-describedby="problem">
+              <p class="fine" id="average" style="grid-column: 1 / -1"><a href="https://www.airnav.com/fuel/report.html">AirNav</a> US average, 29 Dec 2026</p>
+            </div>
+          </div>
+          <p class="problem" id="problem" role="status"></p>
+          <div class="fuel-result" id="result">
+            <div id="answer" aria-live="polite" aria-atomic="true"><p class="name">Fuel needed</p><p class="big">15.5 gal</p><p class="verdict"><b>34.5 gal spare</b> with 50.0 gal usable on board.</p></div>
+            <div id="rows"><table class="fuel-rows"><tbody><tr><th scope="row"><i class="k-taxi"></i>Taxi and climb</th><td></td><td>1.5 gal</td></tr><tr><th scope="row"><i class="k-trip"></i>Trip</th><td>1:12</td><td>9.9 gal</td></tr><tr><th scope="row"><i class="k-reserve"></i>Reserve, 14 CFR 91.151</th><td>0:30</td><td>4.1 gal</td></tr></tbody></table><div class="fuel-bar" aria-hidden="true"><span class="k-taxi" style="width:3.0%"></span><span class="k-trip" style="width:19.8%"></span><span class="k-reserve" style="width:8.2%"></span><b style="left:100.0%"></b></div><p class="fuel-key">White line: fuel on board.</p></div>
+            <div class="numbers" id="tiles"><div><p class="name">Flight time</p><p class="big">1:12</p><p></p></div><div><p class="name">Endurance</p><p class="big">5:54</p><p>after taxi and climb</p></div><div><p class="name">Farthest</p><p class="big">676 nm</p><p>with the reserve kept</p></div><div><p class="name">Fuel cost</p><p class="big">$81.51</p><p>11.4 gal burned at $7.15/gal</p></div><div><p class="name">Weight</p><p class="big">93 lb</p><p>42 kg, fuel needed</p></div></div>
+          </div>
+          <p class="caution">Take the burn from your aircraft's POH and count usable fuel only. The legal reserve is a minimum.</p>
+        </div>
+
+        <div id="convert" hidden>
+          <div class="inputs">
+            <div class="box pair amount">
+              <label for="amount">Amount of fuel</label>
+              <input id="amount" type="text" inputmode="decimal" maxlength="20" value="50" autocomplete="off" spellcheck="false" aria-describedby="convert-problem">
+              <select id="amount-unit" aria-label="Unit of the amount"><option value="gal" selected>US gal</option><option value="imp">Imperial gal</option><option value="L">Liters</option><option value="lb">lb</option><option value="kg">kg</option><option value="t">Metric tons</option></select>
+            </div>
+            <div class="box">
+              <label for="density">Density, lb/gal or kg/L</label>
+              <input id="density" type="text" inputmode="decimal" maxlength="20" value="6.0" autocomplete="off" spellcheck="false" aria-describedby="convert-problem">
+            </div>
+          </div>
+          <p class="problem" id="convert-problem" role="status"></p>
+          <div class="numbers" id="units" aria-live="polite"><div><p class="name">US gallons</p><p class="big">50 gal</p><p></p></div><div><p class="name">Imperial gallons</p><p class="big">41.6 imp gal</p><p></p></div><div><p class="name">Liters</p><p class="big">189.3 L</p><p></p></div><div><p class="name">Pounds</p><p class="big">300 lb</p><p></p></div><div><p class="name">Kilograms</p><p class="big">136.1 kg</p><p></p></div><div><p class="name">Metric tons</p><p class="big">0.136 t</p><p></p></div></div>
+        </div>
+
+        <div class="send">
+          <button class="btn btn-ghost btn-small" id="copy" type="button">Copy link</button>
+          <button class="btn btn-ghost btn-small" id="copy-rows" type="button">Copy breakdown</button>
+          <textarea id="copied" rows="1" readonly hidden aria-label="Text to copy"></textarea>
+        </div>
+
+        <form class="leg" id="leg" autocomplete="off" novalidate aria-labelledby="leg-title">
+          <h2 id="leg-title">Use a real leg with the forecast wind</h2>
+          <div class="place">
+            <label for="leg-from">From</label>
+            <input id="leg-from" type="text" placeholder="KPHL" spellcheck="false" autocapitalize="characters" aria-describedby="leg-note">
+            <div class="matches" aria-live="polite"></div>
+          </div>
+          <div class="place">
+            <label for="leg-to">To</label>
+            <input id="leg-to" type="text" placeholder="KPIT" spellcheck="false" autocapitalize="characters" aria-describedby="leg-note">
+            <div class="matches" aria-live="polite"></div>
+          </div>
+          <div>
+            <label for="leg-altitude">Altitude, ft</label>
+            <input id="leg-altitude" type="text" value="6,000" maxlength="10" spellcheck="false" aria-describedby="leg-note">
+          </div>
+          <div>
+            <label for="leg-tas">True airspeed, kt</label>
+            <input id="leg-tas" type="text" inputmode="decimal" placeholder="125" maxlength="10" spellcheck="false" aria-describedby="leg-note">
+          </div>
+          <div>
+            <label for="leg-time">Forecast time</label>
+            <select id="leg-time"><option value="">Nearest to now</option></select>
+          </div>
+          <button class="btn btn-sign" type="submit">Fill in the leg</button>
+          <p class="leg-note" id="leg-note" role="status"></p>
+        </form>
+        <noscript><p class="problem">The calculator needs JavaScript to change these numbers.</p></noscript>
+      </div>
+
+      <div class="prose">
+        <section class="in-app">
+          <div>
+            <h2>A flight fuel planning app with a free E6B</h2>
+            <p>Aviation Weather for iPhone decodes the METAR and TAF for your departure and destination. The Fuel tool in its free E6B for general aviation aircraft works out trip fuel and checks it against a 30, 45 or 60 minute reserve.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/e6b.webp" alt="Tools in the Aviation Weather app: logbook, weight and balance, true airspeed, wind correction, time, speed and distance, fuel, density altitude, wind components" width="330" height="717" loading="lazy"></div>
+        </section>
+
+        <section class="how">
+          <h2>Fuel burn by aircraft</h2>
+          <p>Pick a name to load it into the calculator.</p>
+          <div class="scroll"><table class="codes burns">
+            <thead><tr><th scope="col">Aircraft</th><th scope="col">Fuel burn</th><th scope="col">Power setting</th><th scope="col">Usable fuel</th><th scope="col">Burn from</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><button type="button" data-aircraft="da40-xlt">Diamond DA40 XLT</button></th><td>8.2 gal/h 100LL</td><td>65%</td><td>50 gal, long range tank</td><td><a href="https://www.diamondaircraft.com/en/private-owners/aircraft/da40/tech-specs/">Diamond</a></td></tr>
+              <tr><th scope="row"><button type="button" data-aircraft="da40-ng">Diamond DA40 NG</button></th><td>5.1 gal/h Jet A</td><td>60%</td><td>39 gal total capacity</td><td><a href="https://www.diamondaircraft.com/en/private-owners/aircraft/da40/tech-specs/">Diamond</a></td></tr>
+              <tr><th scope="row"><button type="button" data-aircraft="da62">Diamond DA62</button></th><td>11.8 gal/h Jet A</td><td>60% at 12,000 ft, both engines</td><td>86.4 gal, with the auxiliary tank</td><td><a href="https://www.diamondaircraft.com/en/private-owners/aircraft/da62/tech-specs/">Diamond</a></td></tr>
+              <tr><th scope="row"><button type="button" data-aircraft="c172s">Cessna Skyhawk 172S</button></th><td>10 gal/h 100LL</td><td>Not published</td><td>53 gal</td><td><a href="https://www.flyingmag.com/buyers-single-engine-pistons/">Flying</a></td></tr>
+              <tr><th scope="row"><button type="button" data-aircraft="c182t">Cessna Skylane 182T</button></th><td>13 gal/h 100LL</td><td>Not published</td><td>87 gal</td><td><a href="https://www.flyingmag.com/buyers-single-engine-pistons/">Flying</a></td></tr>
+              <tr><th scope="row"><button type="button" data-aircraft="t206h">Cessna Turbo Stationair HD</button></th><td>19 gal/h 100LL</td><td>Not published</td><td>87 or 88 gal by serial number</td><td><a href="https://www.flyingmag.com/buyers-single-engine-pistons/">Flying</a></td></tr>
+              <tr><th scope="row"><button type="button" data-aircraft="sr22">Cirrus SR22</button></th><td>13.1 gal/h 100LL</td><td>Not published</td><td>81 or 92 gal by serial number</td><td><a href="https://www.flyingmag.com/buyers-single-engine-pistons/">Flying</a></td></tr>
+              <tr><th scope="row"><button type="button" data-aircraft="archer">Piper Archer LX</button></th><td>9 gal/h 100LL</td><td>Not published</td><td>48 gal</td><td><a href="https://www.flyingmag.com/buyers-single-engine-pistons/">Flying</a></td></tr>
+              <tr><th scope="row"><button type="button" data-aircraft="g36">Beechcraft Bonanza G36</button></th><td>17 gal/h 100LL</td><td>Not published</td><td>See the POH</td><td><a href="https://www.flyingmag.com/buyers-single-engine-pistons/">Flying</a></td></tr>
+              <tr><th scope="row"><button type="button" data-aircraft="husky">Aviat Husky A1-C-200</button></th><td>7.6 gal/h 100LL</td><td>55%</td><td>See the POH</td><td><a href="https://www.flyingmag.com/buyers-single-engine-pistons/">Flying</a></td></tr>
+              <tr><th scope="row"><button type="button" data-aircraft="xcub">CubCrafters XCub</button></th><td>9 gal/h 100LL</td><td>Not published</td><td>See the POH</td><td><a href="https://www.flyingmag.com/buyers-single-engine-pistons/">Flying</a></td></tr>
+            </tbody>
+          </table></div>
+          <p>Usable fuel for the Cessna, Cirrus, Piper and DA40 XLT is from their EASA type certificate data sheets, as in the <a href="/tools/weight-and-balance.html">weight and balance calculator</a>.</p>
+        </section>
+
+        <section class="how">
+          <h2>How to calculate fuel for a flight</h2>
+          <p class="notam">Fuel needed = taxi and climb + burn × time + burn × reserve</p>
+          <p>For 150 nm at 125 kt over the ground, 8.2 gal/h, 1.5 gal for taxi and climb, and a day VFR flight:</p>
+          <ol>
+            <li><b>Flight time.</b> 150 ÷ 125 = 1.2 hours, or 1:12. Use ground speed, not airspeed: the <a href="/tools/ground-speed-calculator.html">ground speed calculator</a> gives it from the wind.</li>
+            <li><b>Trip fuel.</b> 8.2 × 1.2 = 9.84, rounded up to 9.9 gal.</li>
+            <li><b>Reserve.</b> 8.2 × 0.5 = 4.1 gal for 30 minutes.</li>
+            <li><b>Fuel needed.</b> 1.5 + 9.9 + 4.1 = 15.5 gal.</li>
+            <li><b>Spare.</b> 50 gal usable − 15.5 = 34.5 gal.</li>
+          </ol>
+        </section>
+
+        <section class="how">
+          <h2>Fuel reserve rules</h2>
+          <div class="scroll"><table class="codes">
+            <thead><tr><th scope="col">Flight</th><th scope="col">Reserve at normal cruise</th><th scope="col">Rule</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Airplane, VFR by day</th><td>30 minutes after the first point of intended landing</td><td><a href="https://www.law.cornell.edu/cfr/text/14/91.151">91.151(a)(1)</a></td></tr>
+              <tr><th scope="row">Airplane, VFR at night</th><td>45 minutes</td><td><a href="https://www.law.cornell.edu/cfr/text/14/91.151">91.151(a)(2)</a></td></tr>
+              <tr><th scope="row">Rotorcraft, VFR</th><td>20 minutes</td><td><a href="https://www.law.cornell.edu/cfr/text/14/91.151">91.151(b)</a></td></tr>
+              <tr><th scope="row">Airplane, IFR</th><td>To the alternate when one is required, then 45 minutes</td><td><a href="https://www.law.cornell.edu/cfr/text/14/91.167">91.167(a)</a></td></tr>
+              <tr><th scope="row">Helicopter, IFR</th><td>To the alternate when one is required, then 30 minutes</td><td><a href="https://www.law.cornell.edu/cfr/text/14/91.167">91.167(a)</a></td></tr>
+            </tbody>
+          </table></div>
+          <p>When the alternate leg drops out is in <a href="/blog/ifr-fuel-requirements.html">IFR fuel requirements</a>.</p>
+        </section>
+      </div>
+    </div>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <h2 id="faq-title">Aviation fuel questions</h2>
+        <div class="faq-list">
+          <details>
+            <summary>How much do 63,000 gallons of airplane fuel weigh?</summary>
+            <p>422,100 lb of Jet A at 6.7 lb per US gallon, or 191,461 kg. For another amount or density, pick Convert at the top of the calculator.</p>
+          </details>
+          <details>
+            <summary>Which fuel burn do I use when my aircraft is not listed?</summary>
+            <p>The one in the cruise performance table of your POH, at the power setting, altitude and temperature you plan. Pick Your own numbers and type it. A figure from your own fuel receipts and flight times is a good check on it.</p>
+          </details>
+          <details>
+            <summary>How do I calculate fuel for a jet in lb/h or kg/h?</summary>
+            <p>Pick Jet A, then lb or kg under Units. Fuel flow, tanks and the result are all in that unit, and the cost is worked out from the volume at 6.7 lb per US gallon. For a jet, use a trip average that includes the climb, or put the climb fuel in Taxi and climb.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="wrap">
+        <h2 id="related-title">More free tools</h2>
+        <div class="tool-cards">
+          <a class="tool-card" href="/tools/e6b-computer-online.html"><b>E6B computer online</b> Heading, ground speed, leg time, true airspeed, crosswind and unit conversions.</a>
+          <a class="tool-card" href="/tools/ground-speed-calculator.html"><b>Ground speed calculator</b> Ground speed, wind correction angle and leg time from your wind or the forecast.</a>
+          <a class="tool-card" href="/tools/weight-and-balance.html"><b>Weight and balance calculator</b> Zero fuel, takeoff and landing weight and CG against the envelope.</a>
+          <a class="tool-card" href="/blog/ifr-fuel-requirements.html"><b>IFR fuel requirements</b> 91.167 with a worked trip and when the alternate leg drops out.</a>
+        </div>
+        <a class="btn btn-ghost" href="/tools/">All free tools</a>
+      </div>
+    </section>
+
+    <section class="download" id="download" aria-labelledby="download-title">
+      <div class="wrap download-row">
+        <img src="/img/icon.webp" alt="" width="96" height="96">
+        <div>
+          <h2 id="download-title">Check the weather before you check the oil.</h2>
+          <p>Aviation Weather is on the App Store for iPhone. METAR and TAF are free.</p>
+        </div>
+        <a class="btn btn-sign" href="https://apps.apple.com/app/id6832997655">Download on the App Store</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

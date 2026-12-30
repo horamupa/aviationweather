@@ -2,7 +2,7 @@
 
 import { airportField, along, bearing, distance, loadAirports, searchAirports } from "./airport-route.js";
 import { thousands } from "./atmosphere.js";
-import { manifest, windAloft } from "./forecast-tiles.js";
+import { dayOf, forecastHours, windAloft, zulu } from "./forecast-tiles.js";
 import { UNIT_KT, airspeedFor, compass, components, holdCourse, parseNumber, parseWind, trackFrom, trianglePaths, turn, windFrom } from "./wind-triangle.js";
 
 // MARK: What may be typed
@@ -246,25 +246,8 @@ async function copyLink() {
 
 // MARK: Forecast on the page
 
-let forecast;
 /// The airports picked in the two boxes: { from, to }.
 const ends = {};
-const zulu = iso => `${iso.slice(11, 13)}Z`;
-const dayOf = iso => new Date(iso).toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" });
-
-/// The hours of the last run from now on. A picked hour stays picked.
-async function loadForecast() {
-  if (forecast && Date.now() - forecast.loadedAt < HOUR / 2) return;
-  const { run, frames } = await manifest(), off = frame => Math.abs(Date.parse(frame) - Date.now());
-  const ahead = frames.filter(frame => Date.parse(frame) > Date.now() - 3 * HOUR), picked = $("leg-time").value;
-  if (!ahead.length) throw new Error("the run is over");
-  forecast = { run, loadedAt: Date.now() };
-  $("leg-time").replaceChildren(...ahead.map(frame => {
-    const local = new Date(frame).toLocaleString("en-US", { weekday: "short", hour: "numeric" }).replace(",", "");
-    return new Option(`${dayOf(frame)} ${zulu(frame)} (${local} local)`, frame);
-  }));
-  $("leg-time").value = ahead.includes(picked) ? picked : ahead.reduce((best, frame) => off(frame) < off(best) ? frame : best);
-}
 
 function say(text, id) {
   $("leg-note").textContent = text;
@@ -289,11 +272,11 @@ async function fill() {
   if (distance(ends.from, ends.to) < 1) return say("Departure and destination are the same airport.", "leg-to");
 
   const { middle, course, nm, variation } = legBetween(ends.from, ends.to);
-  let wind, hour, isLost = false;
+  let run, wind, hour, isLost = false;
   try {
-    await loadForecast();
+    run = await forecastHours($("leg-time"));
     hour = $("leg-time").value;
-    wind = await windAloft(forecast.run, hour, ft, middle);
+    wind = await windAloft(run, hour, ft, middle);
   } catch (error) {
     console.error(error);
     isLost = true;
@@ -316,7 +299,7 @@ async function fill() {
   const leg = `${ends.from.codes[0]}–${ends.to.codes[0]}`, height = `${thousands(ft)} ft`;
   if (isLost) return say(`The forecast did not load. Course, distance and variation are for ${leg}: type the wind, or try again.`);
   if (!wind) return say(`No forecast wind at ${height} over the middle of ${leg}: it is too close to the ground. Choose a higher altitude.`, "leg-altitude");
-  const age = Math.round((Date.now() - Date.parse(forecast.run)) / HOUR), speed = Math.round(wind.speed);
+  const age = Math.round((Date.now() - Date.parse(run)) / HOUR), speed = Math.round(wind.speed);
   say(`Forecast wind at ${height} over the middle of ${leg}: ${speed ? `${degrees(compass(wind.from))} at ${speed} kt` : "calm"}, valid ${dayOf(hour)} ${zulu(hour)}, GFS.`
     + (age > 24 ? ` This run is ${age} hours old: use another source.` : ""));
   // On a phone the numbers stand above this form.
@@ -341,7 +324,7 @@ function start() {
   $("leg").onsubmit = event => { event.preventDefault(); fill(); };
   // Once a leg is filled in, another altitude or hour shows its wind at once.
   $("leg-altitude").onchange = $("leg-time").onchange = () => { if (fill.isDone) fill(); };
-  loadForecast().catch(() => { /* the button tries again */ });
+  forecastHours($("leg-time")).catch(() => { /* the button tries again */ });
   render();
 }
 

@@ -64,6 +64,25 @@ async function get(url) {
 /// The model run and its frames as ISO times. The wind and the hazards share it.
 export const manifest = async () => (await get(ROOT + "wind/v1/manifest.json")).json();
 
+const HOUR = 3600000;
+export const zulu = iso => `${iso.slice(11, 13)}Z`;
+export const dayOf = iso => new Date(iso).toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" });
+let latest;
+/// Fills a select with the hours of the last run from now on and returns the run. A picked hour stays picked. One select a page.
+export async function forecastHours(select) {
+  if (latest && Date.now() - latest.loadedAt < HOUR / 2) return latest.run;
+  const { run, frames } = await manifest(), off = frame => Math.abs(Date.parse(frame) - Date.now());
+  const ahead = frames.filter(frame => Date.parse(frame) > Date.now() - 3 * HOUR), picked = select.value;
+  if (!ahead.length) throw new Error("the run is over");
+  latest = { run, loadedAt: Date.now() };
+  select.replaceChildren(...ahead.map(frame => {
+    const local = new Date(frame).toLocaleString("en-US", { weekday: "short", hour: "numeric" }).replace(",", "");
+    return new Option(`${dayOf(frame)} ${zulu(frame)} (${local} local)`, frame);
+  }));
+  select.value = ahead.includes(picked) ? picked : ahead.reduce((best, frame) => off(frame) < off(best) ? frame : best);
+  return run;
+}
+
 /// One forecast hour at one level. `load` brings the tiles of the places in, `value` reads what is there: `undefined` where the tile is not loaded.
 export function field(run, frame, hPa) {
   const path = ({ row, column }) => `${stamp(run)}/${stamp(frame)}/${hPa}/3/${row}/${column}.png`;

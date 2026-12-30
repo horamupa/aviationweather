@@ -1,0 +1,73 @@
+/* Aviation fuel calculator, on top of home.css, tool.css and ground-speed-calculator.css. */
+#fuel { scroll-margin-top: 80px; }
+.choices { justify-content: flex-start; flex-wrap: wrap; }
+.choices > div:first-child, .choices > div:last-child { flex: 0 1 auto; }
+.choice button { padding: 0 16px; }
+.inputs { grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; }
+.inputs .wide { grid-column: span 2; }
+.pair { grid-template-columns: 68px minmax(0, 1fr); }
+.pair.amount { grid-template-columns: minmax(0, 1fr) 160px; }
+.pair select { grid-row: 2; }
+.pair.amount select { grid-column: 2; }
+.fine { margin-top: 6px; font-size: 15px; color: var(--muted); }
+.fine a { color: var(--sign); }
+.tool .fine:empty { display: none; }
+
+.fuel-result { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px 48px; scroll-margin: 80px 0 16px; }
+.fuel-result .name { font-size: 19px; font-weight: 600; }
+#answer .big { margin: 6px 0 12px; font-size: clamp(48px, 6vw, 76px); font-weight: 700; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.verdict { font-size: 18px; color: var(--muted); }
+.verdict b { display: block; font-size: 24px; font-weight: 700; color: #4fd07a; }
+.verdict .short { color: #ff8a78; }
+.fuel-rows { width: 100%; border-collapse: collapse; font-size: 17px; font-variant-numeric: tabular-nums; }
+.fuel-rows :is(th, td) { padding: 8px 0 8px 12px; border-bottom: 1px solid var(--line); font-weight: 400; text-align: right; white-space: nowrap; }
+.fuel-rows th { padding-left: 0; text-align: left; white-space: normal; }
+.fuel-rows td:nth-child(2) { color: var(--muted); }
+.fuel-rows i { display: inline-block; width: 10px; height: 10px; margin-right: 10px; border-radius: 3px; }
+.k-taxi { background: #7d93ab; }
+.k-trip { background: var(--sign); }
+.k-alternate { background: #64aaf2; }
+.k-reserve { background: #e9806a; }
+.fuel-bar { position: relative; display: flex; height: 24px; margin-top: 20px; background: var(--night); border-radius: 6px; }
+.fuel-bar span:first-child { border-radius: 6px 0 0 6px; }
+.fuel-bar b { position: absolute; top: -6px; bottom: -6px; width: 3px; margin-left: -3px; background: var(--text); border-radius: 2px; }
+.fuel-key { margin-top: 10px; font-size: 15px; color: var(--muted); }
+#tiles { grid-column: 1 / -1; grid-template-columns: repeat(5, auto); justify-content: space-between; }
+#tiles .big, #units .big { font-size: clamp(26px, 2.6vw, 34px); }
+#tiles p:last-child { font-size: 15px; }
+#units { margin-top: 28px; }
+#convert .inputs { grid-template-columns: minmax(0, 420px) 200px; }
+.caution { margin-top: 20px; font-size: 17px; }
+.send textarea { flex: 1 1 100%; padding: 12px 14px; font: 400 14px/1.5 var(--mono); color: var(--text); background: var(--night); border: 1px solid #4a6078; border-radius: 10px; }
+.leg { grid-template-columns: 1fr 1fr 110px 130px 230px auto; }
+
+.prose { grid-template-columns: minmax(0, 1fr); }
+.prose .how { max-width: 47em; }
+.burns td, .burns th { font-variant-numeric: tabular-nums; }
+.burns td:nth-child(2) { white-space: nowrap; }
+.burns button { padding: 6px 0; font: 600 17px/1.25 var(--display); text-align: left; color: var(--text); text-decoration: underline; text-decoration-color: var(--sign); text-underline-offset: 4px; background: none; border: 0; cursor: pointer; }
+
+@media (max-width: 1000px) {
+  .leg { grid-template-columns: 1fr 1fr; }
+  .inputs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fuel-result { grid-template-columns: 1fr; }
+  #tiles { grid-template-columns: repeat(3, auto); }
+}
+@media (max-width: 700px) {
+  .choices { display: grid; grid-template-columns: 1fr 1fr; }
+  .choice button { padding: 0 4px; font-size: 15px; }
+  .inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .inputs > .wide:nth-child(n) { grid-column: 1 / -1; }
+  /* The answer first, over the boxes that change it; the price beside the tanks. */
+  #trip:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr); }
+  #result:not([hidden]) { display: contents; }
+  #answer { order: -1; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  #rows { margin: 20px 0; }
+  .inputs .box:has(#reserve, #alternate, #own) { order: 1; }
+  .tool .fine { font-size: 14px; }
+  #convert .inputs { grid-template-columns: 1fr; }
+  #tiles, #units { grid-template-columns: 1fr; }
+  .numbers .big { white-space: nowrap; }
+  .numbers p:last-child { font-size: 14px; }
+  .burns { min-width: 600px; }
+}
