@@ -1,4 +1,4 @@
-// The app's GFS tiles without a page, a frame every 3 hours: turbulence from 0 to 1 every 0.25° at FL300, FL240 and FL180, and the wind from 3,000 ft to FL300.
+// The app's GFS tiles without a page, a frame every 3 hours: turbulence from 0 to 1 every 0.25° at FL300, FL240 and FL180, and the wind and temperature from 3,000 ft to FL300.
 // Format: README of the ga-tiles repository. winds-aloft.js reads the wind of the same tiles with its own copy of the decoder.
 
 const ROOT = "https://ga-tiles.aviationweather.pro/";
@@ -99,24 +99,24 @@ const WIND_HPA = [900, 850, 800, 750, 700, 600, 500, 400, 300];
 const hPaAt = ft => 1013.25 * (1 - 0.0019812 * ft / 288.15) ** 5.25588;
 const winds = new Map();
 
-/// u and v in knots at one level; `null` where the level lies under the model's ground.
+/// u and v in knots and the temperature in °C at one level; `null` where the level lies under the model's ground.
 async function windAt(run, frame, hPa, place) {
   const { row, column, across, down } = locate(place.lat, place.lon), path = `${stamp(run)}/${stamp(frame)}/${hPa}/3/${row}/${column}.png`;
   if (!winds.has(path)) {
-    winds.set(path, get(`${ROOT}wind/v1/${path}`).then(response => response.arrayBuffer()).then(unpack).then(out => [channel(out, 0), channel(out, 1)]));
+    winds.set(path, get(`${ROOT}wind/v1/${path}`).then(response => response.arrayBuffer()).then(unpack).then(out => [0, 1, 2].map(index => channel(out, index))));
     winds.get(path).catch(() => winds.delete(path));
   }
-  const [u, v] = (await winds.get(path)).map(part => read(part, across, down));
-  return u === null || v === null ? null : { u, v };
+  const [u, v, temperature] = (await winds.get(path)).map(part => read(part, across, down));
+  return u === null || v === null ? null : { u, v, temperature };
 }
 
-/// Where the forecast wind blows from, in degrees true, and its speed in knots, at a pressure altitude from 3,000 ft to FL300.
+/// Where the forecast wind blows from, in degrees true, its speed in knots and the air temperature in °C, at a pressure altitude from 3,000 ft to FL300.
 /// Linear in log pressure between two levels, as in winds-aloft.js; 3,000 ft takes the lowest level. `null` too close to the ground.
 export async function windAloft(run, frame, ft, place) {
   const p = Math.max(Math.min(hPaAt(ft), WIND_HPA[0]), WIND_HPA.at(-1)), i = Math.max(1, WIND_HPA.findIndex(hPa => hPa <= p));
   const [low, high] = await Promise.all([WIND_HPA[i - 1], WIND_HPA[i]].map(hPa => windAt(run, frame, hPa, place)));
   const part = Math.log(WIND_HPA[i - 1] / p) / Math.log(WIND_HPA[i - 1] / WIND_HPA[i]);
   if (!low || !high && part > 0) return null;
-  const u = low.u + (part && (high.u - low.u) * part), v = low.v + (part && (high.v - low.v) * part), speed = Math.hypot(u, v);
-  return { from: speed < 0.05 ? 0 : (Math.atan2(-u, -v) * 180 / Math.PI + 360) % 360, speed };
+  const u = low.u + (part && (high.u - low.u) * part), v = low.v + (part && (high.v - low.v) * part), temperature = low.temperature + (part && (high.temperature - low.temperature) * part), speed = Math.hypot(u, v);
+  return { from: speed < 0.05 ? 0 : (Math.atan2(-u, -v) * 180 / Math.PI + 360) % 360, speed, temperature };
 }

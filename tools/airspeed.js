@@ -3,7 +3,7 @@
 import { altimeterHPa, densityAltitudeFt, isaDeviationC, nearest10, pressureAltitudeFt, pressureRatio, SEA_LEVEL_K, upTo10 } from "./atmosphere.js";
 
 /// Speed of sound at the ISA sea level, kt.
-const SEA_LEVEL_SOUND_KT = 661.4786;
+export const SEA_LEVEL_SOUND_KT = 661.4786;
 
 /// Pressure altitude, the local speed of sound and what is shown about the air.
 function air({ altitude, altimeter, temperature }) {

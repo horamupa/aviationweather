@@ -1,0 +1,71 @@
+/* ISA temperature calculator, on top of home.css and tool.css. */
+.tool [hidden] { display: none; }
+#isa-calculator { scroll-margin-top: 80px; }
+.tool .label { font-size: 15px; color: var(--muted); margin-bottom: 6px; }
+.finds { max-width: 520px; margin-bottom: 20px; }
+.inputs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tool input:disabled { opacity: 0.5; }
+
+/* Segmented buttons, as in density-altitude-calculator.css */
+.label-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; margin-bottom: 6px; }
+.tool .label-row label { margin: 0; }
+.choice { display: flex; }
+.choice button { flex: 1; min-height: 48px; padding: 0 8px; font-size: 17px; font-weight: 600; line-height: 1.15; background: var(--night); border: 1px solid #4a6078; margin-left: -1px; }
+.choice button:first-child { border-radius: 10px 0 0 10px; margin-left: 0; }
+.choice button:last-child { border-radius: 0 10px 10px 0; }
+.choice [aria-pressed="true"] { background: var(--sign); border-color: var(--sign); color: var(--ink); }
+.choice.unit button { flex: none; min-width: 40px; min-height: 34px; padding: 0 8px; font-size: 15px; }
+.choice.unit button:first-child { border-radius: 8px 0 0 8px; }
+.choice.unit button:last-child { border-radius: 0 8px 8px 0; }
+
+.result { grid-template-columns: 1fr; gap: 20px; }
+.numbers .big { font-size: clamp(40px, 5vw, 60px); }
+.more { margin: 0; padding-top: 18px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 32px; }
+.more dt { font-size: 15px; color: var(--muted); }
+.more dd { margin: 0; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.send { display: flex; flex-wrap: wrap; gap: 12px; }
+.send .btn { background: none; border: 0; min-height: 44px; }
+.send input { flex: 1 1 260px; width: auto; }
+
+.chart-head { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
+.chart-head h2 { font-size: 26px; }
+.over { display: grid; grid-template-columns: 1fr 300px; gap: 16px; margin-top: 16px; }
+.over .place { position: relative; }
+.over .matches { top: calc(100% + 6px); }
+.tool select { min-height: 48px; width: 100%; padding: 0 36px 0 14px; appearance: none; text-overflow: ellipsis; font: 400 18px/1 var(--display); color: var(--text);
+  background: var(--night) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%239db0c6' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center; border: 1px solid #4a6078; border-radius: 10px; }
+.forecast-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; margin-top: 10px; font-size: 16px; color: var(--muted); }
+.forecast-line button { min-height: 44px; padding: 0; font-size: 16px; text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; }
+
+.isa-chart { min-height: 0; }
+.isa-chart th, .isa-chart td { padding: 4px 12px; }
+.isa-chart tbody tr { cursor: pointer; }
+.isa-chart tbody tr:hover { background: rgba(255, 255, 255, 0.05); }
+.isa-chart button { min-width: 96px; min-height: 36px; padding: 0 10px; font-size: 17px; font-weight: 600; background: var(--night); border: 1px solid #4a6078; border-radius: 8px; }
+.isa-chart .forecast { display: none; font-weight: 600; }
+.isa-chart.with-forecast .forecast { display: table-cell; }
+.isa-chart .is-warm { color: var(--sign); }
+.isa-chart .is-cold { color: #8cc4ff; }
+
+.how { width: 100%; justify-self: center; }
+.notam { font-family: var(--mono); font-size: 16px; color: var(--text) !important; }
+
+@media (max-width: 700px) {
+  .finds { margin-bottom: 14px; }
+  .choice button { font-size: 16px; }
+  .inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .inputs > div, .inputs > div:nth-child(-n+2) { grid-column: auto; }
+  .inputs > div:last-child { grid-column: 1 / -1; }
+  .choice.unit button { min-width: 36px; font-size: 14px; }
+  .numbers { grid-template-columns: 1fr; gap: 14px; }
+  .more { grid-template-columns: 1fr; gap: 0; padding-top: 6px; }
+  .more div { padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .more dd { font-size: 17px; }
+  .over { grid-template-columns: 1fr; }
+  .isa-chart { font-size: 15px; }
+  .isa-chart th, .isa-chart td { padding: 4px 2px; }
+  .isa-chart thead th { font-size: 13px; }
+  .isa-chart button { min-width: 70px; padding: 0 4px; font-size: 15px; }
+  .isa-chart.with-forecast .air { display: none; }
+  .notam { font-size: 14px; }
+}
