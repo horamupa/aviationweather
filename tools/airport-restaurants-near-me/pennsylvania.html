@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pennsylvania $100 Hamburger: Fly-In Airport Restaurants</title>
+  <meta name="description" content="29 airports in Pennsylvania for a $100 hamburger, 5 with a restaurant on the field: feet from the ramp, runway diagram, CTAF, fuel and live weather.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/airport-restaurants-near-me/pennsylvania.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="$100 hamburger in Pennsylvania: airport restaurants to fly to">
+  <meta property="og:description" content="29 airports in Pennsylvania for a $100 hamburger, 5 with a restaurant on the field: feet from the ramp, runway diagram, CTAF, fuel and live weather.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/airport-restaurants-near-me/pennsylvania.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/awos-asos-phone-numbers.css">
+  <link rel="stylesheet" href="/tools/airport-restaurants-near-me.css">
+  <script type="module" src="/tools/airport-restaurants-near-me.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" class="aw">
+    <div class="tool-head">
+      <div class="wrap">
+        <h1>$100 hamburger in Pennsylvania: airport restaurants to fly to</h1>
+        <p class="lede">29 airports with a restaurant on the field or within half a mile of it: 5 on the field, 14 with a place open for breakfast. The shortest walk is Flight Deck at KDUJ, on the field, at the ramp. The longest runway is 10,001 ft asphalt at KMDT.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <section class="tool fr-tool" aria-label="Find a fly-in restaurant" data-state="pennsylvania">
+        <form class="fr-from" id="fr-form">
+          <div class="fr-search"><label for="fr-from">From</label><input id="fr-from" type="search" placeholder="KAPA, PDK, San Carlos" autocomplete="off" autocapitalize="characters" spellcheck="false"><div class="matches"></div></div>
+          <button type="button" class="btn btn-ghost" id="fr-near">Near me</button>
+          <div><label for="fr-max">Within</label><select id="fr-max"><option value="">Any distance</option><option value="50">50 NM</option><option value="100">100 NM</option><option value="200">200 NM</option><option value="300">300 NM</option></select></div>
+          <div><label for="fr-length">Runway at least</label><select id="fr-length"><option value="">Any</option><option value="2000">2,000 ft</option><option value="3000">3,000 ft</option><option value="4000">4,000 ft</option></select></div>
+        </form>
+        <div class="fr-toggles"><button type="button" data-filter="field" aria-pressed="false">On the field</button><button type="button" data-filter="breakfast" aria-pressed="false">Breakfast</button><button type="button" data-filter="hard" aria-pressed="false">Hard surface</button><button type="button" data-filter="vfr" aria-pressed="false">VFR now</button></div>
+        <p class="fr-say" id="fr-say" role="status"></p>
+        <div class="fr-map-box">
+          <svg id="fr-map" class="fr-map" role="group" aria-label="Map of the airports with a restaurant. The table below lists the same airports."><g id="fr-land"></g><g id="fr-west"></g><g id="fr-east"></g><g id="fr-marks"></g></svg>
+          <div class="fr-zoom"><button type="button" id="fr-in" aria-label="Zoom in">+</button><button type="button" id="fr-out" aria-label="Zoom out">−</button></div>
+          <a class="fr-credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+        </div>
+        <p class="fr-legend"><span><i class="fr-key fr-round"></i>On the field</span><span><i class="fr-key fr-square"></i>Walk</span><span class="fr-vfr"><i class="fr-key fr-round"></i>VFR</span><span class="fr-mvfr"><i class="fr-key fr-round"></i>MVFR</span><span class="fr-ifr"><i class="fr-key fr-round"></i>IFR</span><span class="fr-lifr"><i class="fr-key fr-round"></i>LIFR</span><span class="fr-none"><i class="fr-key fr-round"></i>No report</span></p>
+        <div id="fr-card" tabindex="-1"></div>
+        <div class="aw-filters fr-filters"><input type="search" id="fr-query" aria-label="Search airports and restaurants" placeholder="Code, city, restaurant or cuisine" autocomplete="off"><select id="fr-sort" aria-label="Order"><option value="ramp">Closest to the ramp</option><option value="miles">Closest to From</option><option value="runway">Longest runway</option></select></div>
+        <div class="fr-bar-row"><p class="aw-count" id="fr-count" role="status">29 airports</p><p class="fr-files"><button type="button" class="btn btn-ghost btn-small" id="fr-kml">Download KML</button><button type="button" class="btn btn-ghost btn-small" id="fr-gpx">Download GPX</button><button type="button" class="btn btn-ghost btn-small" id="fr-link">Copy link</button></p></div>
+        <p class="fr-hint">ForeFlight imports the <a href="https://foreflight.com/support/content-packs/">KML as a map layer or as waypoints</a>.</p>
+        <p class="fr-safe"><b>Never cross a runway or taxiway on foot: ask the FBO for the gate.</b> Call the restaurant before you go.</p>
+        <div class="scroll"><table class="aw-table fr-table"><thead><tr><th scope="col">Airport</th><th scope="col">Runways and restaurant</th><th scope="col">From the ramp</th><th scope="col">Restaurants</th><th scope="col">Longest runway</th><th scope="col" class="fr-miles" hidden>Distance</th><th scope="col" class="fr-now" hidden>Weather</th></tr></thead><tbody class="fr-late">
+<tr data-entry id="KDUJ"><th scope="row"><button><b>KDUJ</b> DuBois Regional Airport</button><small>Dubois, PA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M136 12L144 10L147 17L124 28L120 21L124 17L122 13L126 11L129 15Z"/><path class="fr-strip" d="M13.1 100.0L154.9 25.7"/><circle class="fr-dot" cx="134.8" cy="12.0" r="5"/></svg></td><td><b class="fr-field">On the field</b><span>At the ramp</span></td><td><span>Flight Deck</span></td><td><span>5,503 ft asphalt</span><small>CTAF 123.0 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KFKL"><th scope="row"><button><b>KFKL</b> Venango Regional Airport</button><small>Franklin, PA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M91 45L91 41L92 41L104 46L104 48Z"/><path class="fr-strip" d="M67.9 100.0L95.2 12.0"/><path class="fr-strip" d="M53.4 26.8L114.6 43.9"/><circle class="fr-dot" cx="93.7" cy="45.9" r="5"/></svg></td><td><b class="fr-field">On the field</b><span>At the ramp</span></td><td><span>The Runway Ristorante &amp; Lounge</span></td><td><span>5,200 ft asphalt</span><small>CTAF 122.7 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KOYM"><th scope="row"><button><b>KOYM</b> St Marys Municipal Airport</button><small>St Marys, PA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M35 64L35 59L46 59L46 64Z"/><path class="fr-strip" d="M12.0 46.9L156.0 46.9"/><path class="fr-walk" d="M38.3 63.7L38.3 65.1"/><circle class="fr-dot" cx="38.3" cy="65.1" r="5"/></svg></td><td><b class="fr-field">On the field</b><span>40 ft from the ramp</span></td><td><span>The West Wind Restaurant</span></td><td><span>4,300 ft asphalt</span><small>CTAF 122.7 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KBTP"><th scope="row"><button><b>KBTP</b> Pittsburgh/Butler Regional Airport</button><small>Butler, PA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M87 43L115 31L117 37L88 47Z"/><path class="fr-strip" d="M12.0 82.8L156.0 35.7"/><path class="fr-walk" d="M114.9 30.6L114.8 29.2"/><circle class="fr-dot" cx="114.8" cy="29.2" r="5"/></svg></td><td><b class="fr-field">On the field</b><span>50 ft from the ramp</span></td><td><span>Serventi's On The Runway</span></td><td><span>4,801 ft asphalt</span><small>CTAF 123.05 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KRDG"><th scope="row"><button><b>KRDG</b> Reading Regional Airport (Carl A Spaatz Field)</button><small>Reading, PA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M103 76L105 73L110 77L108 80Z"/><path class="fr-strip" d="M37.4 19.9L130.6 76.7"/><path class="fr-strip" d="M111.3 12.0L123.3 100.0"/><path class="fr-walk" d="M103.9 76.3L103.2 77.2"/><circle class="fr-dot" cx="103.2" cy="77.2" r="5"/></svg></td><td><b class="fr-field">On the field</b><span>70 ft from the ramp</span></td><td><span>Klinger's At The Airport</span></td><td><span>6,350 ft asphalt</span><small>CTAF 119.9 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KAGC"><th scope="row"><button><b>KAGC</b> Allegheny County Airport</button><small>Pittsburgh, PA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M48 72L56 61L105 61L109 64L109 69L118 74L120 80L104 83L107 78L105 69L96 67L96 70L78 85L66 88L27 83L18 89L22 78L50 82L73 81L85 72L81 68L72 76L48 74Z"/><path class="fr-strip" d="M12.0 53.3L156.0 53.1"/><path class="fr-strip" d="M53.8 28.9L127.2 71.4"/><path class="fr-walk" d="M120.1 79.9L122.9 83.1"/><circle class="fr-dot" cx="122.9" cy="83.1" r="5"/></svg></td><td><span>190 ft from the ramp</span></td><td><span>Primo's Tacos &amp; Tequila</span><span>Bob Evans <small>1,200 ft</small></span><span>Chili's <small>1,680 ft</small></span><small>and 1 more</small></td><td><span>6,501 ft concrete</span><small>100LL, Jet A</small></td></tr>
+<tr data-entry id="76N"><th scope="row"><button><b>76N</b> Skyhaven Airport</button><small>Tunkhannock, PA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M86 15L82 13Z"/><path class="fr-strip" d="M95.7 100.0L86.5 12.0"/><path class="fr-walk" d="M82.1 15.3L72.3 31.8"/><circle class="fr-dot" cx="72.3" cy="31.8" r="5"/></svg></td><td><span>430 ft from the ramp</span></td><td><span>Plaza Pizzeria and Family Restaurant</span></td><td><span>2,007 ft asphalt</span><small>CTAF 122.8 · 100LL</small></td></tr>
+<tr data-entry id="KABE"><th scope="row"><button><b>KABE</b> Lehigh Valley International Airport</button><small>Allentown, PA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M132 25L134 25L135 28L132 29Z"/><path class="fr-strip" d="M25.6 97.0L131.2 12.0"/><path class="fr-strip" d="M29.9 43.5L116.6 100.0"/><path class="fr-walk" d="M134.7 28.1L142.4 27.6"/><circle class="fr-dot" cx="142.4" cy="27.6" r="5"/></svg></td><td><span>430 ft from the ramp</span></td><td><span>The Jetport Bar &amp; Lounge</span><span>Applebee's <small>1,520 ft</small></span><span>Bethlehem Diner <small>2,170 ft</small></span><small>and 5 more</small></td><td><span>7,599 ft asphalt</span><small>100LL, Jet A</small></td></tr>
+<tr data-entry id="KDYL"><th scope="row"><button><b>KDYL</b> Doylestown Airport</button><small>Doylestown, PA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M71 80L73 82L65 93L64 89Z"/><path class="fr-strip" d="M66.0 75.1L114.0 12.0"/><path class="fr-walk" d="M63.2 92.0L54.0 100.0"/><circle class="fr-dot" cx="54.0" cy="100.0" r="5"/></svg></td><td><span>460 ft from the ramp</span></td><td><span>Cross Keys DIner</span><span>Omiza Restaurant <small>1,140 ft</small></span><span>Great Wall <small>1,200 ft</small></span><small>and 5 more</small></td><td><span>3,004 ft asphalt</span><small>CTAF 122.975 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KPJC"><th scope="row"><button><b>KPJC</b> Zelienople Municipal Airport</button><small>Zelienople, PA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M82 85L84 93L87 95L85 85Z"/><path class="fr-strip" d="M71.5 12.0L94.4 100.0"/><path class="fr-walk" d="M86.9 93.4L96.5 90.9"/><circle class="fr-dot" cx="96.5" cy="90.9" r="5"/></svg></td><td><span>540 ft from the ramp</span></td><td><span>El Toro</span></td><td><span>5,002 ft asphalt</span><small>CTAF 122.9 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="29D"><th scope="row"><button><b>29D</b> Grove City Airport</button><small>Grove City, PA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M81 48L80 54L106 57L95 56L106 55L96 51L105 49Z"/><path class="fr-strip" d="M12.0 34.8L156.0 40.2"/><path class="fr-walk" d="M103.6 57.3L102.8 77.2"/><circle class="fr-dot" cx="102.8" cy="77.2" r="5"/></svg></td><td><span>620 ft from the ramp</span></td><td><span>Timbercreek Tap &amp; Table</span><span>Hoss's Steak &amp; Sea House <small>860 ft</small></span><span>Cannon's Chophouse <small>1,260 ft</small></span><small>and 5 more</small></td><td><span>4,495 ft asphalt</span><small>CTAF 122.725 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="S37"><th scope="row"><button><b>S37</b> Smoketown Airport</button><small>Smoketown, PA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M47 52L60 50L56 55Z"/><path class="fr-strip" d="M13.7 45.4L156.0 37.9"/><path class="fr-walk" d="M48.0 55.5L12.0 74.1"/><circle class="fr-dot" cx="12.0" cy="74.1" r="5"/></svg></td><td><span>780 ft from the ramp</span></td><td><span>Hudson Botanical</span><span>DJ's Taste of the 50's <small>1,480 ft</small></span></td><td><span>2,750 ft asphalt</span><small>CTAF 123.05 · 100LL, UL94</small></td></tr>
+<tr data-entry id="KMDT"><th scope="row"><button><b>KMDT</b> Harrisburg International Airport</button><small>Harrisburg, PA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M57 33L58 31L40 24Z"/><path class="fr-strip" d="M12.0 24.4L156.0 97.4"/><path class="fr-walk" d="M49.9 27.1L55.4 14.6"/><circle class="fr-dot" cx="55.4" cy="14.6" r="5"/></svg></td><td><span>850 ft from the ramp</span></td><td><span>Temporadas</span></td><td><span>10,001 ft asphalt</span><small>100LL, Jet A</small></td></tr>
+<tr data-entry id="KMQS"><th scope="row"><button><b>KMQS</b> Chester County G O Carlson Airport</button><small>Coatesville, PA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M50 50L120 62L119 67L49 54Z"/><path class="fr-strip" d="M12.0 54.5L156.0 84.3"/><path class="fr-walk" d="M62.1 51.0L67.0 27.7"/><circle class="fr-dot" cx="67.0" cy="27.7" r="5"/></svg></td><td><span>870 ft from the ramp</span></td><td><span>Lincoln Diner</span><span>Huang’s Mister Wok <small>1,360 ft</small></span><span>Milton’s Pizza <small>1,370 ft</small></span><small>and 2 more</small></td><td><span>5,400 ft asphalt</span><small>CTAF 122.7 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KLNS"><th scope="row"><button><b>KLNS</b> Lancaster Airport</button><small>Lancaster, PA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M74 78L72 81L78 84L80 81Z"/><path class="fr-strip" d="M23.3 61.3L144.7 12.0"/><path class="fr-strip" d="M24.7 39.0L92.3 77.0"/><path class="fr-walk" d="M77.7 84.2L92.8 100.0"/><circle class="fr-dot" cx="92.8" cy="100.0" r="5"/></svg></td><td><span>1,150 ft from the ramp</span></td><td><span>Mick's All-American Pub</span></td><td><span>6,933 ft asphalt</span><small>CTAF 120.9 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KGKJ"><th scope="row"><button><b>KGKJ</b> Port Meadville Airport</button><small>Meadville, PA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M128 47L123 45L120 58L132 64L126 59L135 59L126 54L135 55L127 51Z"/><path class="fr-strip" d="M12.0 90.5L150.9 13.9"/><path class="fr-walk" d="M132.4 63.5L156.0 98.1"/><circle class="fr-dot" cx="156.0" cy="98.1" r="5"/></svg></td><td><span>1,320 ft from the ramp</span></td><td><span>Kings Family Restaurant</span><span>Red Lobster <small>1,760 ft</small></span></td><td><span>5,001 ft asphalt</span><small>CTAF 123.0 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KBVI"><th scope="row"><button><b>KBVI</b> Beaver County Airport</button><small>Beaver Falls, PA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M97 53L102 54L105 42L95 38L92 34L93 50Z"/><path class="fr-strip" d="M12.0 86.4L156.0 96.1"/><path class="fr-walk" d="M104.7 41.6L140.9 15.9"/><circle class="fr-dot" cx="140.9" cy="15.9" r="5"/></svg></td><td><span>1,380 ft from the ramp</span></td><td><span>Eat'n Park</span><span>Applebee's <small>1,590 ft</small></span><span>Pizza Hut <small>2,260 ft</small></span></td><td><span>4,501 ft asphalt</span><small>CTAF 120.3 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="N27"><th scope="row"><button><b>N27</b> Bradford County Airport</button><small>Towanda, PA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M114 29L122 32L115 43L109 43L106 47L101 47Z"/><path class="fr-strip" d="M56.3 100.0L111.7 20.8"/><path class="fr-walk" d="M110.5 34.3L78.5 12.0"/><circle class="fr-dot" cx="78.5" cy="12.0" r="5"/></svg></td><td><span>1,740 ft from the ramp</span></td><td><span>Villa Sena Restaurant</span></td><td><span>4,301 ft asphalt</span><small>CTAF 123.0 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KWBW"><th scope="row"><button><b>KWBW</b> Wilkes Barre Wyoming Valley Airport</button><small>Wilkes-Barre, PA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M8 29L4 25L-15 34L-4 48L8 42L16 48L20 43L19 35L11 35Z"/><path class="fr-strip" d="M36.4 100.0L149.7 16.0"/><path class="fr-strip" d="M18.3 62.9L107.5 42.6"/><path class="fr-walk" d="M19.1 34.9L94.4 12.0"/><circle class="fr-dot" cx="94.4" cy="12.0" r="5"/></svg></td><td><span>1,880 ft from the ramp</span></td><td><span>Empanada King</span><span>Hong Kong <small>1,900 ft</small></span></td><td><span>3,375 ft asphalt</span><small>CTAF 122.8 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KLBE"><th scope="row"><button><b>KLBE</b> Arnold Palmer Regional Airport</button><small>Latrobe, PA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M115 37L119 38L120 32L117 31Z"/><path class="fr-strip" d="M32.7 100.0L107.2 27.3"/><path class="fr-walk" d="M120.3 32.5L135.3 12.0"/><circle class="fr-dot" cx="135.3" cy="12.0" r="5"/></svg></td><td><span>2,000 ft from the ramp</span></td><td><span>Eat'n Park</span></td><td><span>8,222 ft asphalt</span><small>CTAF 125.0 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KCXY"><th scope="row"><button><b>KCXY</b> Capital City Airport</button><small>Harrisburg, PA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M96 48L87 46L84 40L84 44L80 44L79 41L75 42L75 47L71 48L71 45L47 48L48 51L51 51L53 54L60 53L59 59L69 58L70 55L76 53L81 53L84 57L107 49L106 46Z"/><path class="fr-strip" d="M42.1 86.5L147.0 50.7"/><path class="fr-strip" d="M38.7 62.6L113.6 100.0"/><path class="fr-walk" d="M47.3 48.0L21.0 12.0"/><circle class="fr-dot" cx="21.0" cy="12.0" r="5"/></svg></td><td><span>2,010 ft from the ramp</span></td><td><span>Nick's 114 Cafe</span></td><td><span>5,000 ft asphalt</span><small>CTAF 119.5 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="W05"><th scope="row"><button><b>W05</b> Gettysburg Regional Airport</button><small>Gettysburg, PA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M89 34L84 38L89 43L93 39Z"/><path class="fr-strip" d="M12.0 87.0L84.4 25.0"/><path class="fr-walk" d="M93.5 39.5L156.0 52.5"/><circle class="fr-dot" cx="156.0" cy="52.5" r="5"/></svg></td><td><span>2,080 ft from the ramp</span></td><td><span>The Livery Bar and Grille</span></td><td><span>3,100 ft asphalt</span><small>CTAF 122.9 · 100LL</small></td></tr>
+<tr data-entry id="KERI"><th scope="row"><button><b>KERI</b> Erie International Tom Ridge Field</button><small>Erie, PA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M36 67L36 69L26 68L24 64L27 63L27 59L29 60L31 57L34 57L34 59L36 59L37 61L29 64Z"/><path class="fr-strip" d="M33.8 83.8L134.2 12.0"/><path class="fr-strip" d="M50.4 78.6L59.4 27.8"/><path class="fr-walk" d="M36.1 68.5L46.2 100.0"/><circle class="fr-dot" cx="46.2" cy="100.0" r="5"/></svg></td><td><span>2,260 ft from the ramp</span></td><td><span>Yummy Bowl</span></td><td><span>8,420 ft asphalt</span><small>CTAF 118.1 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="N47"><th scope="row"><button><b>N47</b> Pottstown Municipal Airport</button><small>Pottstown, PA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M89 29L98 25L101 29L91 33Z"/><path class="fr-strip" d="M12.0 52.1L102.1 13.9"/><path class="fr-walk" d="M100.6 28.7L156.0 98.1"/><circle class="fr-dot" cx="156.0" cy="98.1" r="5"/></svg></td><td><span>2,450 ft from the ramp</span></td><td><span>Sakura Asian Cuisine</span></td><td><span>2,704 ft asphalt</span><small>CTAF 122.8 · 100LL</small></td></tr>
+<tr data-entry id="N13"><th scope="row"><button><b>N13</b> Bloomsburg Municipal Airport</button><small>Bloomsburg, PA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M41 93L9 107L12 113L22 108L14 116L19 126L53 109L50 105L36 111Z"/><path class="fr-strip" d="M12.0 85.7L156.0 51.6"/><path class="fr-walk" d="M40.9 92.5L131.0 19.5"/><circle class="fr-dot" cx="131.0" cy="19.5" r="5"/></svg></td><td><span>2,500 ft from the ramp</span></td><td><span>Take-outs</span><span>Bloomin' Bagels II <small>2,520 ft</small></span></td><td><span>3,200 ft asphalt</span><small>CTAF 122.8 · 100LL</small></td></tr>
+<tr data-entry id="KFWQ"><th scope="row"><button><b>KFWQ</b> Rostraver Airport</button><small>Monongahela, PA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-strip" d="M12.0 85.2L156.0 25.3"/><circle class="fr-dot" cx="64.3" cy="86.7" r="5"/></svg></td><td><span>50 ft from the airport boundary</span></td><td><span>Droopy's Blaine Hill at Rostraver Airport</span></td><td><span>4,002 ft asphalt</span><small>CTAF 122.8 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KHZL"><th scope="row"><button><b>KHZL</b> Hazleton Municipal Airport</button><small>Hazleton, PA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-strip" d="M12.0 42.0L128.9 50.5"/><circle class="fr-dot" cx="156.0" cy="70.0" r="5"/></svg></td><td><span>870 ft from the airport boundary</span></td><td><span>Antonio's Breakfast World</span><span>Alfredo's Brick Oven Pizza <small>930 ft</small></span></td><td><span>5,001 ft asphalt</span><small>CTAF 123.0 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KWAY"><th scope="row"><button><b>KWAY</b> Greene County Airport</button><small>Waynesburg, PA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-strip" d="M57.3 55.3L156.0 35.8"/><circle class="fr-dot" cx="12.0" cy="76.2" r="5"/></svg></td><td><span>1,640 ft from the airport boundary</span></td><td><span>Bob Evans</span></td><td><span>3,500 ft asphalt</span><small>CTAF 122.8 · 100LL</small></td></tr>
+<tr data-entry id="58N"><th scope="row"><button><b>58N</b> Reigle Field</button><small>Palmyra, PA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-strip" d="M51.9 12.0L97.6 35.7"/><circle class="fr-dot" cx="116.1" cy="100.0" r="5"/></svg></td><td><span>2,460 ft from the airport boundary</span></td><td><span>Snitz Creek Brewery</span></td><td><span>1,955 ft asphalt</span><small>CTAF 122.8 · 100LL</small></td></tr>
+        </tbody></table></div>
+        <p class="aw-empty" id="fr-empty" hidden></p>
+        <p class="fr-all"><button type="button" class="btn btn-ghost" id="fr-all">Show all 29 airports</button></p>
+        <p class="fr-source">Distances are straight lines. Restaurants <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>: <a href="/tools/airport-restaurants-near-me-data.json">data file</a>. Runways, CTAF and fuel: FAA, effective 24 December 2026.</p>
+      </section>
+
+      <div class="prose">
+        <section class="in-app">
+          <div>
+            <h2>The weather at home and at lunch, on one screen</h2>
+            <p>Aviation Weather is an iPhone app for pilots. It shows the decoded METAR and TAF for your departure and destination, the hazards between them, and the crosswind on your runway against your own limits. All of that is free.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/route.webp" alt="Route screen of the Aviation Weather app with the weather at the departure and the destination" width="330" height="717" loading="lazy"></div>
+        </section>
+        <section>
+          <h2>Next door</h2>
+          <p class="aw-links"><a href="/tools/airport-restaurants-near-me.html?state=maryland-delaware-dc">Maryland, Delaware and DC</a><a href="/tools/airport-restaurants-near-me.html?state=new-jersey">New Jersey</a><a href="/tools/airport-restaurants-near-me/new-york.html">New York</a><a href="/tools/airport-restaurants-near-me/ohio.html">Ohio</a><a href="/tools/airport-restaurants-near-me.html?state=west-virginia">West Virginia</a><a href="/tools/airport-restaurants-near-me.html">All US airport restaurants</a></p>
+        </section>
+        <section class="aw-end">
+          <h2>Check both airports before you go</h2>
+          <p>Aviation Weather puts the METAR, TAF and hazards for the whole flight on your iPhone. No account.</p>
+          <a class="btn btn-sign" href="/">See Aviation Weather</a>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

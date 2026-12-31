@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>North Carolina $100 Hamburger: Fly-In Airport Restaurants</title>
+  <meta name="description" content="13 airports in North Carolina for a $100 hamburger, 2 with a restaurant on the field: feet from the ramp, runway diagram, CTAF, fuel and live weather.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/airport-restaurants-near-me/north-carolina.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="$100 hamburger in North Carolina: airport restaurants to fly to">
+  <meta property="og:description" content="13 airports in North Carolina for a $100 hamburger, 2 with a restaurant on the field: feet from the ramp, runway diagram, CTAF, fuel and live weather.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/airport-restaurants-near-me/north-carolina.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/awos-asos-phone-numbers.css">
+  <link rel="stylesheet" href="/tools/airport-restaurants-near-me.css">
+  <script type="module" src="/tools/airport-restaurants-near-me.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" class="aw">
+    <div class="tool-head">
+      <div class="wrap">
+        <h1>$100 hamburger in North Carolina: airport restaurants to fly to</h1>
+        <p class="lede">13 airports with a restaurant on the field or within half a mile of it: 2 on the field, 5 with a place open for breakfast. The shortest walk is Crosswind Cafe at KHKY, on the field, 70 ft from the ramp. The longest runway is 8,002 ft asphalt at KAVL.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <section class="tool fr-tool" aria-label="Find a fly-in restaurant" data-state="north-carolina">
+        <form class="fr-from" id="fr-form">
+          <div class="fr-search"><label for="fr-from">From</label><input id="fr-from" type="search" placeholder="KAPA, PDK, San Carlos" autocomplete="off" autocapitalize="characters" spellcheck="false"><div class="matches"></div></div>
+          <button type="button" class="btn btn-ghost" id="fr-near">Near me</button>
+          <div><label for="fr-max">Within</label><select id="fr-max"><option value="">Any distance</option><option value="50">50 NM</option><option value="100">100 NM</option><option value="200">200 NM</option><option value="300">300 NM</option></select></div>
+          <div><label for="fr-length">Runway at least</label><select id="fr-length"><option value="">Any</option><option value="2000">2,000 ft</option><option value="3000">3,000 ft</option><option value="4000">4,000 ft</option></select></div>
+        </form>
+        <div class="fr-toggles"><button type="button" data-filter="field" aria-pressed="false">On the field</button><button type="button" data-filter="breakfast" aria-pressed="false">Breakfast</button><button type="button" data-filter="hard" aria-pressed="false">Hard surface</button><button type="button" data-filter="vfr" aria-pressed="false">VFR now</button></div>
+        <p class="fr-say" id="fr-say" role="status"></p>
+        <div class="fr-map-box">
+          <svg id="fr-map" class="fr-map" role="group" aria-label="Map of the airports with a restaurant. The table below lists the same airports."><g id="fr-land"></g><g id="fr-west"></g><g id="fr-east"></g><g id="fr-marks"></g></svg>
+          <div class="fr-zoom"><button type="button" id="fr-in" aria-label="Zoom in">+</button><button type="button" id="fr-out" aria-label="Zoom out">−</button></div>
+          <a class="fr-credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+        </div>
+        <p class="fr-legend"><span><i class="fr-key fr-round"></i>On the field</span><span><i class="fr-key fr-square"></i>Walk</span><span class="fr-vfr"><i class="fr-key fr-round"></i>VFR</span><span class="fr-mvfr"><i class="fr-key fr-round"></i>MVFR</span><span class="fr-ifr"><i class="fr-key fr-round"></i>IFR</span><span class="fr-lifr"><i class="fr-key fr-round"></i>LIFR</span><span class="fr-none"><i class="fr-key fr-round"></i>No report</span></p>
+        <div id="fr-card" tabindex="-1"></div>
+        <div class="aw-filters fr-filters"><input type="search" id="fr-query" aria-label="Search airports and restaurants" placeholder="Code, city, restaurant or cuisine" autocomplete="off"><select id="fr-sort" aria-label="Order"><option value="ramp">Closest to the ramp</option><option value="miles">Closest to From</option><option value="runway">Longest runway</option></select></div>
+        <div class="fr-bar-row"><p class="aw-count" id="fr-count" role="status">13 airports</p><p class="fr-files"><button type="button" class="btn btn-ghost btn-small" id="fr-kml">Download KML</button><button type="button" class="btn btn-ghost btn-small" id="fr-gpx">Download GPX</button><button type="button" class="btn btn-ghost btn-small" id="fr-link">Copy link</button></p></div>
+        <p class="fr-hint">ForeFlight imports the <a href="https://foreflight.com/support/content-packs/">KML as a map layer or as waypoints</a>.</p>
+        <p class="fr-safe"><b>Never cross a runway or taxiway on foot: ask the FBO for the gate.</b> Call the restaurant before you go.</p>
+        <div class="scroll"><table class="aw-table fr-table"><thead><tr><th scope="col">Airport</th><th scope="col">Runways and restaurant</th><th scope="col">From the ramp</th><th scope="col">Restaurants</th><th scope="col">Longest runway</th><th scope="col" class="fr-miles" hidden>Distance</th><th scope="col" class="fr-now" hidden>Weather</th></tr></thead><tbody class="fr-late">
+<tr data-entry id="KHKY"><th scope="row"><button><b>KHKY</b> Hickory Regional Airport</button><small>Hickory, NC</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M78 46L84 41L81 36L75 40Z"/><path class="fr-strip" d="M20.6 100.0L147.4 12.0"/><path class="fr-walk" d="M79.3 37.1L78.4 35.7"/><circle class="fr-dot" cx="78.4" cy="35.7" r="5"/></svg></td><td><b class="fr-field">On the field</b><span>70 ft from the ramp</span></td><td><span>Crosswind Cafe</span></td><td><span>6,401 ft asphalt</span><small>CTAF 128.15 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="60J"><th scope="row"><button><b>60J</b> Odell Williamson Municipal Airport</button><small>Ocean Isle Beach, NC</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M57 84L60 89L46 99L42 94Z"/><path class="fr-strip" d="M21.5 100.0L146.5 12.0"/><path class="fr-walk" d="M58.8 86.8L61.0 85.2"/><circle class="fr-dot" cx="61.0" cy="85.2" r="5"/></svg></td><td><span>80 ft from the ramp</span></td><td><span>Karina’s Homestyle Kitchen</span><span>Amelia's Backstreet Grille <small>560 ft</small></span><span>Tap Time <small>590 ft</small></span><small>and 4 more</small></td><td><span>4,198 ft asphalt</span><small>CTAF 122.9 · 100LL</small></td></tr>
+<tr data-entry id="5W4"><th scope="row"><button><b>5W4</b> P K Airpark</button><small>Raeford, NC</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M87 74L93 67L90 62L84 72Z"/><path class="fr-strip" d="M55.3 100.0L112.7 12.0"/><path class="fr-walk" d="M89.1 71.8L92.7 74.2"/><circle class="fr-dot" cx="92.7" cy="74.2" r="5"/></svg></td><td><span>140 ft from the ramp</span></td><td><span>PK's Grill &amp; Pub</span></td><td><span>3,402 ft asphalt</span><small>CTAF 123.0 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KJNX"><th scope="row"><button><b>KJNX</b> Johnston Regional Airport</button><small>Smithfield, NC</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M84 29L93 8L96 9L87 30Z"/><path class="fr-strip" d="M65.0 100.0L103.0 12.0"/><path class="fr-walk" d="M90.9 13.7L88.5 12.6"/><circle class="fr-dot" cx="88.5" cy="12.6" r="5"/></svg></td><td><b class="fr-field">On the field</b><span>150 ft from the ramp</span></td><td><span>Low and Slow Smokehouse</span></td><td><span>5,500 ft asphalt</span><small>CTAF 122.725 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KEHO"><th scope="row"><button><b>KEHO</b> Shelby-Cleveland County Regional Airport</button><small>Shelby, NC</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M97 73L91 79L85 71L91 64L92 60L99 56L106 63L102 63L105 65L103 67L97 63L92 69Z"/><path class="fr-strip" d="M45.4 92.6L122.6 12.0"/><path class="fr-walk" d="M89.8 78.5L69.3 100.0"/><circle class="fr-dot" cx="69.3" cy="100.0" r="5"/></svg></td><td><span>1,330 ft from the ramp</span></td><td><span>The Flying Pig BBQ</span></td><td><span>5,001 ft asphalt</span><small>CTAF 122.8 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KLBT"><th scope="row"><button><b>KLBT</b> Lumberton Regional Airport</button><small>Lumberton, NC</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M92 26L92 28L93 28Z"/><path class="fr-strip" d="M50.8 100.0L104.6 46.2"/><path class="fr-strip" d="M60.6 51.1L117.2 90.8"/><path class="fr-walk" d="M93.4 26.1L114.2 12.0"/><circle class="fr-dot" cx="114.2" cy="12.0" r="5"/></svg></td><td><span>1,820 ft from the ramp</span></td><td><span>Waffle House</span></td><td><span>5,505 ft asphalt</span><small>CTAF 122.8 · 100LL, Jet A, Mogas</small></td></tr>
+<tr data-entry id="KFFA"><th scope="row"><button><b>KFFA</b> First Flight Airport</button><small>Kill Devil Hills, NC</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M106 87L103 96L108 97L111 89Z"/><path class="fr-strip" d="M96.9 98.8L119.9 12.0"/><path class="fr-walk" d="M103.1 96.3L48.1 100.0"/><circle class="fr-dot" cx="48.1" cy="100.0" r="5"/></svg></td><td><span>1,850 ft from the ramp</span></td><td><span>The Colington Café</span></td><td><span>3,000 ft asphalt</span><small>CTAF 122.9</small></td></tr>
+<tr data-entry id="KINT"><th scope="row"><button><b>KINT</b> Smith Reynolds Airport</button><small>Winston Salem, NC</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M75 28L80 31L76 38L72 35L72 34L75 35L77 32L74 30Z"/><path class="fr-strip" d="M70.4 50.6L105.3 100.0"/><path class="fr-strip" d="M62.7 69.7L80.9 38.8"/><path class="fr-walk" d="M75.5 28.1L82.4 12.0"/><circle class="fr-dot" cx="82.4" cy="12.0" r="5"/></svg></td><td><span>1,930 ft from the ramp</span></td><td><span>J S Pulliam’s BBQ</span></td><td><span>6,655 ft asphalt</span><small>CTAF 123.75 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KSOP"><th scope="row"><button><b>KSOP</b> Moore County Airport</button><small>Pinehurst/Southern Pines, NC</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M46 70L50 70L58 62L46 51L48 47L43 52L39 48L40 46L41 48L44 44L39 39L36 43L38 47L31 40L28 40L32 43L31 46L34 43L32 45L33 47L38 53L40 59L44 62Z"/><path class="fr-strip" d="M48.7 80.0L119.3 12.0"/><path class="fr-walk" d="M49.6 70.1L49.7 100.0"/><circle class="fr-dot" cx="49.7" cy="100.0" r="5"/></svg></td><td><span>1,980 ft from the ramp</span></td><td><span>Whispering Pies Pizzeria</span><span>NO.1 China <small>2,420 ft</small></span></td><td><span>6,503 ft asphalt</span><small>CTAF 123.05 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KAVL"><th scope="row"><button><b>KAVL</b> Asheville Regional Airport</button><small>Asheville, NC</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M91 47L90 45L87 46L86 44L83 46L86 55L88 54L88 52L93 50L92 50L92 48L88 49L88 48Z"/><path class="fr-strip" d="M61.6 12.0L93.8 100.0"/><path class="fr-walk" d="M90.3 45.0L106.4 28.1"/><circle class="fr-dot" cx="106.4" cy="28.1" r="5"/></svg></td><td><span>1,990 ft from the ramp</span></td><td><span>Ruby Tuesday</span><span>Carrabba's Italian Grill <small>2,130 ft</small></span><span>Casa Torres Mexican Restaurant <small>2,320 ft</small></span><small>and 1 more</small></td><td><span>8,002 ft asphalt</span><small>CTAF 121.1 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KHSE"><th scope="row"><button><b>KHSE</b> Billy Mitchell Airport</button><small>Hatteras, NC</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M76 75L78 78L81 76L79 73Z"/><path class="fr-strip" d="M52.7 100.0L115.3 58.8"/><path class="fr-walk" d="M79.2 73.3L71.0 12.0"/><circle class="fr-dot" cx="71.0" cy="12.0" r="5"/></svg></td><td><span>2,480 ft from the ramp</span></td><td><span>Tavern on 12</span><span>Pamlico Deli <small>2,480 ft</small></span></td><td><span>3,002 ft asphalt</span><small>CTAF 122.9</small></td></tr>
+<tr data-entry id="W95"><th scope="row"><button><b>W95</b> Ocracoke Island Airport</button><small>Ocracoke, NC</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M113 48L109 44L121 37L123 40Z"/><path class="fr-strip" d="M57.8 100.0L121.3 47.2"/><path class="fr-walk" d="M109.0 43.9L46.7 12.0"/><circle class="fr-dot" cx="46.7" cy="12.0" r="5"/></svg></td><td><span>2,540 ft from the ramp</span></td><td><span>Howard's Pub</span></td><td><span>2,998 ft asphalt</span><small>CTAF 122.9</small></td></tr>
+<tr data-entry id="KPGV"><th scope="row"><button><b>KPGV</b> Pitt-Greenville Airport</button><small>Greenville, NC</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-strip" d="M66.1 100.0L77.7 12.0"/><path class="fr-strip" d="M44.8 67.6L101.4 43.1"/><circle class="fr-dot" cx="123.2" cy="19.0" r="5"/></svg></td><td><span>1,530 ft from the airport boundary</span></td><td><span>Anita's Authentic Mexican Street Food</span></td><td><span>7,175 ft asphalt</span><small>CTAF 122.8 · 100LL, Jet A</small></td></tr>
+        </tbody></table></div>
+        <p class="aw-empty" id="fr-empty" hidden></p>
+        <p class="fr-all"><button type="button" class="btn btn-ghost" id="fr-all" hidden>Show all 13 airports</button></p>
+        <p class="fr-source">Distances are straight lines. Restaurants <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>: <a href="/tools/airport-restaurants-near-me-data.json">data file</a>. Runways, CTAF and fuel: FAA, effective 24 December 2026.</p>
+      </section>
+
+      <div class="prose">
+        <section class="in-app">
+          <div>
+            <h2>The weather at home and at lunch, on one screen</h2>
+            <p>Aviation Weather is an iPhone app for pilots. It shows the decoded METAR and TAF for your departure and destination, the hazards between them, and the crosswind on your runway against your own limits. All of that is free.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/route.webp" alt="Route screen of the Aviation Weather app with the weather at the departure and the destination" width="330" height="717" loading="lazy"></div>
+        </section>
+        <section>
+          <h2>Next door</h2>
+          <p class="aw-links"><a href="/tools/airport-restaurants-near-me.html?state=georgia">Georgia</a><a href="/tools/airport-restaurants-near-me.html?state=south-carolina">South Carolina</a><a href="/tools/airport-restaurants-near-me.html?state=tennessee">Tennessee</a><a href="/tools/airport-restaurants-near-me/virginia.html">Virginia</a><a href="/tools/airport-restaurants-near-me.html">All US airport restaurants</a></p>
+        </section>
+        <section class="aw-end">
+          <h2>Check both airports before you go</h2>
+          <p>Aviation Weather puts the METAR, TAF and hazards for the whole flight on your iPhone. No account.</p>
+          <a class="btn btn-sign" href="/">See Aviation Weather</a>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

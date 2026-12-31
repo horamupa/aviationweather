@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Virginia $100 Hamburger: Fly-In Airport Restaurants</title>
+  <meta name="description" content="13 airports in Virginia for a $100 hamburger, 1 with a restaurant on the field: feet from the ramp, runway diagram, CTAF, fuel and live weather.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/airport-restaurants-near-me/virginia.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="$100 hamburger in Virginia: airport restaurants to fly to">
+  <meta property="og:description" content="13 airports in Virginia for a $100 hamburger, 1 with a restaurant on the field: feet from the ramp, runway diagram, CTAF, fuel and live weather.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/airport-restaurants-near-me/virginia.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/awos-asos-phone-numbers.css">
+  <link rel="stylesheet" href="/tools/airport-restaurants-near-me.css">
+  <script type="module" src="/tools/airport-restaurants-near-me.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" class="aw">
+    <div class="tool-head">
+      <div class="wrap">
+        <h1>$100 hamburger in Virginia: airport restaurants to fly to</h1>
+        <p class="lede">13 airports with a restaurant on the field or within half a mile of it: 1 on the field, 2 with a place open for breakfast. The shortest walk is Charly's Airport Restaurant at KJGG, on the field, 20 ft from the ramp. The longest runway is 9,003 ft asphalt at KRIC.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <section class="tool fr-tool" aria-label="Find a fly-in restaurant" data-state="virginia">
+        <form class="fr-from" id="fr-form">
+          <div class="fr-search"><label for="fr-from">From</label><input id="fr-from" type="search" placeholder="KAPA, PDK, San Carlos" autocomplete="off" autocapitalize="characters" spellcheck="false"><div class="matches"></div></div>
+          <button type="button" class="btn btn-ghost" id="fr-near">Near me</button>
+          <div><label for="fr-max">Within</label><select id="fr-max"><option value="">Any distance</option><option value="50">50 NM</option><option value="100">100 NM</option><option value="200">200 NM</option><option value="300">300 NM</option></select></div>
+          <div><label for="fr-length">Runway at least</label><select id="fr-length"><option value="">Any</option><option value="2000">2,000 ft</option><option value="3000">3,000 ft</option><option value="4000">4,000 ft</option></select></div>
+        </form>
+        <div class="fr-toggles"><button type="button" data-filter="field" aria-pressed="false">On the field</button><button type="button" data-filter="breakfast" aria-pressed="false">Breakfast</button><button type="button" data-filter="hard" aria-pressed="false">Hard surface</button><button type="button" data-filter="vfr" aria-pressed="false">VFR now</button></div>
+        <p class="fr-say" id="fr-say" role="status"></p>
+        <div class="fr-map-box">
+          <svg id="fr-map" class="fr-map" role="group" aria-label="Map of the airports with a restaurant. The table below lists the same airports."><g id="fr-land"></g><g id="fr-west"></g><g id="fr-east"></g><g id="fr-marks"></g></svg>
+          <div class="fr-zoom"><button type="button" id="fr-in" aria-label="Zoom in">+</button><button type="button" id="fr-out" aria-label="Zoom out">−</button></div>
+          <a class="fr-credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+        </div>
+        <p class="fr-legend"><span><i class="fr-key fr-round"></i>On the field</span><span><i class="fr-key fr-square"></i>Walk</span><span class="fr-vfr"><i class="fr-key fr-round"></i>VFR</span><span class="fr-mvfr"><i class="fr-key fr-round"></i>MVFR</span><span class="fr-ifr"><i class="fr-key fr-round"></i>IFR</span><span class="fr-lifr"><i class="fr-key fr-round"></i>LIFR</span><span class="fr-none"><i class="fr-key fr-round"></i>No report</span></p>
+        <div id="fr-card" tabindex="-1"></div>
+        <div class="aw-filters fr-filters"><input type="search" id="fr-query" aria-label="Search airports and restaurants" placeholder="Code, city, restaurant or cuisine" autocomplete="off"><select id="fr-sort" aria-label="Order"><option value="ramp">Closest to the ramp</option><option value="miles">Closest to From</option><option value="runway">Longest runway</option></select></div>
+        <div class="fr-bar-row"><p class="aw-count" id="fr-count" role="status">13 airports</p><p class="fr-files"><button type="button" class="btn btn-ghost btn-small" id="fr-kml">Download KML</button><button type="button" class="btn btn-ghost btn-small" id="fr-gpx">Download GPX</button><button type="button" class="btn btn-ghost btn-small" id="fr-link">Copy link</button></p></div>
+        <p class="fr-hint">ForeFlight imports the <a href="https://foreflight.com/support/content-packs/">KML as a map layer or as waypoints</a>.</p>
+        <p class="fr-safe"><b>Never cross a runway or taxiway on foot: ask the FBO for the gate.</b> Call the restaurant before you go.</p>
+        <div class="scroll"><table class="aw-table fr-table"><thead><tr><th scope="col">Airport</th><th scope="col">Runways and restaurant</th><th scope="col">From the ramp</th><th scope="col">Restaurants</th><th scope="col">Longest runway</th><th scope="col" class="fr-miles" hidden>Distance</th><th scope="col" class="fr-now" hidden>Weather</th></tr></thead><tbody class="fr-late">
+<tr data-entry id="KJGG"><th scope="row"><button><b>KJGG</b> Williamsburg Jamestown Airport</button><small>Williamsburg, VA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M26 10L37 -9L57 7L54 17L70 26L72 16L103 35L101 48L99 52L82 46Z"/><path class="fr-strip" d="M12.0 13.6L156.0 98.4"/><path class="fr-walk" d="M57.2 18.8L57.9 17.7"/><circle class="fr-dot" cx="57.9" cy="17.7" r="5"/></svg></td><td><b class="fr-field">On the field</b><span>20 ft from the ramp</span></td><td><span>Charly's Airport Restaurant</span></td><td><span>3,204 ft asphalt</span><small>CTAF 122.8 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="W75"><th scope="row"><button><b>W75</b> Hummel Field</button><small>Saluda, VA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M78 100L81 99L81 106L79 106Z"/><path class="fr-strip" d="M75.3 100.0L75.7 12.0"/><path class="fr-walk" d="M80.8 99.7L92.7 98.8"/><circle class="fr-dot" cx="92.7" cy="98.8" r="5"/></svg></td><td><span>430 ft from the ramp</span></td><td><span>Pilot House Inn</span><span>Prime Mediterranean <small>440 ft</small></span><span>Pig &amp; Pie <small>1,530 ft</small></span></td><td><span>3,150 ft asphalt</span><small>CTAF 123.0 · 100LL</small></td></tr>
+<tr data-entry id="KBCB"><th scope="row"><button><b>KBCB</b> Virginia Tech Montgomery Executive Airport</button><small>Blacksburg, VA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M101 68L124 80L126 84L119 85L118 89L117 84L106 79L102 87L89 81L91 78L95 80Z"/><path class="fr-strip" d="M12.0 12.9L156.0 87.2"/><path class="fr-walk" d="M94.0 83.2L86.0 99.1"/><circle class="fr-dot" cx="86.0" cy="99.1" r="5"/></svg></td><td><span>600 ft from the ramp</span></td><td><span>Wikiteria Market &amp; Cafe</span></td><td><span>5,501 ft asphalt</span><small>CTAF 123.05 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KTGI"><th scope="row"><button><b>KTGI</b> Tangier Island Airport</button><small>Tangier, VA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M79 6L72 5L70 28L77 28Z"/><path class="fr-strip" d="M53.9 100.0L64.9 12.1"/><path class="fr-walk" d="M78.6 12.0L114.1 16.3"/><circle class="fr-dot" cx="114.1" cy="16.3" r="5"/></svg></td><td><span>980 ft from the ramp</span></td><td><span>Lorraine's Seafood</span></td><td><span>2,426 ft asphalt</span><small>CTAF 122.8</small></td></tr>
+<tr data-entry id="KJYO"><th scope="row"><button><b>KJYO</b> Leesburg Executive Airport</button><small>Leesburg, VA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M76 14L79 12L89 41L86 41L87 45L90 43L96 62L93 62L94 66L97 64L100 73L97 74L98 78L101 75L108 97L105 98L105 100L111 98L107 92L90 43L81 17L83 13L81 10L76 12Z"/><path class="fr-strip" d="M75.0 12.0L104.6 100.0"/><path class="fr-walk" d="M76.4 13.8L63.4 25.4"/><circle class="fr-dot" cx="63.4" cy="25.4" r="5"/></svg></td><td><span>1,040 ft from the ramp</span></td><td><span>Mezeh Mediterranean Grill</span><span>Buffalo Wing Factory <small>1,160 ft</small></span></td><td><span>5,500 ft asphalt</span><small>CTAF 127.5 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KORF"><th scope="row"><button><b>KORF</b> Norfolk International Airport</button><small>Norfolk, VA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M72 88L73 87L76 89L74 90Z"/><path class="fr-strip" d="M55.1 86.7L112.9 12.0"/><path class="fr-walk" d="M74.4 90.1L79.8 100.0"/><circle class="fr-dot" cx="79.8" cy="100.0" r="5"/></svg></td><td><span>1,070 ft from the ramp</span></td><td><span>Plaza Azteca</span><span>Outlets Pizza &amp; Subs <small>1,460 ft</small></span><span>Kung Pao Wok <small>1,470 ft</small></span><small>and 3 more</small></td><td><span>9,001 ft asphalt</span><small>100LL, Jet A</small></td></tr>
+<tr data-entry id="KRIC"><th scope="row"><button><b>KRIC</b> Richmond International Airport</button><small>Richmond, VA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M50 21L50 22L53 22L52 20Z"/><path class="fr-strip" d="M77.0 21.8L126.7 100.0"/><path class="fr-strip" d="M58.9 88.4L74.7 22.2"/><path class="fr-walk" d="M49.8 21.0L41.3 12.0"/><circle class="fr-dot" cx="41.3" cy="12.0" r="5"/></svg></td><td><span>1,210 ft from the ramp</span></td><td><span>El Torito Mexican Restaurant &amp; Grill</span><span>Roberto Italian Restaurant <small>1,300 ft</small></span><span>Waffle House <small>1,530 ft</small></span><small>and 1 more</small></td><td><span>9,003 ft asphalt</span><small>100LL, Jet A</small></td></tr>
+<tr data-entry id="KDAN"><th scope="row"><button><b>KDAN</b> Danville Regional Airport</button><small>Danville, VA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M63 44L66 43L70 31L65 30L60 26L64 37Z"/><path class="fr-strip" d="M56.6 100.0L78.1 26.1"/><path class="fr-strip" d="M69.6 27.5L111.4 56.4"/><path class="fr-walk" d="M66.4 29.2L74.6 12.0"/><circle class="fr-dot" cx="74.6" cy="12.0" r="5"/></svg></td><td><span>1,460 ft from the ramp</span></td><td><span>Jimador's Mexican Grill</span><span>Great Wall <small>1,510 ft</small></span><span>Isabel's Pizza <small>1,570 ft</small></span><small>and 1 more</small></td><td><span>5,900 ft asphalt</span><small>CTAF 123.05 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KOFP"><th scope="row"><button><b>KOFP</b> Hanover County Municipal Airport</button><small>Richmond/Ashland, VA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M79 54L86 66L90 64L95 72L98 70L86 49Z"/><path class="fr-strip" d="M73.6 12.0L124.8 100.0"/><path class="fr-walk" d="M79.1 53.7L43.2 58.5"/><circle class="fr-dot" cx="43.2" cy="58.5" r="5"/></svg></td><td><span>1,920 ft from the ramp</span></td><td><span>Center of the Universe Brewing Company</span></td><td><span>5,402 ft asphalt</span><small>CTAF 122.7 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KLUA"><th scope="row"><button><b>KLUA</b> Luray Caverns Airport</button><small>Luray, VA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M91 48L93 45L91 44L88 48Z"/><path class="fr-strip" d="M59.4 82.8L108.0 12.0"/><path class="fr-walk" d="M90.2 49.8L108.6 100.0"/><circle class="fr-dot" cx="108.6" cy="100.0" r="5"/></svg></td><td><span>1,950 ft from the ramp</span></td><td><span>Anthony's Pizza</span></td><td><span>3,126 ft asphalt</span><small>CTAF 122.8 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KPHF"><th scope="row"><button><b>KPHF</b> Newport News Williamsburg International Airport</button><small>Newport News, VA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M70 78L60 85L58 90L62 91L73 83Z"/><path class="fr-strip" d="M43.8 85.5L124.2 34.6"/><path class="fr-strip" d="M50.6 88.0L67.8 12.0"/><path class="fr-walk" d="M73.0 83.2L93.8 100.0"/><circle class="fr-dot" cx="93.8" cy="100.0" r="5"/></svg></td><td><span>2,240 ft from the ramp</span></td><td><span>Vineyards Trattoria &amp; Pizzeria</span><span>Thaiger Express, Pho &amp; Thai Cafe <small>2,280 ft</small></span><span>Donatos Pizza <small>2,440 ft</small></span></td><td><span>8,003 ft asphalt</span><small>CTAF 118.7 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KLYH"><th scope="row"><button><b>KLYH</b> Lynchburg Regional Airport - Preston Glenn Field</button><small>Lynchburg, VA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M82 13L85 12L87 17L84 18Z"/><path class="fr-strip" d="M54.2 100.0L94.5 23.3"/><path class="fr-strip" d="M79.1 13.8L92.4 52.9"/><path class="fr-walk" d="M86.9 16.9L113.8 12.0"/><circle class="fr-dot" cx="113.8" cy="12.0" r="5"/></svg></td><td><span>2,250 ft from the ramp</span></td><td><span>Chili's</span></td><td><span>7,100 ft asphalt</span><small>CTAF 127.65 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="W13"><th scope="row"><button><b>W13</b> Eagle's Nest Airport</button><small>Waynesboro, VA</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-strip" d="M51.6 100.0L86.5 72.9"/><circle class="fr-dot" cx="116.4" cy="12.0" r="5"/></svg></td><td><span>2,580 ft from the airport boundary</span></td><td><span>Iguana Azul Mexican Restaurant</span></td><td><span>2,004 ft asphalt</span><small>CTAF 123.05 · 100LL</small></td></tr>
+        </tbody></table></div>
+        <p class="aw-empty" id="fr-empty" hidden></p>
+        <p class="fr-all"><button type="button" class="btn btn-ghost" id="fr-all" hidden>Show all 13 airports</button></p>
+        <p class="fr-source">Distances are straight lines. Restaurants <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>: <a href="/tools/airport-restaurants-near-me-data.json">data file</a>. Runways, CTAF and fuel: FAA, effective 24 December 2026.</p>
+      </section>
+
+      <div class="prose">
+        <section class="in-app">
+          <div>
+            <h2>The weather at home and at lunch, on one screen</h2>
+            <p>Aviation Weather is an iPhone app for pilots. It shows the decoded METAR and TAF for your departure and destination, the hazards between them, and the crosswind on your runway against your own limits. All of that is free.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/route.webp" alt="Route screen of the Aviation Weather app with the weather at the departure and the destination" width="330" height="717" loading="lazy"></div>
+        </section>
+        <section>
+          <h2>Next door</h2>
+          <p class="aw-links"><a href="/tools/airport-restaurants-near-me.html?state=kentucky">Kentucky</a><a href="/tools/airport-restaurants-near-me.html?state=maryland-delaware-dc">Maryland, Delaware and DC</a><a href="/tools/airport-restaurants-near-me/north-carolina.html">North Carolina</a><a href="/tools/airport-restaurants-near-me.html?state=tennessee">Tennessee</a><a href="/tools/airport-restaurants-near-me.html?state=west-virginia">West Virginia</a><a href="/tools/airport-restaurants-near-me.html">All US airport restaurants</a></p>
+        </section>
+        <section class="aw-end">
+          <h2>Check both airports before you go</h2>
+          <p>Aviation Weather puts the METAR, TAF and hazards for the whole flight on your iPhone. No account.</p>
+          <a class="btn btn-sign" href="/">See Aviation Weather</a>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

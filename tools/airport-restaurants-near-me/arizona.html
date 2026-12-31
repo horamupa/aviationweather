@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arizona $100 Hamburger: Fly-In Airport Restaurants</title>
+  <meta name="description" content="23 airports in Arizona for a $100 hamburger, 6 with a restaurant on the field: feet from the ramp, runway diagram, CTAF, fuel and live weather.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/airport-restaurants-near-me/arizona.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="$100 hamburger in Arizona: airport restaurants to fly to">
+  <meta property="og:description" content="23 airports in Arizona for a $100 hamburger, 6 with a restaurant on the field: feet from the ramp, runway diagram, CTAF, fuel and live weather.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/airport-restaurants-near-me/arizona.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/awos-asos-phone-numbers.css">
+  <link rel="stylesheet" href="/tools/airport-restaurants-near-me.css">
+  <script type="module" src="/tools/airport-restaurants-near-me.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" class="aw">
+    <div class="tool-head">
+      <div class="wrap">
+        <h1>$100 hamburger in Arizona: airport restaurants to fly to</h1>
+        <p class="lede">23 airports with a restaurant on the field or within half a mile of it: 6 on the field, 11 with a place open for breakfast. The shortest walk is Hangar Cafe at KCHD, on the field, 20 ft from the ramp. The longest runway is 10,996 ft asphalt at KTUS.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <section class="tool fr-tool" aria-label="Find a fly-in restaurant" data-state="arizona">
+        <form class="fr-from" id="fr-form">
+          <div class="fr-search"><label for="fr-from">From</label><input id="fr-from" type="search" placeholder="KAPA, PDK, San Carlos" autocomplete="off" autocapitalize="characters" spellcheck="false"><div class="matches"></div></div>
+          <button type="button" class="btn btn-ghost" id="fr-near">Near me</button>
+          <div><label for="fr-max">Within</label><select id="fr-max"><option value="">Any distance</option><option value="50">50 NM</option><option value="100">100 NM</option><option value="200">200 NM</option><option value="300">300 NM</option></select></div>
+          <div><label for="fr-length">Runway at least</label><select id="fr-length"><option value="">Any</option><option value="2000">2,000 ft</option><option value="3000">3,000 ft</option><option value="4000">4,000 ft</option></select></div>
+        </form>
+        <div class="fr-toggles"><button type="button" data-filter="field" aria-pressed="false">On the field</button><button type="button" data-filter="breakfast" aria-pressed="false">Breakfast</button><button type="button" data-filter="hard" aria-pressed="false">Hard surface</button><button type="button" data-filter="vfr" aria-pressed="false">VFR now</button></div>
+        <p class="fr-say" id="fr-say" role="status"></p>
+        <div class="fr-map-box">
+          <svg id="fr-map" class="fr-map" role="group" aria-label="Map of the airports with a restaurant. The table below lists the same airports."><g id="fr-land"></g><g id="fr-west"></g><g id="fr-east"></g><g id="fr-marks"></g></svg>
+          <div class="fr-zoom"><button type="button" id="fr-in" aria-label="Zoom in">+</button><button type="button" id="fr-out" aria-label="Zoom out">−</button></div>
+          <a class="fr-credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+        </div>
+        <p class="fr-legend"><span><i class="fr-key fr-round"></i>On the field</span><span><i class="fr-key fr-square"></i>Walk</span><span class="fr-vfr"><i class="fr-key fr-round"></i>VFR</span><span class="fr-mvfr"><i class="fr-key fr-round"></i>MVFR</span><span class="fr-ifr"><i class="fr-key fr-round"></i>IFR</span><span class="fr-lifr"><i class="fr-key fr-round"></i>LIFR</span><span class="fr-none"><i class="fr-key fr-round"></i>No report</span></p>
+        <div id="fr-card" tabindex="-1"></div>
+        <div class="aw-filters fr-filters"><input type="search" id="fr-query" aria-label="Search airports and restaurants" placeholder="Code, city, restaurant or cuisine" autocomplete="off"><select id="fr-sort" aria-label="Order"><option value="ramp">Closest to the ramp</option><option value="miles">Closest to From</option><option value="runway">Longest runway</option></select></div>
+        <div class="fr-bar-row"><p class="aw-count" id="fr-count" role="status">23 airports</p><p class="fr-files"><button type="button" class="btn btn-ghost btn-small" id="fr-kml">Download KML</button><button type="button" class="btn btn-ghost btn-small" id="fr-gpx">Download GPX</button><button type="button" class="btn btn-ghost btn-small" id="fr-link">Copy link</button></p></div>
+        <p class="fr-hint">ForeFlight imports the <a href="https://foreflight.com/support/content-packs/">KML as a map layer or as waypoints</a>.</p>
+        <p class="fr-safe"><b>Never cross a runway or taxiway on foot: ask the FBO for the gate.</b> Call the restaurant before you go.</p>
+        <div class="scroll"><table class="aw-table fr-table"><thead><tr><th scope="col">Airport</th><th scope="col">Runways and restaurant</th><th scope="col">From the ramp</th><th scope="col">Restaurants</th><th scope="col">Longest runway</th><th scope="col" class="fr-miles" hidden>Distance</th><th scope="col" class="fr-now" hidden>Weather</th></tr></thead><tbody class="fr-late">
+<tr data-entry id="KCHD"><th scope="row"><button><b>KCHD</b> Chandler Municipal Airport</button><small>Chandler, AZ</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M84 36L102 21L106 21L106 13L101 13L101 8L83 8L83 29L78 28L78 25L82 25L82 22L69 24L69 29L75 29L75 31L68 30L59 37L59 42L47 51L55 61Z"/><path class="fr-strip" d="M61.2 86.2L148.2 12.0"/><path class="fr-strip" d="M19.8 100.0L98.4 32.9"/><path class="fr-walk" d="M78.6 27.9L78.6 27.4"/><circle class="fr-dot" cx="78.6" cy="27.4" r="5"/></svg></td><td><b class="fr-field">On the field</b><span>20 ft from the ramp</span></td><td><span>Hangar Cafe</span><span>Pakusan Sushi &amp; Grill <small>2,510 ft</small></span><span>Moreno's Mexican Grill <small>2,560 ft</small></span><small>and 1 more</small></td><td><span>4,870 ft asphalt</span><small>CTAF 126.1 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KHII"><th scope="row"><button><b>KHII</b> Lake Havasu City Airport</button><small>Lake Havasu City, AZ</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M74 53L75 53L68 58L71 61L70 64L73 63L72 64L75 65L71 68L74 68L74 69L76 73L81 70L78 73L78 74L82 74L85 77L88 75L73 50L72 50L70 47L71 51L69 47L70 51L67 46L69 52L66 47L66 50L63 49L66 54L67 51L68 54L70 55Z"/><path class="fr-strip" d="M58.3 12.0L109.7 100.0"/><path class="fr-walk" d="M72.5 64.1L72.0 64.5"/><circle class="fr-dot" cx="72.0" cy="64.5" r="5"/></svg></td><td><b class="fr-field">On the field</b><span>50 ft from the ramp</span></td><td><span>Hangar 24 Craft Brewing</span><span>Northside Grille <small>1,710 ft</small></span></td><td><span>8,000 ft asphalt</span><small>CTAF 122.7 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KPAN"><th scope="row"><button><b>KPAN</b> Payson Airport</button><small>Payson, AZ</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M95 58L101 57L102 61L96 62Z"/><path class="fr-strip" d="M12.0 74.1L156.0 37.9"/><path class="fr-walk" d="M97.7 61.7L97.6 63.0"/><circle class="fr-dot" cx="97.6" cy="63.0" r="5"/></svg></td><td><b class="fr-field">On the field</b><span>50 ft from the ramp</span></td><td><span>Crosswinds Restaurant</span></td><td><span>5,504 ft asphalt</span><small>CTAF 122.8 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KIGM"><th scope="row"><button><b>KIGM</b> Kingman Airport</button><small>Kingman, AZ</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M20 86L21 91L50 93L91 50L92 42L86 42L86 48L49 85Z"/><path class="fr-strip" d="M52.8 100.0L115.2 37.3"/><path class="fr-strip" d="M99.3 12.0L99.3 99.3"/><path class="fr-walk" d="M68.8 65.6L67.9 64.7"/><circle class="fr-dot" cx="67.9" cy="64.7" r="5"/></svg></td><td><b class="fr-field">On the field</b><span>90 ft from the ramp</span></td><td><span>Kingman Airport Cafe</span></td><td><span>6,827 ft asphalt</span><small>CTAF 122.8 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KSEZ"><th scope="row"><button><b>KSEZ</b> Sedona Airport</button><small>Sedona, AZ</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M63 43L70 50L78 40L84 45L70 59L64 53L54 61L50 56Z"/><path class="fr-strip" d="M39.0 100.0L129.0 12.0"/><path class="fr-walk" d="M79.7 41.1L81.4 39.3"/><circle class="fr-dot" cx="81.4" cy="39.3" r="5"/></svg></td><td><span>100 ft from the ramp</span></td><td><span>Mesa Grill</span></td><td><span>5,132 ft asphalt</span><small>CTAF 123.0 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KSDL"><th scope="row"><button><b>KSDL</b> Scottsdale Airport</button><small>Scottsdale, AZ</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M39 95L42 95L80 55L73 48L69 52L72 53L70 56L69 57L68 56L57 69L55 68L57 70L48 79L49 80L45 77L41 80L44 84L41 88L41 85L39 85L38 96Z"/><path class="fr-strip" d="M43.5 100.0L128.0 12.0"/><path class="fr-walk" d="M41.5 80.2L40.0 79.6"/><circle class="fr-dot" cx="40.0" cy="79.6" r="5"/></svg></td><td><span>110 ft from the ramp</span></td><td><span>Volanti</span><span>Café Paris <small>1,100 ft</small></span><span>SugarJam The Southern Kitchen <small>1,140 ft</small></span><small>and 5 more</small></td><td><span>8,249 ft asphalt</span><small>CTAF 119.9 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KAVQ"><th scope="row"><button><b>KAVQ</b> Marana Regional Airport</button><small>Marana, AZ</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M90 87L93 88L93 95L84 96L84 98L78 96L71 101L66 100L75 95L74 92L77 90L75 89L87 80L97 79Z"/><path class="fr-strip" d="M44.1 12.0L123.9 93.5"/><path class="fr-strip" d="M61.0 97.8L106.8 52.6"/><path class="fr-walk" d="M74.4 99.0L77.3 100.0"/><circle class="fr-dot" cx="77.3" cy="100.0" r="5"/></svg></td><td><b class="fr-field">On the field</b><span>190 ft from the ramp</span></td><td><span>Sky Rider Cafe</span></td><td><span>6,901 ft asphalt</span><small>CTAF 123.0 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KPRC"><th scope="row"><button><b>KPRC</b> Prescott Regional Airport - Ernest A. Love Field</button><small>Prescott, AZ</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M80 89L83 86L78 82L79 81L77 79L74 82Z"/><path class="fr-strip" d="M54.8 90.2L108.5 28.8"/><path class="fr-strip" d="M54.9 65.7L87.3 100.0"/><path class="fr-strip" d="M82.2 47.4L113.2 12.0"/><path class="fr-walk" d="M81.7 85.1L83.1 83.7"/><circle class="fr-dot" cx="83.1" cy="83.7" r="5"/></svg></td><td><span>190 ft from the ramp</span></td><td><span>Eagles Cafe</span><span>Suzie's Skyway Restaurant <small>310 ft</small></span><span>Manzita Grill <small>2,260 ft</small></span></td><td><span>7,619 ft asphalt</span><small>CTAF 125.3 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="L41"><th scope="row"><button><b>L41</b> Marble Canyon Airport</button><small>Marble Canyon, AZ</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M115 25L123 21L122 20Z"/><path class="fr-strip" d="M45.3 100.0L108.3 30.2"/><path class="fr-walk" d="M121.6 19.6L122.7 12.0"/><circle class="fr-dot" cx="122.7" cy="12.0" r="5"/></svg></td><td><span>300 ft from the ramp</span></td><td><span>Lonley Jackrabbit and Lodge Front desk</span></td><td><span>3,715 ft asphalt</span><small>CTAF 122.9</small></td></tr>
+<tr data-entry id="KFFZ"><th scope="row"><button><b>KFFZ</b> Falcon Field</button><small>Mesa, AZ</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M70 91L73 91L73 93L70 93Z"/><path class="fr-strip" d="M46.5 74.3L122.1 13.1"/><path class="fr-strip" d="M45.9 57.6L102.2 12.0"/><path class="fr-walk" d="M73.3 93.4L83.1 100.0"/><circle class="fr-dot" cx="83.1" cy="100.0" r="5"/></svg></td><td><span>620 ft from the ramp</span></td><td><span>The Monastery</span><span>Milano's Pizzeria <small>760 ft</small></span><span>Morning Glory Brunchery <small>840 ft</small></span><small>and 3 more</small></td><td><span>5,100 ft asphalt</span><small>CTAF 124.6 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="40G"><th scope="row"><button><b>40G</b> Valle Airport</button><small>Grand Canyon, AZ</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M99 54L108 74L110 75L111 70L116 71L117 65L112 64L111 55Z"/><path class="fr-strip" d="M50.4 100.0L84.3 12.0"/><path class="fr-walk" d="M110.7 55.1L117.6 30.5"/><circle class="fr-dot" cx="117.6" cy="30.5" r="5"/></svg></td><td><span>1,140 ft from the ramp</span></td><td><span>Fred’s Diner</span><span>Grand Canyon Restaurant &amp; Bar <small>1,490 ft</small></span></td><td><span>4,199 ft asphalt</span><small>CTAF 122.8</small></td></tr>
+<tr data-entry id="E60"><th scope="row"><button><b>E60</b> Eloy Municipal Airport</button><small>Eloy, AZ</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M89 58L92 62L78 79L75 79Z"/><path class="fr-strip" d="M43.9 100.0L111.5 12.0"/><path class="fr-walk" d="M92.1 60.8L124.1 77.1"/><circle class="fr-dot" cx="124.1" cy="77.1" r="5"/></svg></td><td><span>1,260 ft from the ramp</span></td><td><span>Bent Prop Saloon &amp; Cookery</span></td><td><span>3,901 ft asphalt</span><small>CTAF 122.8 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="P19"><th scope="row"><button><b>P19</b> Stellar Airpark</button><small>Chandler, AZ</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M73 53L75 53L75 57L61 57L61 53Z"/><path class="fr-strip" d="M78.9 12.0L78.9 100.0"/><path class="fr-walk" d="M75.0 53.1L93.0 34.5"/><circle class="fr-dot" cx="93.0" cy="34.5" r="5"/></svg></td><td><b class="fr-field">On the field</b><span>1,300 ft from the ramp</span></td><td><span>Momentto Caffe</span></td><td><span>4,417 ft asphalt</span><small>CTAF 122.975 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="P14"><th scope="row"><button><b>P14</b> Holbrook Municipal Airport</button><small>Holbrook, AZ</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M70 75L72 78L58 93L56 92L59 88Z"/><path class="fr-strip" d="M52.4 89.7L116.4 12.0"/><path class="fr-strip is-soft" d="M51.6 56.2L93.0 80.5"/><path class="fr-walk" d="M68.8 82.1L90.9 100.0"/><circle class="fr-dot" cx="90.9" cy="100.0" r="5"/></svg></td><td><span>1,890 ft from the ramp</span></td><td><span>Denny's</span><span>Mesa Italiana Restaurant <small>2,030 ft</small></span><span>Mesa Sports Bar <small>2,030 ft</small></span><small>and 2 more</small></td><td><span>6,698 ft asphalt</span><small>CTAF 122.8 · 100LL</small></td></tr>
+<tr data-entry id="P52"><th scope="row"><button><b>P52</b> Cottonwood Airport</button><small>Cottonwood, AZ</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M54 14L68 46L60 49L49 17Z"/><path class="fr-strip" d="M58.3 12.0L98.0 100.0"/><path class="fr-walk" d="M67.5 46.1L109.7 31.4"/><circle class="fr-dot" cx="109.7" cy="31.4" r="5"/></svg></td><td><span>1,970 ft from the ramp</span></td><td><span>BV's Italian Kitchen</span></td><td><span>4,250 ft asphalt</span><small>CTAF 122.7 · 100LL</small></td></tr>
+<tr data-entry id="P23"><th scope="row"><button><b>P23</b> Seligman Airport</button><small>Seligman, AZ</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M84 58L82 54L73 61L75 65Z"/><path class="fr-strip" d="M39.8 78.8L128.2 12.0"/><path class="fr-walk" d="M77.8 62.8L106.5 100.0"/><circle class="fr-dot" cx="106.5" cy="100.0" r="5"/></svg></td><td><span>2,030 ft from the ramp</span></td><td><span>Roadkill Cafe</span><span>Westside LILO'S Cafe <small>2,150 ft</small></span></td><td><span>4,800 ft asphalt</span><small>CTAF 122.9</small></td></tr>
+<tr data-entry id="KPGA"><th scope="row"><button><b>KPGA</b> Page Municipal Airport</button><small>Page, AZ</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M101 74L97 73L95 65L96 64L94 64L92 55L84 56L84 55L79 55L75 36L79 38L79 35L89 33L92 43L95 43Z"/><path class="fr-strip" d="M94.9 12.0L110.2 100.0"/><path class="fr-strip" d="M77.6 32.0L110.2 27.5"/><path class="fr-walk" d="M78.8 55.4L57.8 79.2"/><circle class="fr-dot" cx="57.8" cy="79.2" r="5"/></svg></td><td><span>2,120 ft from the ramp</span></td><td><span>Ranch House Grille</span><span>Bonkers <small>2,290 ft</small></span></td><td><span>5,950 ft asphalt</span><small>CTAF 122.8 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KIWA"><th scope="row"><button><b>KIWA</b> Mesa Gateway Airport</button><small>Phoenix, AZ</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M19 27L16 24L15 27L17 29Z"/><path class="fr-strip" d="M32.2 12.0L118.1 100.0"/><path class="fr-strip" d="M57.3 12.3L141.5 98.6"/><path class="fr-strip" d="M73.9 12.3L150.7 91.1"/><path class="fr-walk" d="M17.3 28.8L20.3 54.0"/><circle class="fr-dot" cx="20.3" cy="54.0" r="5"/></svg></td><td><span>2,150 ft from the ramp</span></td><td><span>Citrus Dining Pavilion</span><span>Choolah Indian BBQ <small>2,380 ft</small></span><span>Cogburns <small>2,570 ft</small></span></td><td><span>10,401 ft concrete</span><small>CTAF 120.6 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KTUS"><th scope="row"><button><b>KTUS</b> Tucson International Airport</button><small>Tucson, AZ</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M83 23L85 24L85 23L87 23L87 22L86 22L87 20L87 19L86 21L85 20L83 21Z"/><path class="fr-strip" d="M67.6 40.6L126.6 100.0"/><path class="fr-strip" d="M41.4 57.8L79.0 20.1"/><path class="fr-walk" d="M87.3 19.9L102.9 12.0"/><circle class="fr-dot" cx="102.9" cy="12.0" r="5"/></svg></td><td><span>2,300 ft from the ramp</span></td><td><span>Denny's</span><span>Jerry Bob's Family Restaurant <small>2,480 ft</small></span><span>Pizza Hut <small>2,580 ft</small></span></td><td><span>10,996 ft asphalt</span><small>100LL, Jet A</small></td></tr>
+<tr data-entry id="KDVT"><th scope="row"><button><b>KDVT</b> Phoenix Deer Valley Airport</button><small>Phoenix, AZ</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M45 62L45 60L43 60L43 62Z"/><path class="fr-strip" d="M44.3 57.5L156.0 49.6"/><path class="fr-strip" d="M72.7 45.9L134.0 41.6"/><path class="fr-walk" d="M43.3 61.9L12.0 70.4"/><circle class="fr-dot" cx="12.0" cy="70.4" r="5"/></svg></td><td><span>2,370 ft from the ramp</span></td><td><span>Da Valley Grill</span></td><td><span>8,196 ft asphalt</span><small>CTAF 118.4 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KSOW"><th scope="row"><button><b>KSOW</b> Show Low Regional Airport</button><small>Show Low, AZ</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M25 54L22 49L21 53Z"/><path class="fr-strip" d="M21.1 46.2L156.0 12.3"/><path class="fr-strip" d="M87.6 68.9L143.9 17.5"/><path class="fr-walk" d="M22.0 54.3L12.0 99.7"/><circle class="fr-dot" cx="12.0" cy="99.7" r="5"/></svg></td><td><span>2,400 ft from the ramp</span></td><td><span>Banditos</span></td><td><span>7,202 ft asphalt</span><small>CTAF 123.0 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="P20"><th scope="row"><button><b>P20</b> Avi Suquilla Airport</button><small>Parker, AZ</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M95 24L92 22L80 46L84 48Z"/><path class="fr-strip" d="M82.8 100.0L126.0 12.0"/><path class="fr-walk" d="M79.8 46.4L42.0 34.2"/><circle class="fr-dot" cx="42.0" cy="34.2" r="5"/></svg></td><td><span>2,540 ft from the ramp</span></td><td><span>El Sarape</span></td><td><span>6,250 ft asphalt</span><small>CTAF 122.725 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KRQE"><th scope="row"><button><b>KRQE</b> Window Rock Airport</button><small>Window Rock, AZ</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-strip" d="M51.4 100.0L99.1 29.2"/><circle class="fr-dot" cx="116.6" cy="12.0" r="5"/></svg></td><td><span>1,330 ft from the airport boundary</span></td><td><span>Pizza Hut</span><span>Cocina de Dominguez <small>1,900 ft</small></span><span>The Bistro <small>2,000 ft</small></span></td><td><span>7,000 ft asphalt</span><small>CTAF 122.8</small></td></tr>
+        </tbody></table></div>
+        <p class="aw-empty" id="fr-empty" hidden></p>
+        <p class="fr-all"><button type="button" class="btn btn-ghost" id="fr-all" hidden>Show all 23 airports</button></p>
+        <p class="fr-source">Distances are straight lines. Restaurants <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>: <a href="/tools/airport-restaurants-near-me-data.json">data file</a>. Runways, CTAF and fuel: FAA, effective 24 December 2026.</p>
+      </section>
+
+      <div class="prose">
+        <section class="in-app">
+          <div>
+            <h2>The weather at home and at lunch, on one screen</h2>
+            <p>Aviation Weather is an iPhone app for pilots. It shows the decoded METAR and TAF for your departure and destination, the hazards between them, and the crosswind on your runway against your own limits. All of that is free.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/route.webp" alt="Route screen of the Aviation Weather app with the weather at the departure and the destination" width="330" height="717" loading="lazy"></div>
+        </section>
+        <section>
+          <h2>Next door</h2>
+          <p class="aw-links"><a href="/tools/airport-restaurants-near-me/california.html">California</a><a href="/tools/airport-restaurants-near-me.html?state=nevada">Nevada</a><a href="/tools/airport-restaurants-near-me.html?state=new-mexico">New Mexico</a><a href="/tools/airport-restaurants-near-me.html?state=utah">Utah</a><a href="/tools/airport-restaurants-near-me.html">All US airport restaurants</a></p>
+        </section>
+        <section class="aw-end">
+          <h2>Check both airports before you go</h2>
+          <p>Aviation Weather puts the METAR, TAF and hazards for the whole flight on your iPhone. No account.</p>
+          <a class="btn btn-sign" href="/">See Aviation Weather</a>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

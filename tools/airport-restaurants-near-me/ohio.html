@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ohio $100 Hamburger: Fly-In Airport Restaurants</title>
+  <meta name="description" content="23 airports in Ohio for a $100 hamburger, 5 with a restaurant on the field: feet from the ramp, runway diagram, CTAF, fuel and live weather.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/airport-restaurants-near-me/ohio.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="$100 hamburger in Ohio: airport restaurants to fly to">
+  <meta property="og:description" content="23 airports in Ohio for a $100 hamburger, 5 with a restaurant on the field: feet from the ramp, runway diagram, CTAF, fuel and live weather.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/airport-restaurants-near-me/ohio.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/awos-asos-phone-numbers.css">
+  <link rel="stylesheet" href="/tools/airport-restaurants-near-me.css">
+  <script type="module" src="/tools/airport-restaurants-near-me.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" class="aw">
+    <div class="tool-head">
+      <div class="wrap">
+        <h1>$100 hamburger in Ohio: airport restaurants to fly to</h1>
+        <p class="lede">23 airports with a restaurant on the field or within half a mile of it: 5 on the field, 3 with a place open for breakfast. The shortest walk is Airport Cafe at I74, on the field, 20 ft from the ramp. The longest runway is 10,901 ft asphalt at KDAY.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <section class="tool fr-tool" aria-label="Find a fly-in restaurant" data-state="ohio">
+        <form class="fr-from" id="fr-form">
+          <div class="fr-search"><label for="fr-from">From</label><input id="fr-from" type="search" placeholder="KAPA, PDK, San Carlos" autocomplete="off" autocapitalize="characters" spellcheck="false"><div class="matches"></div></div>
+          <button type="button" class="btn btn-ghost" id="fr-near">Near me</button>
+          <div><label for="fr-max">Within</label><select id="fr-max"><option value="">Any distance</option><option value="50">50 NM</option><option value="100">100 NM</option><option value="200">200 NM</option><option value="300">300 NM</option></select></div>
+          <div><label for="fr-length">Runway at least</label><select id="fr-length"><option value="">Any</option><option value="2000">2,000 ft</option><option value="3000">3,000 ft</option><option value="4000">4,000 ft</option></select></div>
+        </form>
+        <div class="fr-toggles"><button type="button" data-filter="field" aria-pressed="false">On the field</button><button type="button" data-filter="breakfast" aria-pressed="false">Breakfast</button><button type="button" data-filter="hard" aria-pressed="false">Hard surface</button><button type="button" data-filter="vfr" aria-pressed="false">VFR now</button></div>
+        <p class="fr-say" id="fr-say" role="status"></p>
+        <div class="fr-map-box">
+          <svg id="fr-map" class="fr-map" role="group" aria-label="Map of the airports with a restaurant. The table below lists the same airports."><g id="fr-land"></g><g id="fr-west"></g><g id="fr-east"></g><g id="fr-marks"></g></svg>
+          <div class="fr-zoom"><button type="button" id="fr-in" aria-label="Zoom in">+</button><button type="button" id="fr-out" aria-label="Zoom out">−</button></div>
+          <a class="fr-credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+        </div>
+        <p class="fr-legend"><span><i class="fr-key fr-round"></i>On the field</span><span><i class="fr-key fr-square"></i>Walk</span><span class="fr-vfr"><i class="fr-key fr-round"></i>VFR</span><span class="fr-mvfr"><i class="fr-key fr-round"></i>MVFR</span><span class="fr-ifr"><i class="fr-key fr-round"></i>IFR</span><span class="fr-lifr"><i class="fr-key fr-round"></i>LIFR</span><span class="fr-none"><i class="fr-key fr-round"></i>No report</span></p>
+        <div id="fr-card" tabindex="-1"></div>
+        <div class="aw-filters fr-filters"><input type="search" id="fr-query" aria-label="Search airports and restaurants" placeholder="Code, city, restaurant or cuisine" autocomplete="off"><select id="fr-sort" aria-label="Order"><option value="ramp">Closest to the ramp</option><option value="miles">Closest to From</option><option value="runway">Longest runway</option></select></div>
+        <div class="fr-bar-row"><p class="aw-count" id="fr-count" role="status">23 airports</p><p class="fr-files"><button type="button" class="btn btn-ghost btn-small" id="fr-kml">Download KML</button><button type="button" class="btn btn-ghost btn-small" id="fr-gpx">Download GPX</button><button type="button" class="btn btn-ghost btn-small" id="fr-link">Copy link</button></p></div>
+        <p class="fr-hint">ForeFlight imports the <a href="https://foreflight.com/support/content-packs/">KML as a map layer or as waypoints</a>.</p>
+        <p class="fr-safe"><b>Never cross a runway or taxiway on foot: ask the FBO for the gate.</b> Call the restaurant before you go.</p>
+        <div class="scroll"><table class="aw-table fr-table"><thead><tr><th scope="col">Airport</th><th scope="col">Runways and restaurant</th><th scope="col">From the ramp</th><th scope="col">Restaurants</th><th scope="col">Longest runway</th><th scope="col" class="fr-miles" hidden>Distance</th><th scope="col" class="fr-now" hidden>Weather</th></tr></thead><tbody class="fr-late">
+<tr data-entry id="I74"><th scope="row"><button><b>I74</b> Grimes Field</button><small>Urbana, OH</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M99 50L104 49L104 63L102 63L100 59Z"/><path class="fr-strip" d="M64.3 100.0L92.6 12.0"/><path class="fr-strip is-soft" d="M66.5 91.0L75.2 28.5"/><path class="fr-walk" d="M103.4 54.2L103.7 53.9"/><circle class="fr-dot" cx="103.7" cy="53.9" r="5"/></svg></td><td><b class="fr-field">On the field</b><span>20 ft from the ramp</span></td><td><span>Airport Cafe</span></td><td><span>4,400 ft asphalt</span><small>CTAF 122.7 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KTZR"><th scope="row"><button><b>KTZR</b> Bolton Field</button><small>Columbus, OH</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M84 19L81 17L86 8L93 12L89 19L91 21L87 27L89 29L83 39L79 36L86 27L82 25L84 22L88 24L89 22Z"/><path class="fr-strip" d="M56.4 100.0L111.6 12.0"/><path class="fr-walk" d="M84.4 28.6L83.5 28.1"/><circle class="fr-dot" cx="83.5" cy="28.1" r="5"/></svg></td><td><b class="fr-field">On the field</b><span>50 ft from the ramp</span></td><td><span>JP's Barbecue Ribs and Chicken</span></td><td><span>5,500 ft asphalt</span><small>CTAF 128.1 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KPMH"><th scope="row"><button><b>KPMH</b> Greater Portsmouth Regional Airport</button><small>Portsmouth, OH</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M78 52L77 51L78 62L82 62L82 52Z"/><path class="fr-strip" d="M88.3 12.0L91.6 100.0"/><path class="fr-walk" d="M77.8 58.8L76.4 58.8"/><circle class="fr-dot" cx="76.4" cy="58.8" r="5"/></svg></td><td><b class="fr-field">On the field</b><span>80 ft from the ramp</span></td><td><span>Skyline Family Restaurant</span></td><td><span>5,001 ft asphalt</span><small>CTAF 122.8 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KTSO"><th scope="row"><button><b>KTSO</b> Carroll County-Tolson Airport</button><small>Carrollton, OH</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M44 60L48 60L43 64L42 60L41 64L40 60L39 64L49 62L52 70L55 68L51 60L62 54L64 57L75 51L78 57L80 56L74 42L68 43Z"/><path class="fr-strip" d="M12.0 90.6L156.0 21.4"/><path class="fr-walk" d="M76.2 47.9L80.8 45.8"/><circle class="fr-dot" cx="80.8" cy="45.8" r="5"/></svg></td><td><span>130 ft from the ramp</span></td><td><span>Carroll County Airport Restaurant</span></td><td><span>4,300 ft asphalt</span><small>CTAF 122.7 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KPCW"><th scope="row"><button><b>KPCW</b> Erie-Ottawa International Airport</button><small>Port Clinton, OH</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M121 95L122 97L125 97L129 91L121 92Z"/><path class="fr-strip" d="M25.9 47.4L142.1 32.3"/><path class="fr-strip" d="M109.3 12.0L112.4 95.3"/><path class="fr-walk" d="M121.5 97.3L120.9 100.0"/><circle class="fr-dot" cx="120.9" cy="100.0" r="5"/></svg></td><td><b class="fr-field">On the field</b><span>140 ft from the ramp</span></td><td><span>Tin Goose Diner</span><span>The Sushi Room <small>1,360 ft</small></span></td><td><span>5,646 ft asphalt</span><small>CTAF 122.8 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KLUK"><th scope="row"><button><b>KLUK</b> Cincinnati Municipal Airport Lunken Field</button><small>Cincinnati, OH</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M90 17L89 17L91 15Z"/><path class="fr-strip" d="M85.2 100.0L110.4 34.0"/><path class="fr-strip" d="M57.6 58.4L109.9 30.6"/><path class="fr-walk" d="M89.7 15.2L87.2 12.0"/><circle class="fr-dot" cx="87.2" cy="12.0" r="5"/></svg></td><td><span>360 ft from the ramp</span></td><td><span>Taglio</span><span>Hitching Post <small>1,200 ft</small></span><span>Murray's Tavern <small>1,240 ft</small></span><small>and 5 more</small></td><td><span>6,101 ft asphalt</span><small>CTAF 118.7 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KLNN"><th scope="row"><button><b>KLNN</b> Lake County Executive Airport</button><small>Willoughby, OH</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M46 68L53 62L53 55L45 63L34 63L34 61L30 63L30 68Z"/><path class="fr-strip" d="M33.8 100.0L120.2 12.0"/><path class="fr-strip" d="M42.7 81.2L147.2 82.1"/><path class="fr-walk" d="M30.0 68.2L20.8 67.7"/><circle class="fr-dot" cx="20.8" cy="67.7" r="5"/></svg></td><td><b class="fr-field">On the field</b><span>370 ft from the ramp</span></td><td><span>Coppia</span></td><td><span>5,028 ft asphalt</span><small>CTAF 122.725 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="15G"><th scope="row"><button><b>15G</b> Weltzien Skypark Airport</button><small>Wadsworth, OH</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M82 86L79 88Z"/><path class="fr-strip" d="M62.9 100.0L103.0 12.0"/><path class="fr-walk" d="M82.0 87.1L105.1 99.2"/><circle class="fr-dot" cx="105.1" cy="99.2" r="5"/></svg></td><td><span>650 ft from the ramp</span></td><td><span>Tavanello's Pizza</span></td><td><span>2,410 ft asphalt</span><small>CTAF 123.05 · 100LL</small></td></tr>
+<tr data-entry id="KYNG"><th scope="row"><button><b>KYNG</b> Youngstown Warren Regional Airport</button><small>Youngstown/Warren, OH</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M112 63L110 71L114 75L113 75L116 78L117 76L113 72L114 69L116 69L116 67L114 67L114 65L116 65L116 64L114 64L114 62L120 57L121 59L122 59L121 62L122 62L122 59L124 59L123 55L122 54L119 56Z"/><path class="fr-strip" d="M42.7 12.0L108.8 78.3"/><path class="fr-strip" d="M70.8 100.0L107.5 63.1"/><path class="fr-strip" d="M49.4 29.0L75.1 54.8"/><path class="fr-walk" d="M117.4 75.7L125.3 71.0"/><circle class="fr-dot" cx="125.3" cy="71.0" r="5"/></svg></td><td><span>880 ft from the ramp</span></td><td><span>Second to None Cafe</span></td><td><span>9,003 ft asphalt</span><small>100LL, Jet A</small></td></tr>
+<tr data-entry id="KGAS"><th scope="row"><button><b>KGAS</b> Gallia Meigs Regional Airport</button><small>Gallipolis, OH</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M91 56L94 60L90 65L99 75L92 71L96 78L93 79L84 73L87 67L82 71L81 70L85 64L79 68Z"/><path class="fr-strip" d="M35.5 100.0L132.5 12.0"/><path class="fr-walk" d="M98.7 75.4L125.8 100.0"/><circle class="fr-dot" cx="125.8" cy="100.0" r="5"/></svg></td><td><span>1,120 ft from the ramp</span></td><td><span>Buffalo Wild Wings</span><span>Fuji Express <small>2,470 ft</small></span></td><td><span>3,999 ft asphalt</span><small>CTAF 123.0 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KAKR"><th scope="row"><button><b>KAKR</b> Akron Fulton International Airport</button><small>Akron, OH</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M112 27L104 33L104 35L108 35L108 38L112 38L122 31L121 23L117 23L115 28Z"/><path class="fr-strip" d="M18.5 100.0L149.5 30.0"/><path class="fr-walk" d="M121.1 23.5L145.4 12.0"/><circle class="fr-dot" cx="145.4" cy="12.0" r="5"/></svg></td><td><span>1,140 ft from the ramp</span></td><td><span>Dilly's</span></td><td><span>6,336 ft asphalt</span><small>CTAF 123.075 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KBKL"><th scope="row"><button><b>KBKL</b> Burke Lakefront Airport</button><small>Cleveland, OH</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M60 67L66 75L58 80L55 75L45 81L44 79L45 76Z"/><path class="fr-strip" d="M41.8 65.2L126.2 12.0"/><path class="fr-strip" d="M43.3 73.1L109.7 31.3"/><path class="fr-walk" d="M58.4 79.8L65.0 100.0"/><circle class="fr-dot" cx="65.0" cy="100.0" r="5"/></svg></td><td><span>1,400 ft from the ramp</span></td><td><span>Noble Beast</span><span>David's Grill &amp; Bar <small>1,540 ft</small></span><span>Danny's Deli &amp; Restaurant <small>2,010 ft</small></span><small>and 5 more</small></td><td><span>6,604 ft asphalt</span><small>CTAF 124.3 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KDAY"><th scope="row"><button><b>KDAY</b> James M. Cox Dayton International Airport</button><small>Dayton, OH</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M136 74L137 74L137 73L140 72L137 72L137 71L136 71Z"/><path class="fr-strip" d="M23.4 85.0L104.0 29.1"/><path class="fr-strip" d="M109.1 12.0L111.1 88.7"/><path class="fr-strip" d="M80.9 100.0L134.8 62.6"/><path class="fr-walk" d="M139.9 72.5L144.6 85.5"/><circle class="fr-dot" cx="144.6" cy="85.5" r="5"/></svg></td><td><span>1,540 ft from the ramp</span></td><td><span>Airline Dairy Creme</span><span>Domino’s Pizza <small>2,040 ft</small></span></td><td><span>10,901 ft asphalt</span><small>100LL, Jet A</small></td></tr>
+<tr data-entry id="KVTA"><th scope="row"><button><b>KVTA</b> Newark Heath Airport</button><small>Newark, OH</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M115 58L112 60L114 63L117 60Z"/><path class="fr-strip" d="M12.0 54.4L124.3 48.3"/><path class="fr-walk" d="M116.6 60.1L156.0 63.7"/><circle class="fr-dot" cx="156.0" cy="63.7" r="5"/></svg></td><td><span>1,630 ft from the ramp</span></td><td><span>Bob Evans</span><span>Applebee's <small>2,220 ft</small></span><span>LongHorn Steakhouse <small>2,410 ft</small></span><small>and 1 more</small></td><td><span>4,649 ft asphalt</span><small>CTAF 122.7 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KMGY"><th scope="row"><button><b>KMGY</b> Dayton-Wright Brothers Airport</button><small>Dayton, OH</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M83 29L82 32L81 32L81 29Z"/><path class="fr-strip" d="M79.3 100.0L109.7 25.1"/><path class="fr-walk" d="M81.4 29.0L58.3 12.0"/><circle class="fr-dot" cx="58.3" cy="12.0" r="5"/></svg></td><td><span>1,780 ft from the ramp</span></td><td><span>BJ's</span><span>Noodles &amp; Company <small>1,800 ft</small></span><span>Another Broken Egg Cafe <small>1,890 ft</small></span><small>and 5 more</small></td><td><span>5,000 ft asphalt</span><small>CTAF 122.8 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="1WF"><th scope="row"><button><b>1WF</b> Waco Field</button><small>Troy, OH</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M80 62L78 63Z"/><path class="fr-strip is-soft" d="M83.3 12.0L91.6 59.8"/><path class="fr-walk" d="M78.4 62.8L76.4 100.0"/><circle class="fr-dot" cx="76.4" cy="100.0" r="5"/></svg></td><td><span>1,830 ft from the ramp</span></td><td><span>Longshots</span></td><td><span>2,385 ft turf</span><small>CTAF 122.9</small></td></tr>
+<tr data-entry id="I73"><th scope="row"><button><b>I73</b> Moraine Air Park</button><small>Dayton, OH</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M49 23L48 18L59 18Z"/><path class="fr-strip" d="M14.5 37.5L153.5 12.0"/><path class="fr-walk" d="M53.8 22.6L67.3 100.0"/><circle class="fr-dot" cx="67.3" cy="100.0" r="5"/></svg></td><td><span>1,940 ft from the ramp</span></td><td><span>Pizza Hut</span></td><td><span>3,500 ft asphalt</span><small>CTAF 122.7 · 100LL</small></td></tr>
+<tr data-entry id="1G3"><th scope="row"><button><b>1G3</b> Kent State University Airport</button><small>Kent, OH</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M58 13L58 21L49 22L47 18L51 18L51 10L56 10L55 13Z"/><path class="fr-strip" d="M58.0 100.0L71.3 12.0"/><path class="fr-walk" d="M57.9 14.0L110.1 15.2"/><circle class="fr-dot" cx="110.1" cy="15.2" r="5"/></svg></td><td><span>2,350 ft from the ramp</span></td><td><span>Applebee's</span><span>Old Carolina <small>2,500 ft</small></span></td><td><span>4,000 ft asphalt</span><small>CTAF 122.725 · 100LL</small></td></tr>
+<tr data-entry id="KMRT"><th scope="row"><button><b>KMRT</b> Union County Airport</button><small>Marysville, OH</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M88 83L88 79L92 79L91 77L100 75L101 81Z"/><path class="fr-strip" d="M29.5 97.5L138.5 84.1"/><path class="fr-strip is-soft" d="M48.6 100.0L113.8 91.9"/><path class="fr-walk" d="M100.4 75.4L105.4 12.0"/><circle class="fr-dot" cx="105.4" cy="12.0" r="5"/></svg></td><td><span>2,440 ft from the ramp</span></td><td><span>Yamato</span><span>Tres Potrillos <small>2,520 ft</small></span></td><td><span>4,218 ft asphalt</span><small>CTAF 123.05 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="3T7"><th scope="row"><button><b>3T7</b> Middle Bass Island Airport</button><small>Middle Bass Island, OH</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M87 5L68 12L110 16L97 13L97 10L87 11Z"/><path class="fr-strip" d="M56.4 16.9L122.1 22.9"/><path class="fr-walk" d="M67.5 12.0L45.9 100.0"/><circle class="fr-dot" cx="45.9" cy="100.0" r="5"/></svg></td><td><span>2,530 ft from the ramp</span></td><td><span>Uncle Joe's Pizza</span></td><td><span>1,852 ft asphalt</span><small>CTAF 122.8</small></td></tr>
+<tr data-entry id="KLHQ"><th scope="row"><button><b>KLHQ</b> Fairfield County Airport</button><small>Lancaster, OH</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M41 31L30 30L29 38L26 38L27 30L21 26L65 29L61 35Z"/><path class="fr-strip" d="M12.0 14.1L156.0 24.3"/><path class="fr-walk" d="M61.0 35.2L100.2 97.9"/><circle class="fr-dot" cx="100.2" cy="97.9" r="5"/></svg></td><td><span>2,560 ft from the ramp</span></td><td><span>Texas Roadhouse</span></td><td><span>5,003 ft asphalt</span><small>CTAF 122.725 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KMWO"><th scope="row"><button><b>KMWO</b> Middletown Regional Airport</button><small>Middletown, OH</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-strip" d="M26.6 100.0L129.0 12.0"/><path class="fr-strip is-soft" d="M22.8 41.4L89.3 35.7"/><circle class="fr-dot" cx="145.2" cy="44.8" r="5"/></svg></td><td><span>330 ft from the airport boundary</span></td><td><span>Frisch's Big Boy</span><span>Naing's Garden <small>1,350 ft</small></span></td><td><span>6,100 ft asphalt</span><small>CTAF 123.0 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="88D"><th scope="row"><button><b>88D</b> Hinde Airport</button><small>Huron, OH</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-strip is-soft" d="M12.0 60.2L94.1 83.8"/><circle class="fr-dot" cx="156.0" cy="28.2" r="5"/></svg></td><td><span>2,310 ft from the airport boundary</span></td><td><span>Costa Azul</span></td><td><span>2,501 ft turf</span><small>CTAF 122.9</small></td></tr>
+        </tbody></table></div>
+        <p class="aw-empty" id="fr-empty" hidden></p>
+        <p class="fr-all"><button type="button" class="btn btn-ghost" id="fr-all" hidden>Show all 23 airports</button></p>
+        <p class="fr-source">Distances are straight lines. Restaurants <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>: <a href="/tools/airport-restaurants-near-me-data.json">data file</a>. Runways, CTAF and fuel: FAA, effective 24 December 2026.</p>
+      </section>
+
+      <div class="prose">
+        <section class="in-app">
+          <div>
+            <h2>The weather at home and at lunch, on one screen</h2>
+            <p>Aviation Weather is an iPhone app for pilots. It shows the decoded METAR and TAF for your departure and destination, the hazards between them, and the crosswind on your runway against your own limits. All of that is free.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/route.webp" alt="Route screen of the Aviation Weather app with the weather at the departure and the destination" width="330" height="717" loading="lazy"></div>
+        </section>
+        <section>
+          <h2>Next door</h2>
+          <p class="aw-links"><a href="/tools/airport-restaurants-near-me.html?state=indiana">Indiana</a><a href="/tools/airport-restaurants-near-me.html?state=kentucky">Kentucky</a><a href="/tools/airport-restaurants-near-me/michigan.html">Michigan</a><a href="/tools/airport-restaurants-near-me/pennsylvania.html">Pennsylvania</a><a href="/tools/airport-restaurants-near-me.html?state=west-virginia">West Virginia</a><a href="/tools/airport-restaurants-near-me.html">All US airport restaurants</a></p>
+        </section>
+        <section class="aw-end">
+          <h2>Check both airports before you go</h2>
+          <p>Aviation Weather puts the METAR, TAF and hazards for the whole flight on your iPhone. No account.</p>
+          <a class="btn btn-sign" href="/">See Aviation Weather</a>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

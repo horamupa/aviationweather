@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wisconsin $100 Hamburger: Fly-In Airport Restaurants</title>
+  <meta name="description" content="25 airports in Wisconsin for a $100 hamburger, 1 with a restaurant on the field: feet from the ramp, runway diagram, CTAF, fuel and live weather.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/airport-restaurants-near-me/wisconsin.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="$100 hamburger in Wisconsin: airport restaurants to fly to">
+  <meta property="og:description" content="25 airports in Wisconsin for a $100 hamburger, 1 with a restaurant on the field: feet from the ramp, runway diagram, CTAF, fuel and live weather.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/airport-restaurants-near-me/wisconsin.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/awos-asos-phone-numbers.css">
+  <link rel="stylesheet" href="/tools/airport-restaurants-near-me.css">
+  <script type="module" src="/tools/airport-restaurants-near-me.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" class="aw">
+    <div class="tool-head">
+      <div class="wrap">
+        <h1>$100 hamburger in Wisconsin: airport restaurants to fly to</h1>
+        <p class="lede">25 airports with a restaurant on the field or within half a mile of it: 1 on the field, 5 with a place open for breakfast. The shortest walk is Sam's Airport Diner at KLNR, on the field, at the ramp. The longest runway is 9,990 ft asphalt at KMKE.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <section class="tool fr-tool" aria-label="Find a fly-in restaurant" data-state="wisconsin">
+        <form class="fr-from" id="fr-form">
+          <div class="fr-search"><label for="fr-from">From</label><input id="fr-from" type="search" placeholder="KAPA, PDK, San Carlos" autocomplete="off" autocapitalize="characters" spellcheck="false"><div class="matches"></div></div>
+          <button type="button" class="btn btn-ghost" id="fr-near">Near me</button>
+          <div><label for="fr-max">Within</label><select id="fr-max"><option value="">Any distance</option><option value="50">50 NM</option><option value="100">100 NM</option><option value="200">200 NM</option><option value="300">300 NM</option></select></div>
+          <div><label for="fr-length">Runway at least</label><select id="fr-length"><option value="">Any</option><option value="2000">2,000 ft</option><option value="3000">3,000 ft</option><option value="4000">4,000 ft</option></select></div>
+        </form>
+        <div class="fr-toggles"><button type="button" data-filter="field" aria-pressed="false">On the field</button><button type="button" data-filter="breakfast" aria-pressed="false">Breakfast</button><button type="button" data-filter="hard" aria-pressed="false">Hard surface</button><button type="button" data-filter="vfr" aria-pressed="false">VFR now</button></div>
+        <p class="fr-say" id="fr-say" role="status"></p>
+        <div class="fr-map-box">
+          <svg id="fr-map" class="fr-map" role="group" aria-label="Map of the airports with a restaurant. The table below lists the same airports."><g id="fr-land"></g><g id="fr-west"></g><g id="fr-east"></g><g id="fr-marks"></g></svg>
+          <div class="fr-zoom"><button type="button" id="fr-in" aria-label="Zoom in">+</button><button type="button" id="fr-out" aria-label="Zoom out">−</button></div>
+          <a class="fr-credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+        </div>
+        <p class="fr-legend"><span><i class="fr-key fr-round"></i>On the field</span><span><i class="fr-key fr-square"></i>Walk</span><span class="fr-vfr"><i class="fr-key fr-round"></i>VFR</span><span class="fr-mvfr"><i class="fr-key fr-round"></i>MVFR</span><span class="fr-ifr"><i class="fr-key fr-round"></i>IFR</span><span class="fr-lifr"><i class="fr-key fr-round"></i>LIFR</span><span class="fr-none"><i class="fr-key fr-round"></i>No report</span></p>
+        <div id="fr-card" tabindex="-1"></div>
+        <div class="aw-filters fr-filters"><input type="search" id="fr-query" aria-label="Search airports and restaurants" placeholder="Code, city, restaurant or cuisine" autocomplete="off"><select id="fr-sort" aria-label="Order"><option value="ramp">Closest to the ramp</option><option value="miles">Closest to From</option><option value="runway">Longest runway</option></select></div>
+        <div class="fr-bar-row"><p class="aw-count" id="fr-count" role="status">25 airports</p><p class="fr-files"><button type="button" class="btn btn-ghost btn-small" id="fr-kml">Download KML</button><button type="button" class="btn btn-ghost btn-small" id="fr-gpx">Download GPX</button><button type="button" class="btn btn-ghost btn-small" id="fr-link">Copy link</button></p></div>
+        <p class="fr-hint">ForeFlight imports the <a href="https://foreflight.com/support/content-packs/">KML as a map layer or as waypoints</a>.</p>
+        <p class="fr-safe"><b>Never cross a runway or taxiway on foot: ask the FBO for the gate.</b> Call the restaurant before you go.</p>
+        <div class="scroll"><table class="aw-table fr-table"><thead><tr><th scope="col">Airport</th><th scope="col">Runways and restaurant</th><th scope="col">From the ramp</th><th scope="col">Restaurants</th><th scope="col">Longest runway</th><th scope="col" class="fr-miles" hidden>Distance</th><th scope="col" class="fr-now" hidden>Weather</th></tr></thead><tbody class="fr-late">
+<tr data-entry id="KLNR"><th scope="row"><button><b>KLNR</b> Tri-County Regional Airport</button><small>Lone Rock, WI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M9 37L18 37L18 32L10 31Z"/><path class="fr-strip" d="M40.6 36.5L156.0 35.7"/><path class="fr-strip" d="M51.7 38.7L51.4 81.6"/><circle class="fr-dot" cx="12.0" cy="30.4" r="5"/></svg></td><td><b class="fr-field">On the field</b><span>At the ramp</span></td><td><span>Sam's Airport Diner</span></td><td><span>5,000 ft asphalt</span><small>CTAF 123.0 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KMKE"><th scope="row"><button><b>KMKE</b> General Mitchell International Airport</button><small>Milwaukee, WI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M91 16L88 16L88 14L91 14L91 15L93 16L103 15L100 17L100 18L91 18Z"/><path class="fr-strip" d="M95.7 100.0L106.0 17.7"/><path class="fr-strip" d="M51.2 74.1L116.3 52.4"/><path class="fr-strip" d="M82.9 16.4L116.8 47.3"/><path class="fr-strip" d="M78.7 32.7L116.4 20.2"/><path class="fr-strip" d="M107.4 73.1L111.7 38.7"/><path class="fr-walk" d="M88.0 13.9L87.7 12.0"/><circle class="fr-dot" cx="87.7" cy="12.0" r="5"/></svg></td><td><span>220 ft from the ramp</span></td><td><span>In Plane View</span><span>The Packing House <small>360 ft</small></span><span>Rocky Rococo <small>450 ft</small></span><small>and 5 more</small></td><td><span>9,990 ft asphalt</span><small>100LL, Jet A</small></td></tr>
+<tr data-entry id="KUES"><th scope="row"><button><b>KUES</b> Waukesha County Airport</button><small>Waukesha, WI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M157 37L132 24L131 19L134 19L138 14L160 33Z"/><path class="fr-strip" d="M12.0 12.4L156.0 43.1"/><path class="fr-strip" d="M125.0 14.9L117.3 99.6"/><path class="fr-walk" d="M143.6 19.1L146.9 14.9"/><circle class="fr-dot" cx="146.9" cy="14.9" r="5"/></svg></td><td><span>230 ft from the ramp</span></td><td><span>Sportz Lounge</span><span>Machine Shed <small>2,240 ft</small></span></td><td><span>6,250 ft concrete</span><small>CTAF 123.7 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KPDC"><th scope="row"><button><b>KPDC</b> Prairie Du Chien Municipal Airport</button><small>Prairie Du Chien, WI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M104 26L101 25L104 18L101 17L99 26L117 34L118 30L107 25L109 20L106 19Z"/><path class="fr-strip" d="M58.2 21.3L124.0 100.0"/><path class="fr-strip" d="M44.0 12.0L120.7 40.6"/><path class="fr-walk" d="M107.5 19.5L109.6 14.4"/><circle class="fr-dot" cx="109.6" cy="14.4" r="5"/></svg></td><td><span>270 ft from the ramp</span></td><td><span>Jones' Black Angus</span></td><td><span>5,000 ft asphalt</span><small>CTAF 122.8 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="5G4"><th scope="row"><button><b>5G4</b> Eau Claire Lakes Airport</button><small>Drummond, WI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M75 94L75 80L80 80L80 94Z"/><path class="fr-strip is-soft" d="M78.6 12.0L80.1 95.8"/><path class="fr-walk" d="M79.8 94.3L89.4 100.0"/><circle class="fr-dot" cx="89.4" cy="100.0" r="5"/></svg></td><td><span>310 ft from the ramp</span></td><td><span>The Koffee Kup</span><span>Cedar Lodge Steakhouse &amp; Grille <small>690 ft</small></span></td><td><span>2,308 ft turf</span><small>CTAF 122.9</small></td></tr>
+<tr data-entry id="C35"><th scope="row"><button><b>C35</b> Reedsburg Municipal Airport</button><small>Reedsburg, WI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M89 25L93 25L93 18L88 18L87 20L89 20Z"/><path class="fr-strip" d="M96.6 19.5L95.9 100.0"/><path class="fr-strip" d="M64.6 53.7L103.4 38.7"/><path class="fr-walk" d="M88.5 17.5L88.5 12.0"/><circle class="fr-dot" cx="88.5" cy="12.0" r="5"/></svg></td><td><span>330 ft from the ramp</span></td><td><span>Express Subs</span><span>Golden Buffet <small>590 ft</small></span><span>Reedsburg Family Restaurant <small>650 ft</small></span><small>and 4 more</small></td><td><span>4,840 ft asphalt</span><small>CTAF 122.8 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="C74"><th scope="row"><button><b>C74</b> Cassville Municipal Airport</button><small>Cassville, WI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M17 34L16 38L10 36L12 32Z"/><path class="fr-strip" d="M55.9 52.9L156.0 91.2"/><path class="fr-walk" d="M12.0 32.3L16.2 20.8"/><circle class="fr-dot" cx="16.2" cy="20.8" r="5"/></svg></td><td><span>340 ft from the ramp</span></td><td><span>J&amp;J Sand Bar Lounge &amp; Lanes</span></td><td><span>3,000 ft asphalt</span><small>CTAF 122.9</small></td></tr>
+<tr data-entry id="KOSH"><th scope="row"><button><b>KOSH</b> Wittman Regional Airport</button><small>Oshkosh, WI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M63 15L62 15L64 15Z"/><path class="fr-strip" d="M91.9 39.4L91.3 100.0"/><path class="fr-strip" d="M60.7 23.2L107.3 23.7"/><path class="fr-strip" d="M88.1 37.0L106.3 18.6"/><path class="fr-strip" d="M85.4 24.3L103.2 39.0"/><path class="fr-walk" d="M62.0 14.7L62.1 12.0"/><circle class="fr-dot" cx="62.1" cy="12.0" r="5"/></svg></td><td><span>360 ft from the ramp</span></td><td><span>Garden Grille &amp; Bar</span><span>Chester V. <small>1,910 ft</small></span><span>The Mineshaft Restaurant <small>2,280 ft</small></span></td><td><span>8,002 ft concrete</span><small>CTAF 118.5 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KMWC"><th scope="row"><button><b>KMWC</b> Lawrence J Timmerman Airport</button><small>Milwaukee, WI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M76 21L77 25L72 25L73 28L91 28L101 18L108 16L98 18L97 12L87 13L89 -2L79 -3L79 1L72 1L72 14L79 14L79 21Z"/><path class="fr-strip" d="M51.7 12.0L109.7 97.0"/><path class="fr-strip is-soft" d="M47.9 33.1L93.6 100.0"/><path class="fr-strip" d="M55.0 91.8L102.3 26.9"/><path class="fr-strip is-soft" d="M68.9 98.3L110.8 40.8"/><path class="fr-walk" d="M108.1 16.3L120.1 20.1"/><circle class="fr-dot" cx="120.1" cy="20.1" r="5"/></svg></td><td><span>500 ft from the ramp</span></td><td><span>Syrs Restaurant and Lounge</span><span>Buddy's Pizza <small>1,470 ft</small></span><span>Pizza Hut <small>2,080 ft</small></span></td><td><span>4,107 ft asphalt</span><small>CTAF 120.5 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KRYV"><th scope="row"><button><b>KRYV</b> Watertown Municipal Airport</button><small>Watertown, WI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M58 46L63 46L63 54L66 54L68 26L62 22L52 21L49 30L49 64L60 60Z"/><path class="fr-strip" d="M27.1 100.0L144.2 12.0"/><path class="fr-strip" d="M63.5 14.5L149.2 49.2"/><path class="fr-walk" d="M48.7 30.4L18.8 28.2"/><circle class="fr-dot" cx="18.8" cy="28.2" r="5"/></svg></td><td><span>900 ft from the ramp</span></td><td><span>The Scrambled Yolk</span><span>Pizza Ranch <small>1,250 ft</small></span><span>El Mariachi Mexican Restaurant <small>1,420 ft</small></span><small>and 3 more</small></td><td><span>4,429 ft asphalt</span><small>CTAF 122.8 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KOLG"><th scope="row"><button><b>KOLG</b> Solon Springs Municipal Airport</button><small>Solon Springs, WI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M89 34L89 39L92 38L92 34Z"/><path class="fr-strip" d="M72.0 100.0L81.2 32.0"/><path class="fr-walk" d="M92.0 34.4L96.0 12.0"/><circle class="fr-dot" cx="96.0" cy="12.0" r="5"/></svg></td><td><span>1,030 ft from the ramp</span></td><td><span>Pokee's Pub and Grub</span></td><td><span>3,100 ft asphalt</span><small>CTAF 122.9 · 100LL</small></td></tr>
+<tr data-entry id="KRAC"><th scope="row"><button><b>KRAC</b> John H Batten Airport</button><small>Racine, WI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M102 51L108 53L109 51L103 48Z"/><path class="fr-strip" d="M45.1 100.0L111.0 12.0"/><path class="fr-strip" d="M41.3 36.4L95.0 87.1"/><path class="fr-walk" d="M109.3 50.8L126.7 57.5"/><circle class="fr-dot" cx="126.7" cy="57.5" r="5"/></svg></td><td><span>1,110 ft from the ramp</span></td><td><span>Island Jam</span><span>River Run <small>1,940 ft</small></span><span>Yellow Ginger <small>2,220 ft</small></span><small>and 1 more</small></td><td><span>6,574 ft concrete</span><small>CTAF 123.075 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="Y51"><th scope="row"><button><b>Y51</b> Viroqua Municipal Airport</button><small>Viroqua, WI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M110 73L119 76L121 71L112 68Z"/><path class="fr-strip" d="M12.0 12.5L116.9 60.4"/><path class="fr-strip is-soft" d="M128.6 92.8L154.2 27.6"/><path class="fr-walk" d="M118.6 76.3L156.0 99.5"/><circle class="fr-dot" cx="156.0" cy="99.5" r="5"/></svg></td><td><span>1,520 ft from the ramp</span></td><td><span>Pizza Hut</span></td><td><span>4,000 ft asphalt</span><small>CTAF 122.9 · 100LL</small></td></tr>
+<tr data-entry id="3T3"><th scope="row"><button><b>3T3</b> Boyceville Municipal Airport</button><small>Boyceville, WI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M57 57L57 54L52 56L51 54L80 49L80 54L74 50L63 52L63 56Z"/><path class="fr-strip" d="M79.6 61.8L156.0 53.2"/><path class="fr-walk" d="M50.5 53.7L12.0 50.2"/><circle class="fr-dot" cx="12.0" cy="50.2" r="5"/></svg></td><td><span>1,650 ft from the ramp</span></td><td><span>James Buckshot Bar</span></td><td><span>3,299 ft asphalt</span><small>CTAF 122.8 · 100LL</small></td></tr>
+<tr data-entry id="KMFI"><th scope="row"><button><b>KMFI</b> Marshfield Municipal Airport</button><small>Marshfield, WI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M87 37L77 37L76 42L89 42Z"/><path class="fr-strip" d="M53.7 12.0L88.2 100.0"/><path class="fr-strip" d="M61.6 96.8L110.9 50.0"/><path class="fr-walk" d="M87.2 37.2L114.3 18.4"/><circle class="fr-dot" cx="114.3" cy="18.4" r="5"/></svg></td><td><span>1,750 ft from the ramp</span></td><td><span>Libby McNeill's Food &amp; Drink</span></td><td><span>5,003 ft asphalt</span><small>CTAF 123.0 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="C47"><th scope="row"><button><b>C47</b> Portage Municipal Airport</button><small>Portage, WI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M94 93L95 97Z"/><path class="fr-strip" d="M87.9 12.0L91.2 100.0"/><path class="fr-strip" d="M70.8 86.1L113.3 40.5"/><path class="fr-walk" d="M93.6 92.7L54.7 78.4"/><circle class="fr-dot" cx="54.7" cy="78.4" r="5"/></svg></td><td><span>1,770 ft from the ramp</span></td><td><span>B&amp;B Hitching Post</span><span>Sarbacker's Bar <small>2,360 ft</small></span><span>Riley's Bar &amp; Grill <small>2,540 ft</small></span></td><td><span>3,770 ft asphalt</span><small>CTAF 122.7 · 100LL</small></td></tr>
+<tr data-entry id="KMSN"><th scope="row"><button><b>KMSN</b> Dane County Regional Truax Field</button><small>Madison, WI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M98 69L101 67L104 70L104 76L101 76L100 72Z"/><path class="fr-strip" d="M66.6 16.9L63.8 100.0"/><path class="fr-strip" d="M64.8 70.2L96.9 12.0"/><path class="fr-strip" d="M65.3 21.0L102.4 60.1"/><path class="fr-walk" d="M104.0 76.3L104.2 94.2"/><circle class="fr-dot" cx="104.2" cy="94.2" r="5"/></svg></td><td><span>1,950 ft from the ramp</span></td><td><span>Karben4 Brewing</span></td><td><span>9,006 ft concrete</span><small>CTAF 119.3 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KATW"><th scope="row"><button><b>KATW</b> Appleton International Airport</button><small>Appleton, WI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M107 35L110 36L110 31L107 31L106 34Z"/><path class="fr-strip" d="M64.8 100.0L98.8 30.5"/><path class="fr-strip" d="M55.9 56.8L112.1 84.5"/><path class="fr-walk" d="M109.8 30.8L112.1 12.0"/><circle class="fr-dot" cx="112.1" cy="12.0" r="5"/></svg></td><td><span>1,960 ft from the ramp</span></td><td><span>Aunty’s Cafè;Aunty’s Cafe</span></td><td><span>8,003 ft concrete</span><small>CTAF 119.6 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="C59"><th scope="row"><button><b>C59</b> Lake Lawn Airport</button><small>Delavan, WI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M103 87L106 87L106 100L103 100Z"/><path class="fr-strip" d="M107.0 12.0L99.6 100.0"/><path class="fr-walk" d="M103.2 96.1L61.0 96.4"/><circle class="fr-dot" cx="61.0" cy="96.4" r="5"/></svg></td><td><span>2,120 ft from the ramp</span></td><td><span>Chili's</span></td><td><span>4,423 ft asphalt</span><small>CTAF 122.9</small></td></tr>
+<tr data-entry id="KEGV"><th scope="row"><button><b>KEGV</b> Eagle River Union Airport</button><small>Eagle River, WI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M107 49L114 51L113 30L106 31Z"/><path class="fr-strip" d="M23.8 100.0L112.6 12.0"/><path class="fr-strip" d="M49.1 15.1L111.8 72.6"/><path class="fr-walk" d="M113.7 51.3L144.2 94.7"/><circle class="fr-dot" cx="144.2" cy="94.7" r="5"/></svg></td><td><span>2,120 ft from the ramp</span></td><td><span>Leif's Cafe</span></td><td><span>5,000 ft asphalt</span><small>CTAF 122.8 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KPBH"><th scope="row"><button><b>KPBH</b> Price County Airport</button><small>Phillips, WI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M63 73L61 74L62 76L64 75Z"/><path class="fr-strip" d="M85.4 70.3L92.6 12.0"/><path class="fr-strip" d="M68.1 76.9L106.1 54.0"/><path class="fr-walk" d="M61.9 76.2L66.7 100.0"/><circle class="fr-dot" cx="66.7" cy="100.0" r="5"/></svg></td><td><span>2,160 ft from the ramp</span></td><td><span>Burgers Bar &amp; Grill</span></td><td><span>5,220 ft asphalt</span><small>CTAF 122.8 · 100LL, Jet A, UL91</small></td></tr>
+<tr data-entry id="Y23"><th scope="row"><button><b>Y23</b> Chetek Municipal Southworth Airport</button><small>Chetek, WI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M104 24L106 20L102 19Z"/><path class="fr-strip" d="M104.0 29.3L110.5 100.0"/><path class="fr-strip is-soft" d="M67.9 46.7L97.8 38.6"/><path class="fr-walk" d="M102.5 18.6L57.5 12.0"/><circle class="fr-dot" cx="57.5" cy="12.0" r="5"/></svg></td><td><span>2,180 ft from the ramp</span></td><td><span>Red's Grill and Bar</span></td><td><span>3,401 ft asphalt</span><small>CTAF 122.9 · 100LL</small></td></tr>
+<tr data-entry id="61C"><th scope="row"><button><b>61C</b> Fort Atkinson Municipal Airport</button><small>Fort Atkinson, WI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M87 54L85 53L81 59L84 61Z"/><path class="fr-strip" d="M50.7 100.0L87.8 30.6"/><path class="fr-walk" d="M87.2 54.3L117.3 12.0"/><circle class="fr-dot" cx="117.3" cy="12.0" r="5"/></svg></td><td><span>2,510 ft from the ramp</span></td><td><span>Edgewater Supper Club</span></td><td><span>3,800 ft asphalt</span><small>CTAF 122.9 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="40D"><th scope="row"><button><b>40D</b> Three Lakes Municipal Airport</button><small>Three Lakes, WI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-strip is-soft" d="M64.7 100.0L100.0 27.2"/><circle class="fr-dot" cx="103.3" cy="12.0" r="5"/></svg></td><td><span>80 ft from the airport boundary</span></td><td><span>Sunset Grill</span></td><td><span>3,400 ft turf</span><small>CTAF 122.7</small></td></tr>
+<tr data-entry id="87Y"><th scope="row"><button><b>87Y</b> Blackhawk Airfield</button><small>Madison, WI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-strip" d="M86.6 88.7L140.9 23.3"/><path class="fr-strip" d="M91.2 59.5L156.0 58.6"/><circle class="fr-dot" cx="12.0" cy="28.6" r="5"/></svg></td><td><span>2,400 ft from the airport boundary</span></td><td><span>Don Maguey</span></td><td><span>2,814 ft asphalt</span><small>CTAF 122.7</small></td></tr>
+        </tbody></table></div>
+        <p class="aw-empty" id="fr-empty" hidden></p>
+        <p class="fr-all"><button type="button" class="btn btn-ghost" id="fr-all" hidden>Show all 25 airports</button></p>
+        <p class="fr-source">Distances are straight lines. Restaurants <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>: <a href="/tools/airport-restaurants-near-me-data.json">data file</a>. Runways, CTAF and fuel: FAA, effective 24 December 2026.</p>
+      </section>
+
+      <div class="prose">
+        <section class="in-app">
+          <div>
+            <h2>The weather at home and at lunch, on one screen</h2>
+            <p>Aviation Weather is an iPhone app for pilots. It shows the decoded METAR and TAF for your departure and destination, the hazards between them, and the crosswind on your runway against your own limits. All of that is free.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/route.webp" alt="Route screen of the Aviation Weather app with the weather at the departure and the destination" width="330" height="717" loading="lazy"></div>
+        </section>
+        <section>
+          <h2>Next door</h2>
+          <p class="aw-links"><a href="/tools/airport-restaurants-near-me.html?state=illinois">Illinois</a><a href="/tools/airport-restaurants-near-me.html?state=iowa">Iowa</a><a href="/tools/airport-restaurants-near-me/michigan.html">Michigan</a><a href="/tools/airport-restaurants-near-me/minnesota.html">Minnesota</a><a href="/tools/airport-restaurants-near-me.html">All US airport restaurants</a></p>
+        </section>
+        <section class="aw-end">
+          <h2>Check both airports before you go</h2>
+          <p>Aviation Weather puts the METAR, TAF and hazards for the whole flight on your iPhone. No account.</p>
+          <a class="btn btn-sign" href="/">See Aviation Weather</a>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

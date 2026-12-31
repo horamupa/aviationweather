@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Michigan $100 Hamburger: Fly-In Airport Restaurants</title>
+  <meta name="description" content="24 airports in Michigan for a $100 hamburger, 3 with a restaurant on the field: feet from the ramp, runway diagram, CTAF, fuel and live weather.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/airport-restaurants-near-me/michigan.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="$100 hamburger in Michigan: airport restaurants to fly to">
+  <meta property="og:description" content="24 airports in Michigan for a $100 hamburger, 3 with a restaurant on the field: feet from the ramp, runway diagram, CTAF, fuel and live weather.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/airport-restaurants-near-me/michigan.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/awos-asos-phone-numbers.css">
+  <link rel="stylesheet" href="/tools/airport-restaurants-near-me.css">
+  <script type="module" src="/tools/airport-restaurants-near-me.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" class="aw">
+    <div class="tool-head">
+      <div class="wrap">
+        <h1>$100 hamburger in Michigan: airport restaurants to fly to</h1>
+        <p class="lede">24 airports with a restaurant on the field or within half a mile of it: 3 on the field, 5 with a place open for breakfast. The shortest walk is Joe-Lee's Crosswind Cafe at KRNP, on the field, 40 ft from the ramp. The longest runway is 9,001 ft concrete at KAPN.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <section class="tool fr-tool" aria-label="Find a fly-in restaurant" data-state="michigan">
+        <form class="fr-from" id="fr-form">
+          <div class="fr-search"><label for="fr-from">From</label><input id="fr-from" type="search" placeholder="KAPA, PDK, San Carlos" autocomplete="off" autocapitalize="characters" spellcheck="false"><div class="matches"></div></div>
+          <button type="button" class="btn btn-ghost" id="fr-near">Near me</button>
+          <div><label for="fr-max">Within</label><select id="fr-max"><option value="">Any distance</option><option value="50">50 NM</option><option value="100">100 NM</option><option value="200">200 NM</option><option value="300">300 NM</option></select></div>
+          <div><label for="fr-length">Runway at least</label><select id="fr-length"><option value="">Any</option><option value="2000">2,000 ft</option><option value="3000">3,000 ft</option><option value="4000">4,000 ft</option></select></div>
+        </form>
+        <div class="fr-toggles"><button type="button" data-filter="field" aria-pressed="false">On the field</button><button type="button" data-filter="breakfast" aria-pressed="false">Breakfast</button><button type="button" data-filter="hard" aria-pressed="false">Hard surface</button><button type="button" data-filter="vfr" aria-pressed="false">VFR now</button></div>
+        <p class="fr-say" id="fr-say" role="status"></p>
+        <div class="fr-map-box">
+          <svg id="fr-map" class="fr-map" role="group" aria-label="Map of the airports with a restaurant. The table below lists the same airports."><g id="fr-land"></g><g id="fr-west"></g><g id="fr-east"></g><g id="fr-marks"></g></svg>
+          <div class="fr-zoom"><button type="button" id="fr-in" aria-label="Zoom in">+</button><button type="button" id="fr-out" aria-label="Zoom out">−</button></div>
+          <a class="fr-credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+        </div>
+        <p class="fr-legend"><span><i class="fr-key fr-round"></i>On the field</span><span><i class="fr-key fr-square"></i>Walk</span><span class="fr-vfr"><i class="fr-key fr-round"></i>VFR</span><span class="fr-mvfr"><i class="fr-key fr-round"></i>MVFR</span><span class="fr-ifr"><i class="fr-key fr-round"></i>IFR</span><span class="fr-lifr"><i class="fr-key fr-round"></i>LIFR</span><span class="fr-none"><i class="fr-key fr-round"></i>No report</span></p>
+        <div id="fr-card" tabindex="-1"></div>
+        <div class="aw-filters fr-filters"><input type="search" id="fr-query" aria-label="Search airports and restaurants" placeholder="Code, city, restaurant or cuisine" autocomplete="off"><select id="fr-sort" aria-label="Order"><option value="ramp">Closest to the ramp</option><option value="miles">Closest to From</option><option value="runway">Longest runway</option></select></div>
+        <div class="fr-bar-row"><p class="aw-count" id="fr-count" role="status">24 airports</p><p class="fr-files"><button type="button" class="btn btn-ghost btn-small" id="fr-kml">Download KML</button><button type="button" class="btn btn-ghost btn-small" id="fr-gpx">Download GPX</button><button type="button" class="btn btn-ghost btn-small" id="fr-link">Copy link</button></p></div>
+        <p class="fr-hint">ForeFlight imports the <a href="https://foreflight.com/support/content-packs/">KML as a map layer or as waypoints</a>.</p>
+        <p class="fr-safe"><b>Never cross a runway or taxiway on foot: ask the FBO for the gate.</b> Call the restaurant before you go.</p>
+        <div class="scroll"><table class="aw-table fr-table"><thead><tr><th scope="col">Airport</th><th scope="col">Runways and restaurant</th><th scope="col">From the ramp</th><th scope="col">Restaurants</th><th scope="col">Longest runway</th><th scope="col" class="fr-miles" hidden>Distance</th><th scope="col" class="fr-now" hidden>Weather</th></tr></thead><tbody class="fr-late">
+<tr data-entry id="KRNP"><th scope="row"><button><b>KRNP</b> Owosso Community Airport</button><small>Owosso, MI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M60 26L59 30L69 32L79 26L75 20Z"/><path class="fr-strip" d="M12.0 29.7L156.0 62.3"/><path class="fr-strip is-soft" d="M103.1 12.9L109.8 99.1"/><path class="fr-strip is-soft" d="M40.2 57.4L111.8 13.4"/><path class="fr-walk" d="M63.8 26.7L63.0 25.4"/><circle class="fr-dot" cx="63.0" cy="25.4" r="5"/></svg></td><td><b class="fr-field">On the field</b><span>40 ft from the ramp</span></td><td><span>Joe-Lee's Crosswind Cafe</span><span>McAlister's Deli <small>1,550 ft</small></span><span>Big Boy <small>1,620 ft</small></span><small>and 2 more</small></td><td><span>4,300 ft asphalt</span><small>CTAF 123.0 · 100LL</small></td></tr>
+<tr data-entry id="KYIP"><th scope="row"><button><b>KYIP</b> Willow Run Airport</button><small>Detroit, MI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M150 27L151 84L145 84L143 27Z"/><path class="fr-strip" d="M31.3 100.0L124.4 12.0"/><path class="fr-strip" d="M15.4 17.4L100.1 15.2"/><path class="fr-walk" d="M150.5 61.7L152.6 61.7"/><circle class="fr-dot" cx="152.6" cy="61.7" r="5"/></svg></td><td><b class="fr-field">On the field</b><span>130 ft from the ramp</span></td><td><span>Bistro Cafe</span></td><td><span>7,543 ft concrete</span><small>100LL, Jet A</small></td></tr>
+<tr data-entry id="KONZ"><th scope="row"><button><b>KONZ</b> Grosse Ile Municipal Airport</button><small>Detroit/Grosse Ile, MI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M66 25L94 25L94 18L84 18L82 20L78 19L74 21L71 16L66 16L66 18L70 18L70 22L66 22Z"/><path class="fr-strip" d="M74.9 98.8L114.8 30.4"/><path class="fr-strip" d="M53.2 29.5L69.7 100.0"/><path class="fr-walk" d="M84.3 17.8L84.6 12.0"/><circle class="fr-dot" cx="84.6" cy="12.0" r="5"/></svg></td><td><span>360 ft from the ramp</span></td><td><span>Airport Inn</span></td><td><span>4,846 ft asphalt</span><small>CTAF 123.0 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KARB"><th scope="row"><button><b>KARB</b> Ann Arbor Municipal Airport</button><small>Ann Arbor, MI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M112 44L126 34L122 26L118 29L107 26L110 30L105 35Z"/><path class="fr-strip" d="M48.1 100.0L127.5 43.3"/><path class="fr-strip is-soft" d="M40.5 53.7L105.2 94.6"/><path class="fr-walk" d="M111.1 25.3L111.2 12.0"/><circle class="fr-dot" cx="111.2" cy="12.0" r="5"/></svg></td><td><span>470 ft from the ramp</span></td><td><span>Mothfire Brewing Co.</span><span>Black Rock Grill <small>1,850 ft</small></span></td><td><span>3,505 ft concrete</span><small>CTAF 120.3 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KAZO"><th scope="row"><button><b>KAZO</b> Kalamazoo/Battle Creek International Airport</button><small>Kalamazoo, MI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M69 54L72 54L71 57L69 58Z"/><path class="fr-strip" d="M89.5 12.9L103.1 100.0"/><path class="fr-strip" d="M67.8 42.9L98.6 12.0"/><path class="fr-strip" d="M67.6 47.3L103.0 47.3"/><path class="fr-walk" d="M68.7 57.8L64.9 62.9"/><circle class="fr-dot" cx="64.9" cy="62.9" r="5"/></svg></td><td><span>500 ft from the ramp</span></td><td><span>Steinspark Biergarten</span><span>Lil Brothers BBQ <small>2,550 ft</small></span></td><td><span>6,952 ft asphalt</span><small>CTAF 118.3 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="51M"><th scope="row"><button><b>51M</b> Oscoda County/Dennis Kauffman Memorial Airport</button><small>Mio, MI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M38 35L38 41L31 41L31 35Z"/><path class="fr-strip" d="M28.9 50.9L156.0 49.0"/><path class="fr-walk" d="M30.7 41.3L12.0 70.7"/><circle class="fr-dot" cx="12.0" cy="70.7" r="5"/></svg></td><td><span>820 ft from the ramp</span></td><td><span>Paddle Inn Restaurant</span></td><td><span>3,001 ft asphalt</span><small>CTAF 122.9 · 100LL</small></td></tr>
+<tr data-entry id="KLDM"><th scope="row"><button><b>KLDM</b> Mason County Airport</button><small>Ludington, MI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M59 74L49 77L50 83L53 80L53 84L62 81Z"/><path class="fr-strip" d="M41.2 74.9L126.8 45.3"/><path class="fr-strip" d="M43.2 75.6L45.1 12.0"/><path class="fr-walk" d="M53.3 84.2L52.3 100.0"/><circle class="fr-dot" cx="52.3" cy="100.0" r="5"/></svg></td><td><span>880 ft from the ramp</span></td><td><span>Big Boy</span><span>Kuntry Kubbard <small>1,280 ft</small></span><span>El Rancho <small>1,930 ft</small></span><small>and 3 more</small></td><td><span>5,003 ft asphalt</span><small>CTAF 123.0 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="Y70"><th scope="row"><button><b>Y70</b> Ionia County Airport</button><small>Ionia, MI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M35 35L39 35L39 38L36 38Z"/><path class="fr-strip" d="M51.4 56.2L139.8 57.2"/><path class="fr-strip is-soft" d="M123.1 12.0L123.1 100.0"/><path class="fr-walk" d="M35.4 35.0L28.2 14.6"/><circle class="fr-dot" cx="28.2" cy="14.6" r="5"/></svg></td><td><span>1,050 ft from the ramp</span></td><td><span>Applebee's</span></td><td><span>4,298 ft asphalt</span><small>CTAF 122.8 · 100LL</small></td></tr>
+<tr data-entry id="KTVC"><th scope="row"><button><b>KTVC</b> Cherry Capital Airport</button><small>Traverse City, MI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M35 50L35 52L30 53L34 54L30 55L37 55L37 50Z"/><path class="fr-strip" d="M37.5 66.3L151.6 73.7"/><path class="fr-strip" d="M51.0 12.0L50.7 100.0"/><path class="fr-walk" d="M29.7 52.6L16.4 34.9"/><circle class="fr-dot" cx="16.4" cy="34.9" r="5"/></svg></td><td><span>1,360 ft from the ramp</span></td><td><span>Jet's Pizza</span><span>Randy's Diner <small>1,470 ft</small></span><span>Centre Street Café <small>2,360 ft</small></span><small>and 1 more</small></td><td><span>7,016 ft asphalt</span><small>CTAF 124.2 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KBFA"><th scope="row"><button><b>KBFA</b> Boyne Mountain Airport</button><small>Boyne Falls, MI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M92 71L94 80L96 79L94 70Z"/><path class="fr-strip" d="M86.4 12.0L103.1 100.0"/><path class="fr-walk" d="M91.7 70.8L64.9 67.1"/><circle class="fr-dot" cx="64.9" cy="67.1" r="5"/></svg></td><td><span>1,570 ft from the ramp</span></td><td><span>Apres Ski Pub</span><span>Mountain Express Deli &amp; Provisions <small>1,800 ft</small></span><span>Trophy Room Pub &amp; Pizzeria <small>1,920 ft</small></span></td><td><span>5,187 ft asphalt</span><small>CTAF 122.8 · 100LL</small></td></tr>
+<tr data-entry id="KCAD"><th scope="row"><button><b>KCAD</b> Wexford County Airport</button><small>Cadillac, MI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M121 21L121 16L109 17L111 21Z"/><path class="fr-strip" d="M12.0 83.1L118.9 36.2"/><path class="fr-strip is-soft" d="M133.1 45.0L133.6 91.4"/><path class="fr-walk" d="M121.2 20.6L156.0 37.5"/><circle class="fr-dot" cx="156.0" cy="37.5" r="5"/></svg></td><td><span>1,650 ft from the ramp</span></td><td><span>Bob Evans</span></td><td><span>5,001 ft asphalt</span><small>CTAF 122.8 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KVLL"><th scope="row"><button><b>KVLL</b> Oakland Troy Airport</button><small>Troy, MI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M68 66L68 76L74 76L73 70L81 70L81 66Z"/><path class="fr-strip" d="M37.8 60.8L156.0 60.2"/><path class="fr-walk" d="M67.6 65.7L12.0 46.3"/><circle class="fr-dot" cx="12.0" cy="46.3" r="5"/></svg></td><td><span>1,760 ft from the ramp</span></td><td><span>Grand Tavern Troy</span><span>HTea <small>1,840 ft</small></span><span>Kimchi Box <small>1,840 ft</small></span><small>and 4 more</small></td><td><span>3,549 ft asphalt</span><small>CTAF 123.05 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KCVX"><th scope="row"><button><b>KCVX</b> Charlevoix Municipal Airport</button><small>Charlevoix, MI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M109 71L109 74L106 75L107 84L117 83L116 75L125 74L125 71L122 70Z"/><path class="fr-strip" d="M12.0 70.8L106.9 61.8"/><path class="fr-strip is-soft" d="M92.3 73.5L109.7 53.0"/><path class="fr-walk" d="M124.6 71.0L156.0 38.5"/><circle class="fr-dot" cx="156.0" cy="38.5" r="5"/></svg></td><td><span>2,150 ft from the ramp</span></td><td><span>Pizza Hut</span></td><td><span>4,549 ft asphalt</span><small>CTAF 122.8 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="9G2"><th scope="row"><button><b>9G2</b> Prices Airport</button><small>Linden, MI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M66 77L66 90L75 89L75 77Z"/><path class="fr-strip" d="M20.4 100.0L147.6 98.4"/><path class="fr-walk" d="M66.2 76.7L29.7 12.0"/><circle class="fr-dot" cx="29.7" cy="12.0" r="5"/></svg></td><td><span>2,330 ft from the ramp</span></td><td><span>Calabria Village</span></td><td><span>3,999 ft asphalt</span><small>CTAF 123.0 · 100LL</small></td></tr>
+<tr data-entry id="KANJ"><th scope="row"><button><b>KANJ</b> Sault Ste Marie Municipal Airport Sanderson Field</button><small>Sault Ste Marie, MI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M75 43L90 58L93 55L79 39Z"/><path class="fr-strip" d="M28.9 12.0L113.9 100.0"/><path class="fr-walk" d="M93.1 54.7L139.1 87.6"/><circle class="fr-dot" cx="139.1" cy="87.6" r="5"/></svg></td><td><span>2,420 ft from the ramp</span></td><td><span>Asian Buffet</span></td><td><span>5,234 ft asphalt</span><small>CTAF 122.7 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="Y47"><th scope="row"><button><b>Y47</b> Oakland Southwest Airport</button><small>New Hudson, MI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M76 47L82 47Z"/><path class="fr-strip" d="M32.4 100.0L108.5 74.1"/><path class="fr-walk" d="M82.0 46.4L135.6 12.0"/><circle class="fr-dot" cx="135.6" cy="12.0" r="5"/></svg></td><td><span>2,470 ft from the ramp</span></td><td><span>Jonna's Bar &amp; Grill</span><span>New Hudson Inn <small>2,480 ft</small></span></td><td><span>3,128 ft asphalt</span><small>CTAF 122.7 · 100LL</small></td></tr>
+<tr data-entry id="KGDW"><th scope="row"><button><b>KGDW</b> Gladwin Zettel Memorial Airport</button><small>Gladwin, MI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M66 52L71 52L71 49L66 49Z"/><path class="fr-strip" d="M49.3 62.3L118.7 59.4"/><path class="fr-strip is-soft" d="M64.7 64.8L79.8 100.0"/><path class="fr-walk" d="M66.2 49.1L61.7 12.0"/><circle class="fr-dot" cx="61.7" cy="12.0" r="5"/></svg></td><td><span>2,520 ft from the ramp</span></td><td><span>Pizza Hut</span></td><td><span>4,699 ft asphalt</span><small>CTAF 122.8 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KMOP"><th scope="row"><button><b>KMOP</b> Mount Pleasant Municipal Airport</button><small>Mount Pleasant, MI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M56 41L79 42L76 49L67 49L67 47L57 47L56 49L55 45L54 49L53 49L53 45L50 49L49 45L49 49L47 49L47 45L45 49L45 44L55 44Z"/><path class="fr-strip" d="M37.7 31.2L139.3 32.9"/><path class="fr-strip is-soft" d="M28.7 42.4L69.5 12.0"/><path class="fr-walk" d="M44.8 48.6L43.3 100.0"/><circle class="fr-dot" cx="43.3" cy="100.0" r="5"/></svg></td><td><span>2,520 ft from the ramp</span></td><td><span>IHOP</span></td><td><span>5,000 ft asphalt</span><small>CTAF 123.0 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KIKW"><th scope="row"><button><b>KIKW</b> Jack Barstow Airport</button><small>Midland, MI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M71 82L77 82L74 85Z"/><path class="fr-strip" d="M17.6 86.5L113.8 30.9"/><path class="fr-strip" d="M27.1 12.0L27.0 100.0"/><path class="fr-walk" d="M76.8 82.1L150.4 63.7"/><circle class="fr-dot" cx="150.4" cy="63.7" r="5"/></svg></td><td><span>2,590 ft from the ramp</span></td><td><span>Logan's Roadhouse</span><span>Applebee's <small>2,610 ft</small></span><span>Noodles &amp; Company <small>2,610 ft</small></span></td><td><span>3,801 ft asphalt</span><small>CTAF 122.8 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KAPN"><th scope="row"><button><b>KAPN</b> Alpena County Regional Airport</button><small>Alpena, MI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M82 24L78 22L78 51L82 49Z"/><path class="fr-strip" d="M86.5 100.0L86.2 12.0"/><path class="fr-strip" d="M73.1 60.4L115.4 35.7"/><path class="fr-walk" d="M78.0 34.1L52.6 34.2"/><circle class="fr-dot" cx="52.6" cy="34.2" r="5"/></svg></td><td><span>2,600 ft from the ramp</span></td><td><span>The River Club</span></td><td><span>9,001 ft concrete</span><small>CTAF 121.35 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="80D"><th scope="row"><button><b>80D</b> Clare County Airport</button><small>Harrison, MI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-strip" d="M86.1 15.3L85.2 100.0"/><path class="fr-strip is-soft" d="M49.5 12.0L117.6 15.0"/><circle class="fr-dot" cx="118.5" cy="22.1" r="5"/></svg></td><td><b class="fr-field">On the field</b><span></span></td><td><span>Jackie's Airport Restaurant</span></td><td><span>2,978 ft asphalt</span><small>CTAF 122.8</small></td></tr>
+<tr data-entry id="3DA"><th scope="row"><button><b>3DA</b> Dalton Airport</button><small>Flushing, MI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-strip" d="M102.0 12.0L104.8 100.0"/><path class="fr-strip is-soft" d="M55.5 49.5L112.5 48.5"/><circle class="fr-dot" cx="109.7" cy="16.0" r="5"/></svg></td><td><span>90 ft from the airport boundary</span></td><td><span>Liberty Family Diner</span><span>Pizza Hut <small>210 ft</small></span><span>Shibam <small>290 ft</small></span></td><td><span>2,510 ft asphalt</span><small>CTAF 122.8 · 100LL</small></td></tr>
+<tr data-entry id="Y73"><th scope="row"><button><b>Y73</b> Stambaugh Airport</button><small>Iron River, MI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-strip" d="M74.4 35.0L84.6 100.0"/><circle class="fr-dot" cx="93.6" cy="12.0" r="5"/></svg></td><td><span>180 ft from the airport boundary</span></td><td><span>Kermit's Pizza Pub &amp; Grill</span></td><td><span>2,000 ft asphalt</span><small>CTAF 122.9 · 100LL</small></td></tr>
+<tr data-entry id="Y65"><th scope="row"><button><b>Y65</b> Campbell-Pratt Airport</button><small>Indian River, MI</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-strip" d="M69.6 73.6L156.0 86.3"/><circle class="fr-dot" cx="12.0" cy="25.7" r="5"/></svg></td><td><span>1,880 ft from the airport boundary</span></td><td><span>The Station @ 310</span><span>Christopher's Cafe <small>1,950 ft</small></span><span>Wildwood Coffee Company <small>2,050 ft</small></span><small>and 1 more</small></td><td><span>3,005 ft asphalt</span><small>CTAF 122.9</small></td></tr>
+        </tbody></table></div>
+        <p class="aw-empty" id="fr-empty" hidden></p>
+        <p class="fr-all"><button type="button" class="btn btn-ghost" id="fr-all" hidden>Show all 24 airports</button></p>
+        <p class="fr-source">Distances are straight lines. Restaurants <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>: <a href="/tools/airport-restaurants-near-me-data.json">data file</a>. Runways, CTAF and fuel: FAA, effective 24 December 2026.</p>
+      </section>
+
+      <div class="prose">
+        <section class="in-app">
+          <div>
+            <h2>The weather at home and at lunch, on one screen</h2>
+            <p>Aviation Weather is an iPhone app for pilots. It shows the decoded METAR and TAF for your departure and destination, the hazards between them, and the crosswind on your runway against your own limits. All of that is free.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/route.webp" alt="Route screen of the Aviation Weather app with the weather at the departure and the destination" width="330" height="717" loading="lazy"></div>
+        </section>
+        <section>
+          <h2>Next door</h2>
+          <p class="aw-links"><a href="/tools/airport-restaurants-near-me.html?state=indiana">Indiana</a><a href="/tools/airport-restaurants-near-me/ohio.html">Ohio</a><a href="/tools/airport-restaurants-near-me/wisconsin.html">Wisconsin</a><a href="/tools/airport-restaurants-near-me.html">All US airport restaurants</a></p>
+        </section>
+        <section class="aw-end">
+          <h2>Check both airports before you go</h2>
+          <p>Aviation Weather puts the METAR, TAF and hazards for the whole flight on your iPhone. No account.</p>
+          <a class="btn btn-sign" href="/">See Aviation Weather</a>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

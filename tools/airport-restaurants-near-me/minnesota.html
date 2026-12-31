@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minnesota $100 Hamburger: Fly-In Airport Restaurants</title>
+  <meta name="description" content="13 airports in Minnesota for a $100 hamburger, 1 with a restaurant on the field: feet from the ramp, runway diagram, CTAF, fuel and live weather.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/airport-restaurants-near-me/minnesota.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="$100 hamburger in Minnesota: airport restaurants to fly to">
+  <meta property="og:description" content="13 airports in Minnesota for a $100 hamburger, 1 with a restaurant on the field: feet from the ramp, runway diagram, CTAF, fuel and live weather.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/airport-restaurants-near-me/minnesota.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/awos-asos-phone-numbers.css">
+  <link rel="stylesheet" href="/tools/airport-restaurants-near-me.css">
+  <script type="module" src="/tools/airport-restaurants-near-me.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" class="aw">
+    <div class="tool-head">
+      <div class="wrap">
+        <h1>$100 hamburger in Minnesota: airport restaurants to fly to</h1>
+        <p class="lede">13 airports with a restaurant on the field or within half a mile of it: 1 on the field, 2 with a place open for breakfast. The shortest walk is Holman's Table at KSTP, on the field, 50 ft from the ramp. The longest runway is 9,034 ft concrete at KRST.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <section class="tool fr-tool" aria-label="Find a fly-in restaurant" data-state="minnesota">
+        <form class="fr-from" id="fr-form">
+          <div class="fr-search"><label for="fr-from">From</label><input id="fr-from" type="search" placeholder="KAPA, PDK, San Carlos" autocomplete="off" autocapitalize="characters" spellcheck="false"><div class="matches"></div></div>
+          <button type="button" class="btn btn-ghost" id="fr-near">Near me</button>
+          <div><label for="fr-max">Within</label><select id="fr-max"><option value="">Any distance</option><option value="50">50 NM</option><option value="100">100 NM</option><option value="200">200 NM</option><option value="300">300 NM</option></select></div>
+          <div><label for="fr-length">Runway at least</label><select id="fr-length"><option value="">Any</option><option value="2000">2,000 ft</option><option value="3000">3,000 ft</option><option value="4000">4,000 ft</option></select></div>
+        </form>
+        <div class="fr-toggles"><button type="button" data-filter="field" aria-pressed="false">On the field</button><button type="button" data-filter="breakfast" aria-pressed="false">Breakfast</button><button type="button" data-filter="hard" aria-pressed="false">Hard surface</button><button type="button" data-filter="vfr" aria-pressed="false">VFR now</button></div>
+        <p class="fr-say" id="fr-say" role="status"></p>
+        <div class="fr-map-box">
+          <svg id="fr-map" class="fr-map" role="group" aria-label="Map of the airports with a restaurant. The table below lists the same airports."><g id="fr-land"></g><g id="fr-west"></g><g id="fr-east"></g><g id="fr-marks"></g></svg>
+          <div class="fr-zoom"><button type="button" id="fr-in" aria-label="Zoom in">+</button><button type="button" id="fr-out" aria-label="Zoom out">−</button></div>
+          <a class="fr-credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+        </div>
+        <p class="fr-legend"><span><i class="fr-key fr-round"></i>On the field</span><span><i class="fr-key fr-square"></i>Walk</span><span class="fr-vfr"><i class="fr-key fr-round"></i>VFR</span><span class="fr-mvfr"><i class="fr-key fr-round"></i>MVFR</span><span class="fr-ifr"><i class="fr-key fr-round"></i>IFR</span><span class="fr-lifr"><i class="fr-key fr-round"></i>LIFR</span><span class="fr-none"><i class="fr-key fr-round"></i>No report</span></p>
+        <div id="fr-card" tabindex="-1"></div>
+        <div class="aw-filters fr-filters"><input type="search" id="fr-query" aria-label="Search airports and restaurants" placeholder="Code, city, restaurant or cuisine" autocomplete="off"><select id="fr-sort" aria-label="Order"><option value="ramp">Closest to the ramp</option><option value="miles">Closest to From</option><option value="runway">Longest runway</option></select></div>
+        <div class="fr-bar-row"><p class="aw-count" id="fr-count" role="status">13 airports</p><p class="fr-files"><button type="button" class="btn btn-ghost btn-small" id="fr-kml">Download KML</button><button type="button" class="btn btn-ghost btn-small" id="fr-gpx">Download GPX</button><button type="button" class="btn btn-ghost btn-small" id="fr-link">Copy link</button></p></div>
+        <p class="fr-hint">ForeFlight imports the <a href="https://foreflight.com/support/content-packs/">KML as a map layer or as waypoints</a>.</p>
+        <p class="fr-safe"><b>Never cross a runway or taxiway on foot: ask the FBO for the gate.</b> Call the restaurant before you go.</p>
+        <div class="scroll"><table class="aw-table fr-table"><thead><tr><th scope="col">Airport</th><th scope="col">Runways and restaurant</th><th scope="col">From the ramp</th><th scope="col">Restaurants</th><th scope="col">Longest runway</th><th scope="col" class="fr-miles" hidden>Distance</th><th scope="col" class="fr-now" hidden>Weather</th></tr></thead><tbody class="fr-late">
+<tr data-entry id="KSTP"><th scope="row"><button><b>KSTP</b> Saint Paul Downtown Holman Field</button><small>St Paul, MN</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M62 11L63 15L69 15L68 13L63 13L63 11Z"/><path class="fr-strip" d="M54.7 16.7L110.6 100.0"/><path class="fr-strip" d="M65.7 27.8L114.5 65.7"/><path class="fr-strip" d="M53.5 52.1L109.6 52.8"/><path class="fr-walk" d="M66.3 12.8L66.3 12.0"/><circle class="fr-dot" cx="66.3" cy="12.0" r="5"/></svg></td><td><b class="fr-field">On the field</b><span>50 ft from the ramp</span></td><td><span>Holman's Table</span></td><td><span>6,491 ft asphalt</span><small>CTAF 119.1 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KDTL"><th scope="row"><button><b>KDTL</b> Detroit Lakes Airport</button><small>Detroit Lakes, MN</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M82 10L77 8L71 12L70 8L66 10L76 22L77 21L75 18L77 16L81 22L88 18Z"/><path class="fr-strip" d="M56.0 19.1L124.0 100.0"/><path class="fr-strip is-soft" d="M44.2 12.0L44.0 50.4"/><path class="fr-walk" d="M88.0 17.7L103.5 13.9"/><circle class="fr-dot" cx="103.5" cy="13.9" r="5"/></svg></td><td><span>790 ft from the ramp</span></td><td><span>Lakes Brew</span></td><td><span>5,201 ft asphalt</span><small>CTAF 122.8 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KOVL"><th scope="row"><button><b>KOVL</b> Olivia Regional Airport</button><small>Olivia, MN</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M99 56L94 65L114 74L116 71L104 65L107 60Z"/><path class="fr-strip" d="M12.0 29.6L110.8 82.4"/><path class="fr-walk" d="M116.1 70.6L156.0 69.7"/><circle class="fr-dot" cx="156.0" cy="69.7" r="5"/></svg></td><td><span>1,240 ft from the ramp</span></td><td><span>Max's Grill</span></td><td><span>3,501 ft asphalt</span><small>CTAF 122.8 · 100LL</small></td></tr>
+<tr data-entry id="KAXN"><th scope="row"><button><b>KAXN</b> Chandler Field</button><small>Alexandria, MN</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M91 63L93 66L96 65L100 69L110 67L112 71L110 73L111 77L104 84L91 66L88 65Z"/><path class="fr-strip" d="M30.0 12.0L105.5 100.0"/><path class="fr-strip" d="M44.0 87.0L114.4 26.2"/><path class="fr-walk" d="M111.4 77.4L138.0 94.1"/><circle class="fr-dot" cx="138.0" cy="94.1" r="5"/></svg></td><td><span>1,380 ft from the ramp</span></td><td><span>DJ's Tap House &amp; Grill</span><span>Pike and Pint Grill <small>2,360 ft</small></span></td><td><span>5,099 ft asphalt</span><small>CTAF 123.0 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KAEL"><th scope="row"><button><b>KAEL</b> Albert Lea Municipal Airport</button><small>Albert Lea, MN</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M83 47L83 52L84 47L86 54L87 44L87 56L84 59L85 65L88 64L88 67L85 68L80 58Z"/><path class="fr-strip" d="M57.7 12.0L76.1 100.0"/><path class="fr-strip" d="M53.5 68.7L91.2 32.9"/><path class="fr-walk" d="M87.1 44.8L114.5 47.2"/><circle class="fr-dot" cx="114.5" cy="47.2" r="5"/></svg></td><td><span>1,530 ft from the ramp</span></td><td><span>Abelardo's Mexican Fresh</span><span>Applebee's <small>1,820 ft</small></span><span>Pizza Ranch <small>1,890 ft</small></span><small>and 1 more</small></td><td><span>5,000 ft asphalt</span><small>CTAF 123.0 · 100LL, Jet A, Mogas</small></td></tr>
+<tr data-entry id="KONA"><th scope="row"><button><b>KONA</b> Winona Municipal Airport Max Conrad Field</button><small>Winona, MN</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M108 72L112 71L112 66L102 60L100 64L106 68Z"/><path class="fr-strip" d="M41.8 12.0L126.2 59.6"/><path class="fr-walk" d="M107.7 72.0L100.5 100.0"/><circle class="fr-dot" cx="100.5" cy="100.0" r="5"/></svg></td><td><span>1,690 ft from the ramp</span></td><td><span>Rocco's Pizza</span></td><td><span>5,679 ft asphalt</span><small>CTAF 122.8 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KVVV"><th scope="row"><button><b>KVVV</b> Ortonville Municipal Airport/Martinson Field</button><small>Ortonville, MN</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M92 96L87 92L83 96L88 104L86 101L90 104L88 100Z"/><path class="fr-strip" d="M83.6 12.0L99.1 88.5"/><path class="fr-strip is-soft" d="M70.4 100.0L106.6 66.2"/><path class="fr-walk" d="M87.4 91.5L61.4 56.9"/><circle class="fr-dot" cx="61.4" cy="56.9" r="5"/></svg></td><td><span>1,900 ft from the ramp</span></td><td><span>Ally Cat Pub &amp; Grub</span></td><td><span>3,417 ft asphalt</span><small>CTAF 122.8 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KXVG"><th scope="row"><button><b>KXVG</b> Longville Municipal Airport</button><small>Longville, MN</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M48 23L57 33L60 30L52 17Z"/><path class="fr-strip" d="M57.1 12.0L135.3 100.0"/><path class="fr-walk" d="M57.4 33.2L32.7 96.8"/><circle class="fr-dot" cx="32.7" cy="96.8" r="5"/></svg></td><td><span>2,060 ft from the ramp</span></td><td><span>Longville Turtle Town Cafe</span><span>Karma - Gallery &amp; Wine Bar <small>2,080 ft</small></span><span>The Woodpile Grill <small>2,190 ft</small></span><small>and 1 more</small></td><td><span>3,549 ft asphalt</span><small>CTAF 122.9 · 100LL</small></td></tr>
+<tr data-entry id="KSGS"><th scope="row"><button><b>KSGS</b> South St Paul Municipal Airport/Richard E Fleming Field</button><small>South St Paul, MN</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M66 30L74 31L74 33L86 33L86 23L65 23L68 26Z"/><path class="fr-strip" d="M39.3 12.0L67.1 100.0"/><path class="fr-walk" d="M86.5 33.0L128.7 64.4"/><circle class="fr-dot" cx="128.7" cy="64.4" r="5"/></svg></td><td><span>2,280 ft from the ramp</span></td><td><span>Jersey's Bar &amp; Grill</span><span>Famfare Kitchen <small>2,500 ft</small></span><span>El Hornito <small>2,560 ft</small></span><small>and 3 more</small></td><td><span>4,002 ft asphalt</span><small>CTAF 122.7 · 100LL, Jet A, UL94</small></td></tr>
+<tr data-entry id="KANE"><th scope="row"><button><b>KANE</b> Anoka County-Blaine (Janes Field) Airport</button><small>Minneapolis, MN</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M58 80L73 81L73 70L55 70L55 81Z"/><path class="fr-strip" d="M72.4 57.3L156.0 58.4"/><path class="fr-strip" d="M116.5 15.3L115.5 96.7"/><path class="fr-walk" d="M55.2 77.6L12.0 77.0"/><circle class="fr-dot" cx="12.0" cy="77.0" r="5"/></svg></td><td><span>2,580 ft from the ramp</span></td><td><span>Acapulco Mexican</span></td><td><span>5,000 ft asphalt</span><small>CTAF 132.4 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KRST"><th scope="row"><button><b>KRST</b> Rochester International Airport</button><small>Rochester, MN</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-strip" d="M43.9 12.0L107.8 70.0"/><path class="fr-strip" d="M57.0 100.0L88.0 37.5"/><circle class="fr-dot" cx="124.1" cy="27.3" r="5"/></svg></td><td><span>860 ft from the airport boundary</span></td><td><span>Los Arcos</span></td><td><span>9,034 ft concrete</span><small>CTAF 118.3 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KINL"><th scope="row"><button><b>KINL</b> Falls International Airport</button><small>International Falls, MN</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-strip" d="M51.9 33.4L116.1 100.0"/><path class="fr-strip" d="M69.8 80.3L94.9 52.3"/><circle class="fr-dot" cx="84.9" cy="12.0" r="5"/></svg></td><td><span>1,440 ft from the airport boundary</span></td><td><span>Chocolate Moose Restaurant Company</span></td><td><span>7,400 ft asphalt</span><small>CTAF 122.8 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KMIC"><th scope="row"><button><b>KMIC</b> Crystal Airport</button><small>Minneapolis, MN</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-strip" d="M75.9 12.0L124.7 73.6"/><path class="fr-strip" d="M70.4 45.9L112.3 14.5"/><path class="fr-strip is-soft" d="M81.1 45.8L109.0 24.8"/><circle class="fr-dot" cx="43.3" cy="100.0" r="5"/></svg></td><td><span>1,760 ft from the airport boundary</span></td><td><span>Buffalo Wild Wings</span><span>Noodles &amp; Company <small>1,880 ft</small></span><span>Tequila Town <small>2,170 ft</small></span><small>and 2 more</small></td><td><span>3,751 ft asphalt</span><small>CTAF 120.7 · 100LL, Jet A</small></td></tr>
+        </tbody></table></div>
+        <p class="aw-empty" id="fr-empty" hidden></p>
+        <p class="fr-all"><button type="button" class="btn btn-ghost" id="fr-all" hidden>Show all 13 airports</button></p>
+        <p class="fr-source">Distances are straight lines. Restaurants <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>: <a href="/tools/airport-restaurants-near-me-data.json">data file</a>. Runways, CTAF and fuel: FAA, effective 24 December 2026.</p>
+      </section>
+
+      <div class="prose">
+        <section class="in-app">
+          <div>
+            <h2>The weather at home and at lunch, on one screen</h2>
+            <p>Aviation Weather is an iPhone app for pilots. It shows the decoded METAR and TAF for your departure and destination, the hazards between them, and the crosswind on your runway against your own limits. All of that is free.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/route.webp" alt="Route screen of the Aviation Weather app with the weather at the departure and the destination" width="330" height="717" loading="lazy"></div>
+        </section>
+        <section>
+          <h2>Next door</h2>
+          <p class="aw-links"><a href="/tools/airport-restaurants-near-me.html?state=iowa">Iowa</a><a href="/tools/airport-restaurants-near-me.html?state=north-dakota">North Dakota</a><a href="/tools/airport-restaurants-near-me.html?state=south-dakota">South Dakota</a><a href="/tools/airport-restaurants-near-me/wisconsin.html">Wisconsin</a><a href="/tools/airport-restaurants-near-me.html">All US airport restaurants</a></p>
+        </section>
+        <section class="aw-end">
+          <h2>Check both airports before you go</h2>
+          <p>Aviation Weather puts the METAR, TAF and hazards for the whole flight on your iPhone. No account.</p>
+          <a class="btn btn-sign" href="/">See Aviation Weather</a>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alaska $100 Hamburger: Fly-In Airport Restaurants</title>
+  <meta name="description" content="17 airports in Alaska for a $100 hamburger: feet from the ramp, a diagram of the runways, the CTAF, fuel types and live weather.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/airport-restaurants-near-me/alaska.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="$100 hamburger in Alaska: airport restaurants to fly to">
+  <meta property="og:description" content="17 airports in Alaska for a $100 hamburger: feet from the ramp, a diagram of the runways, the CTAF, fuel types and live weather.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/airport-restaurants-near-me/alaska.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/awos-asos-phone-numbers.css">
+  <link rel="stylesheet" href="/tools/airport-restaurants-near-me.css">
+  <script type="module" src="/tools/airport-restaurants-near-me.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" class="aw">
+    <div class="tool-head">
+      <div class="wrap">
+        <h1>$100 hamburger in Alaska: airport restaurants to fly to</h1>
+        <p class="lede">17 airports with a restaurant on the field or within half a mile of it: none on the field, 2 with a place open for breakfast. The shortest walk is Teriyaki House at PABR, 280 ft from the ramp. The longest runway is 11,800 ft asphalt at PAFA.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <section class="tool fr-tool" aria-label="Find a fly-in restaurant" data-state="alaska">
+        <form class="fr-from" id="fr-form">
+          <div class="fr-search"><label for="fr-from">From</label><input id="fr-from" type="search" placeholder="KAPA, PDK, San Carlos" autocomplete="off" autocapitalize="characters" spellcheck="false"><div class="matches"></div></div>
+          <button type="button" class="btn btn-ghost" id="fr-near">Near me</button>
+          <div><label for="fr-max">Within</label><select id="fr-max"><option value="">Any distance</option><option value="50">50 NM</option><option value="100">100 NM</option><option value="200">200 NM</option><option value="300">300 NM</option></select></div>
+          <div><label for="fr-length">Runway at least</label><select id="fr-length"><option value="">Any</option><option value="2000">2,000 ft</option><option value="3000">3,000 ft</option><option value="4000">4,000 ft</option></select></div>
+        </form>
+        <div class="fr-toggles"><button type="button" data-filter="field" aria-pressed="false">On the field</button><button type="button" data-filter="breakfast" aria-pressed="false">Breakfast</button><button type="button" data-filter="hard" aria-pressed="false">Hard surface</button><button type="button" data-filter="vfr" aria-pressed="false">VFR now</button></div>
+        <p class="fr-say" id="fr-say" role="status"></p>
+        <div class="fr-map-box">
+          <svg id="fr-map" class="fr-map" role="group" aria-label="Map of the airports with a restaurant. The table below lists the same airports."><g id="fr-land"></g><g id="fr-west"></g><g id="fr-east"></g><g id="fr-marks"></g></svg>
+          <div class="fr-zoom"><button type="button" id="fr-in" aria-label="Zoom in">+</button><button type="button" id="fr-out" aria-label="Zoom out">−</button></div>
+          <a class="fr-credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+        </div>
+        <p class="fr-legend"><span><i class="fr-key fr-round"></i>On the field</span><span><i class="fr-key fr-square"></i>Walk</span><span class="fr-vfr"><i class="fr-key fr-round"></i>VFR</span><span class="fr-mvfr"><i class="fr-key fr-round"></i>MVFR</span><span class="fr-ifr"><i class="fr-key fr-round"></i>IFR</span><span class="fr-lifr"><i class="fr-key fr-round"></i>LIFR</span><span class="fr-none"><i class="fr-key fr-round"></i>No report</span></p>
+        <div id="fr-card" tabindex="-1"></div>
+        <div class="aw-filters fr-filters"><input type="search" id="fr-query" aria-label="Search airports and restaurants" placeholder="Code, city, restaurant or cuisine" autocomplete="off"><select id="fr-sort" aria-label="Order"><option value="ramp">Closest to the ramp</option><option value="miles">Closest to From</option><option value="runway">Longest runway</option></select></div>
+        <div class="fr-bar-row"><p class="aw-count" id="fr-count" role="status">17 airports</p><p class="fr-files"><button type="button" class="btn btn-ghost btn-small" id="fr-kml">Download KML</button><button type="button" class="btn btn-ghost btn-small" id="fr-gpx">Download GPX</button><button type="button" class="btn btn-ghost btn-small" id="fr-link">Copy link</button></p></div>
+        <p class="fr-hint">ForeFlight imports the <a href="https://foreflight.com/support/content-packs/">KML as a map layer or as waypoints</a>.</p>
+        <p class="fr-safe"><b>Never cross a runway or taxiway on foot: ask the FBO for the gate.</b> Call the restaurant before you go.</p>
+        <div class="scroll"><table class="aw-table fr-table"><thead><tr><th scope="col">Airport</th><th scope="col">Runways and restaurant</th><th scope="col">From the ramp</th><th scope="col">Restaurants</th><th scope="col">Longest runway</th><th scope="col" class="fr-miles" hidden>Distance</th><th scope="col" class="fr-now" hidden>Weather</th></tr></thead><tbody class="fr-late">
+<tr data-entry id="PABR"><th scope="row"><button><b>PABR</b> Wiley Post Will Rogers Memorial Airport</button><small>Utqiagvik, AK</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M79 49L79 54L86 54L86 49Z"/><path class="fr-strip" d="M12.0 68.7L156.0 68.7"/><path class="fr-walk" d="M79.5 49.0L79.2 43.3"/><circle class="fr-dot" cx="79.2" cy="43.3" r="5"/></svg></td><td><span>280 ft from the ramp</span></td><td><span>Teriyaki House</span><span>Barrow's Kitchen <small>360 ft</small></span><span>East Coast Pizzeria LLC <small>1,460 ft</small></span><small>and 3 more</small></td><td><span>7,100 ft asphalt</span><small>CTAF 123.6 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="PAOB"><th scope="row"><button><b>PAOB</b> Kobuk Airport</button><small>Kobuk, AK</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M154 69L168 73L163 86L150 80Z"/><path class="fr-strip is-soft" d="M12.0 17.0L147.1 55.9"/><path class="fr-walk" d="M156.0 83.1L150.9 95.0"/><circle class="fr-dot" cx="150.9" cy="95.0" r="5"/></svg></td><td><span>370 ft from the ramp</span></td><td><span>Washeteria</span></td><td><span>4,020 ft gravel</span><small>CTAF 122.7</small></td></tr>
+<tr data-entry id="PASI"><th scope="row"><button><b>PASI</b> Sitka Rocky Gutierrez Airport</button><small>Sitka, AK</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M56 22L52 18L55 13L59 11L60 13L58 15L60 17L63 15L64 16Z"/><path class="fr-strip" d="M45.3 20.9L122.7 100.0"/><path class="fr-walk" d="M63.7 16.2L69.7 12.0"/><circle class="fr-dot" cx="69.7" cy="12.0" r="5"/></svg></td><td><span>480 ft from the ramp</span></td><td><span>Eagles Nest</span></td><td><span>7,200 ft asphalt</span><small>CTAF 123.6 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="PAFA"><th scope="row"><button><b>PAFA</b> Fairbanks International Airport</button><small>Fairbanks, AK</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M100 18L101 17L100 16L102 14L103 15L101 17L100 22L96 28L95 27L94 28L93 27L96 24L95 23L97 20L99 20Z"/><path class="fr-strip" d="M50.9 92.9L109.6 17.9"/><path class="fr-strip is-soft" d="M90.2 53.1L117.1 18.8"/><path class="fr-strip" d="M63.8 100.0L86.2 71.3"/><path class="fr-strip is-soft" d="M100.3 53.3L114.8 34.8"/><path class="fr-walk" d="M100.8 14.5L97.5 12.0"/><circle class="fr-dot" cx="97.5" cy="12.0" r="5"/></svg></td><td><span>510 ft from the ramp</span></td><td><span>Pike's Landing</span><span>Zach's Restaurant &amp; Express Room Lounge <small>2,410 ft</small></span></td><td><span>11,800 ft asphalt</span><small>CTAF 118.3 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="PATK"><th scope="row"><button><b>PATK</b> Talkeetna Airport</button><small>Talkeetna, AK</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M68 55L71 56L71 60L98 61L98 64L91 66L91 69L64 66L63 60Z"/><path class="fr-strip" d="M89.0 100.0L133.9 12.0"/><path class="fr-walk" d="M63.0 59.9L34.1 54.0"/><circle class="fr-dot" cx="34.1" cy="54.0" r="5"/></svg></td><td><span>1,040 ft from the ramp</span></td><td><span>Kahiltna Bistro</span><span>Shirley's World Famous Burger Barn <small>1,240 ft</small></span><span>The Fairview Inn <small>1,980 ft</small></span><small>and 4 more</small></td><td><span>3,500 ft concrete</span><small>CTAF 123.6 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="PAMR"><th scope="row"><button><b>PAMR</b> Merrill Field</button><small>Anchorage, AK</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M64 33L69 33L69 30L85 30L85 33L91 33L91 30L106 30L106 32L111 33L113 33L113 29L119 30L124 31L125 36L31 36L32 29L37 29L37 33L40 33L44 33L46 29L64 30Z"/><path class="fr-strip" d="M25.5 41.0L112.0 41.0"/><path class="fr-strip" d="M28.3 42.7L28.2 100.0"/><path class="fr-strip" d="M56.5 90.4L96.1 72.8"/><path class="fr-walk" d="M123.7 30.8L142.5 12.0"/><circle class="fr-dot" cx="142.5" cy="12.0" r="5"/></svg></td><td><span>1,220 ft from the ramp</span></td><td><span>Buzzed Beetle</span><span>Domino's Pizza <small>1,240 ft</small></span><span>Waffle Rush <small>1,670 ft</small></span><small>and 2 more</small></td><td><span>4,000 ft asphalt</span><small>CTAF 126.0 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="PAOT"><th scope="row"><button><b>PAOT</b> Ralph Wien Memorial Airport</button><small>Kotzebue, AK</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M71 28L70 31L73 32L74 29Z"/><path class="fr-strip" d="M52.8 38.2L123.6 52.9"/><path class="fr-strip is-soft" d="M55.1 56.8L44.4 100.0"/><path class="fr-walk" d="M72.6 28.8L76.0 12.0"/><circle class="fr-dot" cx="76.0" cy="12.0" r="5"/></svg></td><td><span>1,490 ft from the ramp</span></td><td><span>Little Louis'</span><span>Empress Chinese Restaurant <small>1,710 ft</small></span><span>Nullagvik Restaurant <small>1,930 ft</small></span></td><td><span>6,300 ft asphalt</span><small>CTAF 123.6 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="PAAY"><th scope="row"><button><b>PAAY</b> Chicken Airport</button><small>Chicken, AK</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M66 59L77 51L82 60L74 64Z"/><path class="fr-strip is-soft" d="M47.8 21.9L80.6 100.0"/><path class="fr-walk" d="M77.5 50.7L120.2 12.0"/><circle class="fr-dot" cx="120.2" cy="12.0" r="5"/></svg></td><td><span>1,700 ft from the ramp</span></td><td><span>Chicken Saloon</span></td><td><span>2,500 ft gravel</span><small>CTAF 122.8 · Mogas</small></td></tr>
+<tr data-entry id="PADK"><th scope="row"><button><b>PADK</b> Adak Airport</button><small>Adak Island, AK</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M80 98L80 103L68 104L72 93Z"/><path class="fr-strip" d="M30.4 72.6L137.6 12.0"/><path class="fr-walk" d="M79.8 99.0L108.5 100.0"/><circle class="fr-dot" cx="108.5" cy="100.0" r="5"/></svg></td><td><span>1,810 ft from the ramp</span></td><td><span>Tundra Tavern</span></td><td><span>7,790 ft asphalt</span><small>CTAF 122.9 · Jet A</small></td></tr>
+<tr data-entry id="PASO"><th scope="row"><button><b>PASO</b> Seldovia Airport</button><small>Seldovia, AK</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M111 39L109 70L115 71L117 40Z"/><path class="fr-strip is-soft" d="M109.9 12.0L106.1 64.1"/><path class="fr-walk" d="M109.3 70.4L58.1 100.0"/><circle class="fr-dot" cx="58.1" cy="100.0" r="5"/></svg></td><td><span>2,080 ft from the ramp</span></td><td><span>Boardwalk Pub &amp; Grill</span><span>Jack &amp; Aiva's Restaurant <small>2,230 ft</small></span></td><td><span>1,845 ft gravel</span><small>CTAF 122.9</small></td></tr>
+<tr data-entry id="94Z"><th scope="row"><button><b>94Z</b> Nome City Field</button><small>Nome, AK</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M93 39L79 63L73 60L90 37Z"/><path class="fr-strip is-soft" d="M93.3 39.4L119.2 12.0"/><path class="fr-walk" d="M75.5 62.3L48.8 100.0"/><circle class="fr-dot" cx="48.8" cy="100.0" r="5"/></svg></td><td><span>2,380 ft from the ramp</span></td><td><span>Airport Pizza</span></td><td><span>1,950 ft gravel</span><small>CTAF 123.6 · 100LL</small></td></tr>
+<tr data-entry id="PAKN"><th scope="row"><button><b>PAKN</b> King Salmon Airport</button><small>King Salmon, AK</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M64 10L63 12L70 15L70 13Z"/><path class="fr-strip" d="M47.7 21.9L134.6 100.0"/><path class="fr-strip" d="M87.5 25.1L72.7 75.8"/><path class="fr-walk" d="M62.8 12.0L33.4 23.8"/><circle class="fr-dot" cx="33.4" cy="23.8" r="5"/></svg></td><td><span>2,410 ft from the ramp</span></td><td><span>Sockeye Saloon</span></td><td><span>8,900 ft asphalt</span><small>CTAF 121.9 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="PAAQ"><th scope="row"><button><b>PAAQ</b> Warren &quot;Bud&quot; Woods Palmer Municipal Airport</button><small>Palmer, AK</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M78 55L80 55L80 57L78 57Z"/><path class="fr-strip" d="M105.2 12.0L105.4 100.0"/><path class="fr-strip" d="M71.7 60.2L120.3 81.2"/><path class="fr-strip is-soft" d="M103.8 43.5L103.9 66.4"/><path class="fr-walk" d="M78.2 55.2L47.7 33.5"/><circle class="fr-dot" cx="47.7" cy="33.5" r="5"/></svg></td><td><span>2,540 ft from the ramp</span></td><td><span>Palmer Alehouse</span></td><td><span>6,006 ft asphalt</span><small>CTAF 123.6 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="PAKT"><th scope="row"><button><b>PAKT</b> Ketchikan International Airport</button><small>Ketchikan, AK</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M87 53L89 51L100 63L98 65Z"/><path class="fr-strip" d="M28.5 12.0L114.5 100.0"/><path class="fr-walk" d="M99.8 62.9L139.5 49.6"/><circle class="fr-dot" cx="139.5" cy="49.6" r="5"/></svg></td><td><span>2,550 ft from the ramp</span></td><td><span>Jeremiah's Pub</span><span>The Landing Restaurant <small>2,570 ft</small></span></td><td><span>7,500 ft asphalt</span><small>CTAF 123.6 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="PAWS"><th scope="row"><button><b>PAWS</b> Wasilla Airport</button><small>Wasilla, AK</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M82 55L89 65L77 72L71 63Z"/><path class="fr-strip" d="M48.5 100.0L116.1 54.8"/><path class="fr-strip is-soft" d="M76.0 79.3L106.9 58.7"/><path class="fr-walk" d="M82.2 54.9L119.5 12.0"/><circle class="fr-dot" cx="119.5" cy="12.0" r="5"/></svg></td><td><span>2,580 ft from the ramp</span></td><td><span>Sicily's Pizza</span></td><td><span>3,700 ft asphalt</span><small>CTAF 122.8 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="PAGY"><th scope="row"><button><b>PAGY</b> Skagway Airport</button><small>Skagway, AK</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-strip" d="M53.0 75.6L115.0 12.0"/><circle class="fr-dot" cx="72.0" cy="100.0" r="5"/></svg></td><td><span>630 ft from the airport boundary</span></td><td><span>Klondike Brewery</span><span>The Station Bar and Grill <small>650 ft</small></span><span>Northern Lights Pizzeria <small>860 ft</small></span><small>and 5 more</small></td><td><span>3,550 ft asphalt</span><small>CTAF 122.9 · 100LL</small></td></tr>
+<tr data-entry id="CKU"><th scope="row"><button><b>CKU</b> Cordova Municipal Airport</button><small>Cordova, AK</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-strip is-soft" d="M47.7 20.5L133.0 12.0"/><circle class="fr-dot" cx="35.0" cy="100.0" r="5"/></svg></td><td><span>1,590 ft from the airport boundary</span></td><td><span>Powder house</span></td><td><span>1,800 ft gravel</span><small>CTAF 122.5</small></td></tr>
+        </tbody></table></div>
+        <p class="aw-empty" id="fr-empty" hidden></p>
+        <p class="fr-all"><button type="button" class="btn btn-ghost" id="fr-all" hidden>Show all 17 airports</button></p>
+        <p class="fr-source">Distances are straight lines. Restaurants <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>: <a href="/tools/airport-restaurants-near-me-data.json">data file</a>. Runways, CTAF and fuel: FAA, effective 24 December 2026.</p>
+      </section>
+
+      <div class="prose">
+        <section class="in-app">
+          <div>
+            <h2>The weather at home and at lunch, on one screen</h2>
+            <p>Aviation Weather is an iPhone app for pilots. It shows the decoded METAR and TAF for your departure and destination, the hazards between them, and the crosswind on your runway against your own limits. All of that is free.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/route.webp" alt="Route screen of the Aviation Weather app with the weather at the departure and the destination" width="330" height="717" loading="lazy"></div>
+        </section>
+        <section>
+          <h2>Next door</h2>
+          <p class="aw-links"><a href="/tools/airport-restaurants-near-me/washington.html">Washington</a><a href="/tools/airport-restaurants-near-me.html?state=hawaii">Hawaii</a><a href="/tools/airport-restaurants-near-me.html">All US airport restaurants</a></p>
+        </section>
+        <section class="aw-end">
+          <h2>Check both airports before you go</h2>
+          <p>Aviation Weather puts the METAR, TAF and hazards for the whole flight on your iPhone. No account.</p>
+          <a class="btn btn-sign" href="/">See Aviation Weather</a>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

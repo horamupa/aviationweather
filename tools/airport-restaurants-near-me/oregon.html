@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oregon $100 Hamburger: Fly-In Airport Restaurants</title>
+  <meta name="description" content="22 airports in Oregon for a $100 hamburger, 1 with a restaurant on the field: feet from the ramp, runway diagram, CTAF, fuel and live weather.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/airport-restaurants-near-me/oregon.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="$100 hamburger in Oregon: airport restaurants to fly to">
+  <meta property="og:description" content="22 airports in Oregon for a $100 hamburger, 1 with a restaurant on the field: feet from the ramp, runway diagram, CTAF, fuel and live weather.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/airport-restaurants-near-me/oregon.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/awos-asos-phone-numbers.css">
+  <link rel="stylesheet" href="/tools/airport-restaurants-near-me.css">
+  <script type="module" src="/tools/airport-restaurants-near-me.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" class="aw">
+    <div class="tool-head">
+      <div class="wrap">
+        <h1>$100 hamburger in Oregon: airport restaurants to fly to</h1>
+        <p class="lede">22 airports with a restaurant on the field or within half a mile of it: 1 on the field, 7 with a place open for breakfast. The shortest walk is Flight Deck Restaurant &amp; Lounge at KSLE, on the field, 40 ft from the ramp. The longest runway is 8,800 ft asphalt at KMFR.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <section class="tool fr-tool" aria-label="Find a fly-in restaurant" data-state="oregon">
+        <form class="fr-from" id="fr-form">
+          <div class="fr-search"><label for="fr-from">From</label><input id="fr-from" type="search" placeholder="KAPA, PDK, San Carlos" autocomplete="off" autocapitalize="characters" spellcheck="false"><div class="matches"></div></div>
+          <button type="button" class="btn btn-ghost" id="fr-near">Near me</button>
+          <div><label for="fr-max">Within</label><select id="fr-max"><option value="">Any distance</option><option value="50">50 NM</option><option value="100">100 NM</option><option value="200">200 NM</option><option value="300">300 NM</option></select></div>
+          <div><label for="fr-length">Runway at least</label><select id="fr-length"><option value="">Any</option><option value="2000">2,000 ft</option><option value="3000">3,000 ft</option><option value="4000">4,000 ft</option></select></div>
+        </form>
+        <div class="fr-toggles"><button type="button" data-filter="field" aria-pressed="false">On the field</button><button type="button" data-filter="breakfast" aria-pressed="false">Breakfast</button><button type="button" data-filter="hard" aria-pressed="false">Hard surface</button><button type="button" data-filter="vfr" aria-pressed="false">VFR now</button></div>
+        <p class="fr-say" id="fr-say" role="status"></p>
+        <div class="fr-map-box">
+          <svg id="fr-map" class="fr-map" role="group" aria-label="Map of the airports with a restaurant. The table below lists the same airports."><g id="fr-land"></g><g id="fr-west"></g><g id="fr-east"></g><g id="fr-marks"></g></svg>
+          <div class="fr-zoom"><button type="button" id="fr-in" aria-label="Zoom in">+</button><button type="button" id="fr-out" aria-label="Zoom out">−</button></div>
+          <a class="fr-credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+        </div>
+        <p class="fr-legend"><span><i class="fr-key fr-round"></i>On the field</span><span><i class="fr-key fr-square"></i>Walk</span><span class="fr-vfr"><i class="fr-key fr-round"></i>VFR</span><span class="fr-mvfr"><i class="fr-key fr-round"></i>MVFR</span><span class="fr-ifr"><i class="fr-key fr-round"></i>IFR</span><span class="fr-lifr"><i class="fr-key fr-round"></i>LIFR</span><span class="fr-none"><i class="fr-key fr-round"></i>No report</span></p>
+        <div id="fr-card" tabindex="-1"></div>
+        <div class="aw-filters fr-filters"><input type="search" id="fr-query" aria-label="Search airports and restaurants" placeholder="Code, city, restaurant or cuisine" autocomplete="off"><select id="fr-sort" aria-label="Order"><option value="ramp">Closest to the ramp</option><option value="miles">Closest to From</option><option value="runway">Longest runway</option></select></div>
+        <div class="fr-bar-row"><p class="aw-count" id="fr-count" role="status">22 airports</p><p class="fr-files"><button type="button" class="btn btn-ghost btn-small" id="fr-kml">Download KML</button><button type="button" class="btn btn-ghost btn-small" id="fr-gpx">Download GPX</button><button type="button" class="btn btn-ghost btn-small" id="fr-link">Copy link</button></p></div>
+        <p class="fr-hint">ForeFlight imports the <a href="https://foreflight.com/support/content-packs/">KML as a map layer or as waypoints</a>.</p>
+        <p class="fr-safe"><b>Never cross a runway or taxiway on foot: ask the FBO for the gate.</b> Call the restaurant before you go.</p>
+        <div class="scroll"><table class="aw-table fr-table"><thead><tr><th scope="col">Airport</th><th scope="col">Runways and restaurant</th><th scope="col">From the ramp</th><th scope="col">Restaurants</th><th scope="col">Longest runway</th><th scope="col" class="fr-miles" hidden>Distance</th><th scope="col" class="fr-now" hidden>Weather</th></tr></thead><tbody class="fr-late">
+<tr data-entry id="KSLE"><th scope="row"><button><b>KSLE</b> Salem-Willamette Valley Airport/McNary Field</button><small>Salem, OR</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M66 58L68 63L67 89L62 89L63 79L61 77L63 68L57 67L57 59L61 60L60 56L62 55L63 59Z"/><path class="fr-strip" d="M60.6 12.0L107.4 93.8"/><path class="fr-strip" d="M77.1 16.5L76.0 100.0"/><path class="fr-walk" d="M62.6 70.2L61.9 70.2"/><circle class="fr-dot" cx="61.9" cy="70.2" r="5"/></svg></td><td><b class="fr-field">On the field</b><span>40 ft from the ramp</span></td><td><span>Flight Deck Restaurant &amp; Lounge</span></td><td><span>5,811 ft asphalt</span><small>CTAF 119.1 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="S12"><th scope="row"><button><b>S12</b> Albany Municipal Airport</button><small>Albany, OR</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M83 86L85 85L88 89L86 91Z"/><path class="fr-strip" d="M83.7 12.0L83.8 68.6"/><path class="fr-walk" d="M86.2 90.7L81.8 100.0"/><circle class="fr-dot" cx="81.8" cy="100.0" r="5"/></svg></td><td><span>540 ft from the ramp</span></td><td><span>Denny's</span><span>Abby's <small>2,050 ft</small></span><span>Rancho Hacienda Real <small>2,600 ft</small></span></td><td><span>3,004 ft asphalt</span><small>CTAF 122.725 · 100LL</small></td></tr>
+<tr data-entry id="5S2"><th scope="row"><button><b>5S2</b> Crescent Lake State Airport</button><small>Crescent Lake, OR</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M97 95L101 102L105 100L101 93Z"/><path class="fr-strip" d="M44.9 12.0L97.7 94.6"/><path class="fr-walk" d="M104.8 100.0L123.1 95.5"/><circle class="fr-dot" cx="123.1" cy="95.5" r="5"/></svg></td><td><span>700 ft from the ramp</span></td><td><span>Manley's</span></td><td><span>3,608 ft asphalt</span><small>CTAF 122.9</small></td></tr>
+<tr data-entry id="S45"><th scope="row"><button><b>S45</b> Siletz Bay State Airport</button><small>Gleneden Beach, OR</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M92 40L94 31L86 29L84 38Z"/><path class="fr-strip" d="M105.0 12.0L88.2 100.0"/><path class="fr-walk" d="M84.1 37.5L63.0 39.4"/><circle class="fr-dot" cx="63.0" cy="39.4" r="5"/></svg></td><td><span>780 ft from the ramp</span></td><td><span>Side Door Cafe</span></td><td><span>3,297 ft asphalt</span><small>CTAF 122.7</small></td></tr>
+<tr data-entry id="4S1"><th scope="row"><button><b>4S1</b> Gold Beach Municipal Airport</button><small>Gold Beach, OR</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M74 18L73 52L77 52L78 55L80 52L78 27L83 27L82 18Z"/><path class="fr-strip" d="M66.2 12.0L73.4 100.0"/><path class="fr-walk" d="M79.7 51.1L101.8 49.2"/><circle class="fr-dot" cx="101.8" cy="49.2" r="5"/></svg></td><td><span>800 ft from the ramp</span></td><td><span>Sunset Family Pizza</span><span>Gold Beach BBQ <small>2,380 ft</small></span></td><td><span>3,200 ft asphalt</span><small>CTAF 122.8 · 100LL</small></td></tr>
+<tr data-entry id="KTTD"><th scope="row"><button><b>KTTD</b> Portland Troutdale Airport</button><small>Portland, OR</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M145 50L152 50L149 56L145 56Z"/><path class="fr-strip" d="M12.0 33.0L156.0 29.6"/><path class="fr-walk" d="M145.3 56.3L138.2 82.4"/><circle class="fr-dot" cx="138.2" cy="82.4" r="5"/></svg></td><td><span>1,010 ft from the ramp</span></td><td><span>Muchas Gracias Mexican Food</span><span>Ishtar Gate <small>1,050 ft</small></span><span>Bandit's Bar &amp; Grill <small>2,450 ft</small></span><small>and 2 more</small></td><td><span>5,399 ft asphalt</span><small>CTAF 120.9 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KOTH"><th scope="row"><button><b>KOTH</b> Southwest Oregon Regional Airport</button><small>North Bend, OR</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M120 92L120 94L115 94L115 91Z"/><path class="fr-strip" d="M33.4 56.5L112.4 12.0"/><path class="fr-strip" d="M91.2 28.2L125.4 86.8"/><path class="fr-walk" d="M119.9 93.6L134.6 100.0"/><circle class="fr-dot" cx="134.6" cy="100.0" r="5"/></svg></td><td><span>1,050 ft from the ramp</span></td><td><span>NoBe Taphouse and Food Cart Pod</span></td><td><span>5,980 ft asphalt</span><small>CTAF 118.45 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="61S"><th scope="row"><button><b>61S</b> Cottage Grove State Airport</button><small>Cottage Grove, OR</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M93 72L95 84L92 84L91 81L88 82L87 74L82 72Z"/><path class="fr-strip" d="M85.0 12.0L102.3 86.8"/><path class="fr-walk" d="M88.5 81.5L65.7 100.0"/><circle class="fr-dot" cx="65.7" cy="100.0" r="5"/></svg></td><td><span>1,220 ft from the ramp</span></td><td><span>Oregon Smoke Shack</span><span>Chalerm Thai Cuisine <small>1,580 ft</small></span><span>Sol Azteca <small>1,730 ft</small></span></td><td><span>3,201 ft asphalt</span><small>CTAF 122.8 · 100LL</small></td></tr>
+<tr data-entry id="KHIO"><th scope="row"><button><b>KHIO</b> Portland Hillsboro Airport</button><small>Portland, OR</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M76 89L81 82L76 82Z"/><path class="fr-strip" d="M54.7 14.0L107.3 85.5"/><path class="fr-strip" d="M80.6 90.4L113.3 50.8"/><path class="fr-strip" d="M64.9 12.0L93.6 51.0"/><path class="fr-walk" d="M75.8 89.1L62.2 100.0"/><circle class="fr-dot" cx="62.2" cy="100.0" r="5"/></svg></td><td><span>1,300 ft from the ramp</span></td><td><span>808 Grinds</span><span>Twisted Gyros <small>1,570 ft</small></span><span>Maguffy's <small>1,690 ft</small></span><small>and 5 more</small></td><td><span>6,600 ft asphalt</span><small>CTAF 119.3 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="S03"><th scope="row"><button><b>S03</b> Ashland Municipal Airport Sumner Parker Field</button><small>Ashland, OR</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M104 64L101 67L128 105L133 101Z"/><path class="fr-strip" d="M48.9 12.0L119.1 100.0"/><path class="fr-walk" d="M101.8 67.3L65.6 94.7"/><circle class="fr-dot" cx="65.6" cy="94.7" r="5"/></svg></td><td><span>1,450 ft from the ramp</span></td><td><span>Luna Café and Mercantile</span><span>El Paraiso <small>2,370 ft</small></span></td><td><span>3,603 ft asphalt</span><small>CTAF 122.8 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KRBG"><th scope="row"><button><b>KRBG</b> Roseburg Regional Airport</button><small>Roseburg, OR</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M82 52L80 52L80 55L74 55L74 44L77 46L77 37L83 37Z"/><path class="fr-strip" d="M88.0 18.8L88.1 100.0"/><path class="fr-walk" d="M80.5 36.8L79.9 12.0"/><circle class="fr-dot" cx="79.9" cy="12.0" r="5"/></svg></td><td><span>1,540 ft from the ramp</span></td><td><span>Elmer's Diner</span><span>Abby's Pizza <small>2,280 ft</small></span><span>Casey's Restaurant <small>2,450 ft</small></span></td><td><span>5,003 ft asphalt</span><small>CTAF 122.8 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="4S9"><th scope="row"><button><b>4S9</b> Portland Mulino Airport</button><small>Portland-Mulino, OR</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M81 34L83 39L75 41L74 36Z"/><path class="fr-strip" d="M46.8 12.0L79.6 100.0"/><path class="fr-walk" d="M81.1 33.7L121.2 16.6"/><circle class="fr-dot" cx="121.2" cy="16.6" r="5"/></svg></td><td><span>1,590 ft from the ramp</span></td><td><span>Vaquero express</span><span>Tammy D's Cafe &amp; Bakery <small>1,900 ft</small></span></td><td><span>3,425 ft asphalt</span><small>CTAF 123.05 · 100LL</small></td></tr>
+<tr data-entry id="2S7"><th scope="row"><button><b>2S7</b> Chiloquin State Airport</button><small>Chiloquin, OR</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M88 66L90 66L89 73L87 71Z"/><path class="fr-strip" d="M91.9 12.0L85.4 74.2"/><path class="fr-walk" d="M87.6 72.4L76.1 100.0"/><circle class="fr-dot" cx="76.1" cy="100.0" r="5"/></svg></td><td><span>1,790 ft from the ramp</span></td><td><span>Crater Coffee</span></td><td><span>3,749 ft asphalt</span><small>CTAF 122.9</small></td></tr>
+<tr data-entry id="S21"><th scope="row"><button><b>S21</b> Sunriver Airport</button><small>Sunriver, OR</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M77 40L70 66L67 71L64 71L63 65L66 64L59 64L59 57L64 57L65 62L68 64L69 61L67 59L69 54L63 53L63 48L67 48L70 38Z"/><path class="fr-strip" d="M88.8 12.0L63.9 100.0"/><path class="fr-walk" d="M71.6 59.5L104.1 70.0"/><circle class="fr-dot" cx="104.1" cy="70.0" r="5"/></svg></td><td><span>2,040 ft from the ramp</span></td><td><span>The Backyard Cafe &amp; Bar</span><span>Lodge Kitchen <small>2,060 ft</small></span><span>Owl's Nest <small>2,090 ft</small></span></td><td><span>5,460 ft asphalt</span><small>CTAF 122.8 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="62S"><th scope="row"><button><b>62S</b> Christmas Valley Airport</button><small>Christmas Valley, OR</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M60 63L60 58L51 58L51 62Z"/><path class="fr-strip" d="M52.8 66.4L156.0 67.0"/><path class="fr-walk" d="M51.4 58.2L12.0 45.0"/><circle class="fr-dot" cx="12.0" cy="45.0" r="5"/></svg></td><td><span>2,090 ft from the ramp</span></td><td><span>Christmas Valley Lodge</span></td><td><span>5,200 ft asphalt</span><small>CTAF 122.8</small></td></tr>
+<tr data-entry id="6S2"><th scope="row"><button><b>6S2</b> Florence Municipal Airport</button><small>Florence, OR</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M58 48L61 61L67 63L69 60L66 59L63 35L57 39Z"/><path class="fr-strip" d="M46.5 20.9L64.0 100.0"/><path class="fr-walk" d="M62.9 34.8L121.5 12.0"/><circle class="fr-dot" cx="121.5" cy="12.0" r="5"/></svg></td><td><span>2,340 ft from the ramp</span></td><td><span>Organic Noodle</span></td><td><span>3,000 ft asphalt</span><small>CTAF 122.8 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KMFR"><th scope="row"><button><b>KMFR</b> Rogue Valley International-Medford Airport</button><small>Medford, OR</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-ramp" d="M90 59L93 58L94 61L91 62Z"/><path class="fr-strip" d="M57.6 12.0L91.6 100.0"/><path class="fr-walk" d="M93.6 60.9L110.4 82.3"/><circle class="fr-dot" cx="110.4" cy="82.3" r="5"/></svg></td><td><span>2,550 ft from the ramp</span></td><td><span>Hiro Sushi</span></td><td><span>8,800 ft asphalt</span><small>CTAF 119.4 · 100LL, Jet A</small></td></tr>
+<tr data-entry id="KPFC"><th scope="row"><button><b>KPFC</b> Pacific City State Airport</button><small>Pacific City, OR</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-strip" d="M75.6 17.7L96.9 100.0"/><circle class="fr-dot" cx="71.1" cy="12.0" r="5"/></svg></td><td><span>110 ft from the airport boundary</span></td><td><span>Beach Walk</span><span>Dew Restaurant <small>1,740 ft</small></span><span>Meg's Beachwood Bar &amp; Grill <small>2,110 ft</small></span></td><td><span>1,860 ft asphalt</span><small>CTAF 122.9</small></td></tr>
+<tr data-entry id="7S9"><th scope="row"><button><b>7S9</b> Lenhardt Airpark</button><small>Hubbard, OR</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-strip" d="M59.3 75.5L113.4 12.0"/><circle class="fr-dot" cx="54.6" cy="100.0" r="5"/></svg></td><td><span>620 ft from the airport boundary</span></td><td><span>Whiskey Hill Store</span></td><td><span>2,956 ft asphalt</span><small>CTAF 122.9 · 100LL</small></td></tr>
+<tr data-entry id="56S"><th scope="row"><button><b>56S</b> Seaside Municipal Airport</button><small>Seaside, OR</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-strip" d="M101.1 12.0L101.4 99.4"/><circle class="fr-dot" cx="66.6" cy="100.0" r="5"/></svg></td><td><span>690 ft from the airport boundary</span></td><td><span>Mighty Thai Pizza &amp; Asian Seafood</span><span>The Pearl <small>700 ft</small></span><span>The Noodle House <small>700 ft</small></span></td><td><span>2,211 ft asphalt</span><small>CTAF 122.9</small></td></tr>
+<tr data-entry id="16S"><th scope="row"><button><b>16S</b> Myrtle Creek Municipal Airport</button><small>Myrtle Creek, OR</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-strip" d="M28.5 100.0L81.2 55.3"/><circle class="fr-dot" cx="139.5" cy="12.0" r="5"/></svg></td><td><span>1,550 ft from the airport boundary</span></td><td><span>Pizza Palace</span></td><td><span>2,600 ft asphalt</span><small>CTAF 122.7</small></td></tr>
+<tr data-entry id="2S6"><th scope="row"><button><b>2S6</b> Sportsman Airpark</button><small>Newberg, OR</small></th><td class="fr-drawing"><svg class="fr-diagram" viewBox="0 0 168 112" aria-hidden="true"><path class="fr-strip" d="M88.0 51.3L80.0 100.0"/><circle class="fr-dot" cx="83.4" cy="12.0" r="5"/></svg></td><td><span>2,120 ft from the airport boundary</span></td><td><span>Sweetest Thing Cupcakes</span><span>Sushi Hunter IZAKAYA <small>2,150 ft</small></span><span>J's Family Restaurant and Lounge <small>2,180 ft</small></span><small>and 5 more</small></td><td><span>2,755 ft asphalt</span><small>CTAF 122.9 · 100LL, Jet A</small></td></tr>
+        </tbody></table></div>
+        <p class="aw-empty" id="fr-empty" hidden></p>
+        <p class="fr-all"><button type="button" class="btn btn-ghost" id="fr-all" hidden>Show all 22 airports</button></p>
+        <p class="fr-source">Distances are straight lines. Restaurants <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>: <a href="/tools/airport-restaurants-near-me-data.json">data file</a>. Runways, CTAF and fuel: FAA, effective 24 December 2026.</p>
+      </section>
+
+      <div class="prose">
+        <section class="in-app">
+          <div>
+            <h2>The weather at home and at lunch, on one screen</h2>
+            <p>Aviation Weather is an iPhone app for pilots. It shows the decoded METAR and TAF for your departure and destination, the hazards between them, and the crosswind on your runway against your own limits. All of that is free.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/route.webp" alt="Route screen of the Aviation Weather app with the weather at the departure and the destination" width="330" height="717" loading="lazy"></div>
+        </section>
+        <section>
+          <h2>Next door</h2>
+          <p class="aw-links"><a href="/tools/airport-restaurants-near-me/california.html">California</a><a href="/tools/airport-restaurants-near-me.html?state=idaho">Idaho</a><a href="/tools/airport-restaurants-near-me.html?state=nevada">Nevada</a><a href="/tools/airport-restaurants-near-me/washington.html">Washington</a><a href="/tools/airport-restaurants-near-me.html">All US airport restaurants</a></p>
+        </section>
+        <section class="aw-end">
+          <h2>Check both airports before you go</h2>
+          <p>Aviation Weather puts the METAR, TAF and hazards for the whole flight on your iPhone. No account.</p>
+          <a class="btn btn-sign" href="/">See Aviation Weather</a>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>
