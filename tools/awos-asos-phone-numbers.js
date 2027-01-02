@@ -210,7 +210,7 @@ function groups(report) {
   const body = report.rawOb.split(" RMK")[0];
   try {
     const { rows, category } = decodeReport(body);
-    return { rows: rows.filter(isBody), category: category ?? report.fltCat };
+    return { rows: rows.filter(isBody), category };
   } catch {
     const wind = metarWind(report.rawOb), clouds = (report.clouds ?? []).map(({ cover, base }) => `${cover} ${Number(base).toLocaleString("en-US")} ft`).join(", ");
     return { category: report.fltCat, rows: [

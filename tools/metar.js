@@ -8,9 +8,16 @@ export function metarAltimeter(raw, hPa) {
   return q ? String(Number(q)) : hPa ? String(Math.round(hPa)) : "";
 }
 
-/// The newest METAR of a station with a temperature and an altimeter, from tools/site-api of the app's repository; `undefined` without one.
-export async function lastMETAR(station) {
-  const response = await fetch(`https://api.aviationweather.pro/metar/${station}`);
+/// The METARs of a station in the last three hours, newest first, from tools/site-api of the app's repository; `undefined` when the service refuses.
+/// The service can answer with older reports as the newest, so their age is checked here.
+export async function recentMETARs(station) {
+  const response = await fetch(`https://api.aviationweather.pro/metar/${station}`, { signal: AbortSignal.timeout(15000) });
   if (!response.ok) return undefined;
-  return (await response.json()).find(({ temp, altim }) => Number.isFinite(temp) && Number.isFinite(altim));
+  const oldest = Date.now() - 3 * 3600000;
+  return (await response.json()).filter(({ obsTime }) => obsTime * 1000 >= oldest);
+}
+
+/// The newest METAR of a station with a temperature and an altimeter; `undefined` without one.
+export async function lastMETAR(station) {
+  return (await recentMETARs(station))?.find(({ temp, altim }) => Number.isFinite(temp) && Number.isFinite(altim));
 }

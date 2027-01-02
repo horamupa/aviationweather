@@ -1,0 +1,54 @@
+/* METAR decoder, on top of home.css, tool.css and metar-codes.css: one centred column for the box and the decoded reports. */
+.md .tool-head .wrap, .md .md-page { width: min(56em, 100% - 32px); margin-inline: auto; }
+.md .tool-head { padding-top: 32px; }
+.md .prose > .in-app { min-width: 0; }
+
+.md-inputs { display: grid; grid-template-columns: 1fr 270px; gap: 14px 20px; }
+.md textarea {
+  display: block; width: 100%; min-height: 104px; padding: 12px 14px; resize: vertical;
+  font: 400 16px/1.5 var(--mono); color: var(--text);
+  background: var(--night); border: 1px solid #4a6078; border-radius: 10px;
+}
+.md textarea[hidden] { display: none; }
+.md textarea::placeholder { color: var(--muted); }
+.md-airport { position: relative; }
+.md .md-airport .matches { top: 82px; }
+.md .tool .btn-sign { border: 0; color: var(--ink); }
+.md .tool .btn-ghost { background: none; border: 0; }
+.md-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; grid-column: 1 / -1; }
+.md-bar .btn { margin-right: 12px; }
+.md-bar p { font-size: 15px; color: var(--muted); }
+.md-bar .md-chip { min-height: 44px; padding: 0 14px; font-size: 16px; font-weight: 600; background: var(--night); border: 1px solid #4a6078; border-radius: 10px; }
+.md-bar .md-chip:hover { border-color: var(--text); }
+
+.md .mc-report { margin-top: 20px; background: var(--night); }
+#md-result[aria-busy="true"] { opacity: 0.5; }
+.md-marks { display: flex; gap: 12px; align-items: center; flex: none; }
+.md-flag { color: var(--sign); font-weight: 600; }
+.md-summary { margin-top: 10px; font-size: 20px; font-weight: 600; color: var(--text); }
+.md .mc-raw { line-height: 1.6; }
+.md .mc-raw span { cursor: pointer; border-radius: 4px; }
+.md .mc-raw span.on { background: var(--sign); color: var(--ink); }
+.md .mc-raw .unread, .mc-rows tr.unread th, .mc-rows tr.unread td { color: var(--sign); }
+.md .mc-rows tr.on th, .md .mc-rows tr.on td { background: rgba(255, 255, 255, 0.08); }
+.md .mc-rows th, .md .mc-rows td { padding-left: 8px; }
+.md-sub, .md-period h3 { margin-top: 20px; padding: 0 8px; font-size: 20px; }
+.md-sub.on, .md-period h3.on { background: rgba(255, 255, 255, 0.08); border-radius: 4px; }
+.md-sub + .mc-rows { margin-top: 8px; }
+.md-period { border-top: 1px solid var(--line); margin-top: 20px; }
+.md-period h3 { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px; font-weight: 400; }
+.md-period p { padding: 2px 8px 10px; font-size: 16px; color: var(--muted); }
+.md-keep { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.md #md-out { margin-top: 12px; }
+.md-source { margin-top: 12px; font-size: 16px; color: var(--muted); }
+.md-source a { color: var(--sign); }
+.md .faq code { font-family: var(--mono); font-size: 0.9em; color: var(--text); }
+
+@media (max-width: 700px) {
+  .md-inputs { grid-template-columns: 1fr; gap: 14px; }
+  .md-airport { order: 1; }
+  .md-bar .btn { margin-right: 0; }
+  .md-bar p { width: 100%; }
+  .md .mc-rows th { width: 8em; }
+  .md-summary { font-size: 18px; }
+}

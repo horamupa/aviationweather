@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>METAR Decoder: METAR and TAF in Plain English</title>
+  <meta name="description" content="Free METAR decoder: paste a raw METAR or TAF, or pick an airport, and read wind, visibility, clouds, remarks, trends and flight category in plain English.">
+  <meta name="theme-color" content="#1d6fc0">
+  <link rel="canonical" href="https://aviationweather.pro/tools/metar-decoder.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="METAR decoder">
+  <meta property="og:description" content="Paste a METAR or TAF, or pick an airport, and read every group in plain English, with the flight category of the report and of each TAF period.">
+  <meta property="og:url" content="https://aviationweather.pro/tools/metar-decoder.html">
+  <meta property="og:image" content="https://aviationweather.pro/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/tools/metar-codes.css">
+  <link rel="stylesheet" href="/tools/metar-decoder.css">
+  <link rel="modulepreload" href="/tools/metar-codes.js">
+  <link rel="modulepreload" href="/tools/taf.js">
+  <script type="module" src="/tools/metar-decoder.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><img src="/img/icon.webp" alt="" width="32" height="32">Aviation Weather</a>
+      <nav aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#pro">Free and Pro</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sign btn-small" href="https://apps.apple.com/app/id6832997655">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main" class="md">
+    <div class="tool-head">
+      <div class="wrap">
+        <h1>METAR decoder</h1>
+        <p class="lede">Paste a METAR or TAF, or pick an airport, and read every group in plain English.</p>
+      </div>
+    </div>
+
+    <div class="wrap md-page">
+      <div class="tool">
+        <div class="md-inputs">
+          <div>
+            <label for="md-input">METAR, SPECI or TAF, one or several</label>
+            <textarea id="md-input" rows="3" spellcheck="false" autocapitalize="characters" autocomplete="off" aria-describedby="md-problem" placeholder="METAR KJFK 021151Z 02009KT 9SM …">METAR KJFK 021151Z 02009KT 9SM -SNRA BKN031 OVC055 03/M02 A3007 RMK AO2 RAB46SNB32 SLP181 P0000 60000 T00281017 10028 20011 53008 $</textarea>
+          </div>
+          <div class="md-airport">
+            <label for="md-airport">Latest reports of an airport</label>
+            <input id="md-airport" type="text" placeholder="KJFK, LHR, Denver" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <div class="matches"></div>
+          </div>
+          <div class="md-bar">
+            <button class="btn btn-sign" id="md-decode" type="button">Decode</button>
+            <p>Real reports, 2 January 2027:</p>
+            <button class="md-chip" type="button" data-example="0">US</button>
+            <button class="md-chip" type="button" data-example="1">Snow and RVR</button>
+            <button class="md-chip" type="button" data-example="2">UK</button>
+            <button class="md-chip" type="button" data-example="3">Canada</button>
+            <button class="md-chip" type="button" data-example="4">Russia</button>
+            <button class="md-chip" type="button" data-example="5">TAF</button>
+          </div>
+        </div>
+        <p class="problem" id="md-problem" role="status"></p>
+        <noscript><p>The decoder needs JavaScript.</p></noscript>
+
+        <div id="md-result">
+          <div id="md-reports">
+          <figure class="mc-report">
+            <figcaption><span><b>KJFK METAR</b></span><span class="md-marks"><span class="cat cat-vfr" title="Flight category by AIM 7-1-7">VFR</span></span></figcaption>
+            <p class="md-summary">VFR: ceiling 3,100 ft, visibility 9 miles.</p>
+            <p class="mc-raw"><span tabindex="0" data-g="0">METAR</span> <span tabindex="0" data-g="1">KJFK</span> <span tabindex="0" data-g="2">021151Z</span> <span tabindex="0" data-g="3">02009KT</span> <span tabindex="0" data-g="4">9SM</span> <span tabindex="0" data-g="5">-SNRA</span> <span tabindex="0" data-g="6">BKN031</span> <span tabindex="0" data-g="7">OVC055</span> <span tabindex="0" data-g="8">03/M02</span> <span tabindex="0" data-g="9">A3007</span> <span tabindex="0" data-g="10">RMK</span> <span tabindex="0" data-g="11">AO2</span> <span tabindex="0" data-g="12">RAB46SNB32</span> <span tabindex="0" data-g="13">SLP181</span> <span tabindex="0" data-g="14">P0000</span> <span tabindex="0" data-g="15">60000</span> <span tabindex="0" data-g="16">T00281017</span> <span tabindex="0" data-g="17">10028</span> <span tabindex="0" data-g="18">20011</span> <span tabindex="0" data-g="19">53008</span> <span tabindex="0" data-g="20">$</span></p>
+            <table class="mc-rows"><tbody>
+              <tr data-g="0"><th scope="row">METAR</th><td>Routine report</td></tr>
+              <tr data-g="1"><th scope="row">KJFK</th><td>Station: ICAO airport identifier</td></tr>
+              <tr data-g="2"><th scope="row">021151Z</th><td>Observed on the 2nd at 11:51 UTC</td></tr>
+              <tr data-g="3"><th scope="row">02009KT</th><td>Wind from 020° true at 9 kt</td></tr>
+              <tr data-g="4"><th scope="row">9SM</th><td>Visibility 9 statute miles (14 km)</td></tr>
+              <tr data-g="5"><th scope="row">-SNRA</th><td>Light snow and rain</td></tr>
+              <tr data-g="6"><th scope="row">BKN031</th><td>Broken clouds (5 to 7 eighths) at 3,100 ft: the ceiling</td></tr>
+              <tr data-g="7"><th scope="row">OVC055</th><td>Overcast (8 eighths) at 5,500 ft</td></tr>
+              <tr data-g="8"><th scope="row">03/M02</th><td>Temperature 3 °C (37 °F), dew point −2 °C (28 °F)</td></tr>
+              <tr data-g="9"><th scope="row">A3007</th><td>Altimeter 30.07 inHg (1018 hPa)</td></tr>
+            </tbody></table>
+            <h3 class="md-sub" data-g="10">Remarks</h3>
+            <table class="mc-rows"><tbody>
+              <tr data-g="11"><th scope="row">AO2</th><td>Automated station with a precipitation discriminator: it tells liquid from frozen or freezing precipitation</td></tr>
+              <tr data-g="12"><th scope="row">RAB46SNB32</th><td>Rain began at 46 minutes past the hour; snow began at 32 minutes past the hour</td></tr>
+              <tr data-g="13"><th scope="row">SLP181</th><td>Sea level pressure 1018.1 hPa</td></tr>
+              <tr data-g="14"><th scope="row">P0000</th><td>Less than 0.01 inch of precipitation since the last hourly report</td></tr>
+              <tr data-g="15"><th scope="row">60000</th><td>Less than 0.01 inch of precipitation in the past 6 hours</td></tr>
+              <tr data-g="16"><th scope="row">T00281017</th><td>Temperature 2.8 °C (37 °F), dew point −1.7 °C (29 °F), to the tenth</td></tr>
+              <tr data-g="17"><th scope="row">10028</th><td>Highest temperature in the past 6 hours 2.8 °C (37 °F)</td></tr>
+              <tr data-g="18"><th scope="row">20011</th><td>Lowest temperature in the past 6 hours 1.1 °C (34 °F)</td></tr>
+              <tr data-g="19"><th scope="row">53008</th><td>Pressure 0.8 hPa higher than 3 hours ago: decreasing or steady, then increasing, or increasing then increasing more rapidly</td></tr>
+              <tr data-g="20"><th scope="row">$</th><td>The automated station has detected that it needs maintenance</td></tr>
+            </tbody></table>
+          </figure>
+          </div>
+          <p class="md-source" id="md-source" hidden>METAR from the <a href="https://aviationweather.gov/data/metar/">Aviation Weather Center</a>, TAF from the National Weather Service through the <a href="https://mesonet.agron.iastate.edu/">Iowa Environmental Mesonet</a> or NOAA.</p>
+          <div class="md-keep">
+            <button class="btn btn-ghost" id="md-copy" type="button">Copy as text</button>
+            <button class="btn btn-ghost" id="md-link" type="button">Copy link</button>
+          </div>
+          <textarea id="md-out" rows="4" readonly hidden aria-label="Text to copy"></textarea>
+        </div>
+      </div>
+
+      <div class="prose">
+        <section class="in-app">
+          <div>
+            <h2>METAR and TAF for your whole route</h2>
+            <p>Aviation Weather for iPhone decodes METAR and TAF for your departure, destination and alternates, free and with no account.</p>
+            <a class="btn btn-sign" href="/">See Aviation Weather</a>
+          </div>
+          <div class="phone"><img src="/img/airport.webp" alt="Airport screen in the Aviation Weather app with the decoded METAR of KSMO and the raw report below" width="330" height="717" loading="lazy"></div>
+        </section>
+      </div>
+    </div>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <h2 id="faq-title">METAR and TAF questions</h2>
+        <div class="faq-list">
+          <details>
+            <summary>What is the difference between a raw and a decoded METAR?</summary>
+            <p>The raw METAR is the coded line the station sends, such as <code>02009KT 9SM -SNRA BKN031</code>. The decoded one says the same in words: wind from 020° true at 9 kt, visibility 9 statute miles, light snow and rain, broken clouds at 3,100 ft. Keep the raw text at hand, because it is the original.</p>
+          </details>
+          <details>
+            <summary>How does a TAF differ from a METAR?</summary>
+            <p>A METAR reports the weather observed at one moment. A TAF forecasts it for 24 or 30 hours within 5 statute miles of the airport, in periods: <code>FM</code> starts a new set of conditions, <code>TEMPO</code> and <code>PROB30</code> lay a temporary or possible change over it. Both are described in the FAA’s <a href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html">AIM, chapter 7, section 1</a>, which also sets the VFR, MVFR, IFR and LIFR limits used here.</p>
+          </details>
+          <details>
+            <summary>How do US, Canadian, UK and Russian METARs differ?</summary>
+            <p>The US and Canada give wind in knots, visibility in statute miles and the altimeter in inches of mercury (<code>A3007</code>). Canada also writes the type and amount of each cloud layer in the remarks, in eighths of the sky: <code>SF5SC1AC1</code> is stratus fractus 5/8, stratocumulus 1/8 and altocumulus 1/8. NAV CANADA lists its weather services guide among its <a href="https://www.navcanada.ca/en/aeronautical-information/operational-guides.aspx">operational guides</a>. The UK gives visibility in meters and QNH in hectopascals (<code>Q1003</code>), with a trend for the next 2 hours at the end. Russian reports give wind in meters per second (<code>17008MPS</code>), the state of the runway (<code>R21/010065</code>) and QFE, the pressure at airport level (<code>QFE757/1009</code>).</p>
+          </details>
+          <details>
+            <summary>What does $ mean at the end of a METAR?</summary>
+            <p>The automated station <a href="https://aviationweather.gov/help/data/">has detected that it needs maintenance</a>. The report is still issued, so compare its values with a nearby station before you rely on them.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="wrap">
+        <h2 id="related-title">Learn the codes</h2>
+        <div class="tool-cards">
+          <a class="tool-card" href="/tools/metar-codes.html"><b>METAR codes</b> Codes for weather, cloud cover, visibility, RVR, trends and common remarks, with real reports decoded group by group.</a>
+          <a class="tool-card" href="/blog/how-to-read-a-metar.html"><b>How to read a METAR</b> Every group explained in order, with real US and international reports.</a>
+          <a class="tool-card" href="/blog/tafs.html"><b>How to read a TAF</b> A real KJFK forecast, FM, TEMPO and PROB30, and the weather for your landing time.</a>
+        </div>
+        <a class="btn btn-ghost" href="/tools/">All free tools</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Aviation Weather is a reference tool, not a weather briefing. The pilot in command decides whether to fly.</p>
+      <nav aria-label="Footer">
+        <a href="/tools/">Free tools</a>
+        <a href="/tools/crosswind-calculator.html">Crosswind calculator</a>
+        <a href="/tools/winds-aloft.html">Winds aloft forecast</a>
+        <a href="/blog/">Guides</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+      <p class="copy">© 2026 Aviation Weather · Made by <a href="https://builtfor.app/">BuiltFor</a></p>
+    </div>
+  </footer>
+</body>
+</html>
