@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pressure Altitude Calculator: inHg, hPa or a METAR</title>
-  <meta name="description" content="Pressure altitude calculator for pilots: field elevation or indicated altitude and the altimeter setting in inHg or hPa, or the last METAR of any airport.">
+  <title>Pressure Altitude Calculator, Formula and Chart</title>
+  <meta name="description" content="Pressure altitude calculator for pilots: field elevation or indicated altitude and the altimeter setting in inHg or hPa, or the last METAR of any airport. Formula, worked examples and chart.">
   <meta name="theme-color" content="#1d6fc0">
   <link rel="canonical" href="https://aviationweather.pro/tools/pressure-altitude-calculator.html">
   <meta property="og:type" content="website">
@@ -111,10 +111,97 @@
           <div class="phone"><img src="/img/airport.webp" alt="Airport screen for KSMO in Aviation Weather: temperature and dew point, QNH 29.96 inHg, density altitude 340 ft and pressure altitude 140 ft, with the raw METAR" width="330" height="717" loading="lazy"></div>
         </section>
 
-        <section>
+        <section id="how-to-calculate">
           <h2>How to calculate pressure altitude</h2>
           <p class="notam">Pressure altitude = elevation + (29.92 − altimeter) × 1,000 ft</p>
-          <p>An inch of mercury of altimeter setting is worth 1,000 ft (<a href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_2.html">AIM 7-2-3</a>). With QNH in hPa, add 30 ft for every hPa below 1013 and take 30 ft off for every hPa above it. The calculator uses the standard atmosphere, about 925 ft per inch near 29.92, so the rule overstates the correction: by 10 to 20 ft near standard pressure and by about 100 ft at 28.00 or 31.00. The formulas, worked examples and a correction table are in <a href="/blog/how-to-calculate-pressure-altitude.html">how to calculate pressure altitude</a>.</p>
+          <p>An inch of mercury of altimeter setting is worth 1,000 ft (<a href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_2.html">AIM 7-2-3</a>). With QNH in hPa, add 30 ft for every hPa below 1013 and take 30 ft off for every hPa above it. The calculator uses the standard atmosphere, about 925 ft per inch near 29.92, so the rule overstates the correction: by 10 to 20 ft near standard pressure and by about 100 ft at 28.00 or 31.00.</p>
+          <p>Pressure altitude is your height in the standard atmosphere: what the altimeter reads with 29.92 inHg (1013.25 hPa) set. The exact correction, with QNH in hPa (inHg × 33.864):</p>
+          <p class="notam">Correction = 145,442 × (1 − (QNH ÷ 1013.25)<sup>0.190263</sup>) ft</p>
+          <p>The correction depends only on the setting, so it is the same at a sea level field and at a field at 6,000 ft.</p>
+        </section>
+
+        <section>
+          <h2>Worked examples: low and high pressure</h2>
+          <ul>
+            <li><b>Low pressure, inHg.</b> Field 5,900 ft, altimeter 29.75. 29.92 − 29.75 = 0.17, × 1,000 = +170 ft. Pressure altitude is 6,070 ft by the rule and 6,059 ft exact. Air thinner than standard puts you higher in the standard atmosphere, so the correction is added.</li>
+            <li><b>High pressure, inHg.</b> Field 4,500 ft, altimeter 30.15. 29.92 − 30.15 = −0.23, × 1,000 = −230 ft. Pressure altitude is 4,270 ft by the rule and 4,289 ft exact.</li>
+            <li><b>Low pressure, hPa.</b> Field 5,355 ft, QNH 1003. 1013 − 1003 = 10, × 30 = +300 ft. Pressure altitude is 5,655 ft by the rule and 5,636 ft exact.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>The 29.92 altimeter method</h2>
+          <p>On the ground you can read pressure altitude straight off the instrument:</p>
+          <ol>
+            <li>Set the reported altimeter setting and check that the altimeter reads field elevation. The AIM calls an altimeter questionable when the difference is 75 ft or more.</li>
+            <li>Set 29.92 in the Kollsman window.</li>
+            <li>Read the altimeter. That is the pressure altitude where you are.</li>
+            <li>Set the current altimeter setting back before you taxi.</li>
+          </ol>
+          <p>At and above 18,000 ft MSL in the US, <a href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_2.html">all operators set 29.92</a>, so the altimeter shows pressure altitude the whole time. A flight level is pressure altitude in hundreds of feet: FL210 is 21,000 ft pressure altitude.</p>
+          <p>The levels of a winds aloft forecast are pressure altitudes too. Read them for any airport in the <a href="/tools/winds-aloft.html">winds aloft forecast</a>.</p>
+        </section>
+
+        <section id="chart">
+          <h2>Pressure altitude chart: correction by altimeter setting</h2>
+          <p>The table runs from 28.00 to 31.00 inHg. The same AIM section notes that many altimeters cannot be set above 31.00, and that flight is not recommended when an altimeter cannot be set below 28.00.</p>
+          <table class="codes">
+            <thead>
+              <tr><th scope="col">Altimeter, inHg</th><th scope="col">QNH, hPa</th><th scope="col">Correction, ft</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">28.00</th><td>948</td><td>+1,825</td></tr>
+              <tr><th scope="row">28.10</th><td>952</td><td>+1,727</td></tr>
+              <tr><th scope="row">28.20</th><td>955</td><td>+1,630</td></tr>
+              <tr><th scope="row">28.30</th><td>958</td><td>+1,533</td></tr>
+              <tr><th scope="row">28.40</th><td>962</td><td>+1,437</td></tr>
+              <tr><th scope="row">28.50</th><td>965</td><td>+1,340</td></tr>
+              <tr><th scope="row">28.60</th><td>969</td><td>+1,244</td></tr>
+              <tr><th scope="row">28.70</th><td>972</td><td>+1,149</td></tr>
+              <tr><th scope="row">28.80</th><td>975</td><td>+1,053</td></tr>
+              <tr><th scope="row">28.90</th><td>979</td><td>+958</td></tr>
+              <tr><th scope="row">29.00</th><td>982</td><td>+863</td></tr>
+              <tr><th scope="row">29.10</th><td>985</td><td>+768</td></tr>
+              <tr><th scope="row">29.20</th><td>989</td><td>+674</td></tr>
+              <tr><th scope="row">29.30</th><td>992</td><td>+579</td></tr>
+              <tr><th scope="row">29.40</th><td>996</td><td>+486</td></tr>
+              <tr><th scope="row">29.50</th><td>999</td><td>+392</td></tr>
+              <tr><th scope="row">29.60</th><td>1002</td><td>+298</td></tr>
+              <tr><th scope="row">29.70</th><td>1006</td><td>+205</td></tr>
+              <tr><th scope="row">29.80</th><td>1009</td><td>+112</td></tr>
+              <tr><th scope="row">29.90</th><td>1013</td><td>+20</td></tr>
+              <tr><th scope="row">30.00</th><td>1016</td><td>−73</td></tr>
+              <tr><th scope="row">30.10</th><td>1019</td><td>−165</td></tr>
+              <tr><th scope="row">30.20</th><td>1023</td><td>−257</td></tr>
+              <tr><th scope="row">30.30</th><td>1026</td><td>−349</td></tr>
+              <tr><th scope="row">30.40</th><td>1029</td><td>−440</td></tr>
+              <tr><th scope="row">30.50</th><td>1033</td><td>−531</td></tr>
+              <tr><th scope="row">30.60</th><td>1036</td><td>−622</td></tr>
+              <tr><th scope="row">30.70</th><td>1040</td><td>−713</td></tr>
+              <tr><th scope="row">30.80</th><td>1043</td><td>−803</td></tr>
+              <tr><th scope="row">30.90</th><td>1046</td><td>−893</td></tr>
+              <tr><th scope="row">31.00</th><td>1050</td><td>−983</td></tr>
+            </tbody>
+          </table>
+          <p>Add the correction to field elevation: 29.40 at a 2,000 ft field gives 2,000 + 486 = 2,486 ft.</p>
+        </section>
+
+        <section>
+          <h2>Sign errors to avoid</h2>
+          <ul>
+            <li><b>High pressure subtracts.</b> A setting above 29.92 (1013 hPa) puts pressure altitude below field elevation. If your answer went up on a high pressure day, the sign is wrong.</li>
+            <li><b>Subtract the setting from 29.92, not the reverse.</b> 29.75 − 29.92 turns +170 ft into −170 ft, a 340 ft error.</li>
+            <li><b>Keep inHg and hPa apart.</b> 1013 − 1003 is 10 hPa, worth 300 ft. Multiplied by 1,000 it becomes 10,000 ft.</li>
+            <li><b>Use QNH, not QFE.</b> QFE makes the altimeter read zero on the field. The formulas need the setting that makes it read field elevation, which is QNH and the US altimeter setting.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>From pressure altitude to density altitude</h2>
+          <p>Density altitude is pressure altitude corrected for temperature. Find the <a href="/tools/isa-temperature-calculator.html">standard temperature at your pressure altitude</a>, 15 °C minus 2 °C per 1,000 ft, then add about 120 ft for every degree the air is warmer:</p>
+          <p class="notam">Density altitude ≈ pressure altitude + 120 × (OAT − ISA temperature)</p>
+          <p>At 5,000 ft pressure altitude the standard temperature is 5 °C. At 30 °C: 5,000 + 120 × 25 = 8,000 ft. The density altitude calculator gives 7,810 ft for a 5,000 ft field, 29.92 and 30 °C, and accounts for humidity when you add a dew point.</p>
+          <p>To get the density altitude at your field now, use the free <a href="/tools/density-altitude-calculator.html">density altitude calculator</a>: type the numbers or pick an airport to fill them from its last METAR.</p>
         </section>
       </div>
     </div>
@@ -134,6 +221,22 @@
           <details>
             <summary>Do POH charts use pressure altitude?</summary>
             <p>Most takeoff and climb charts in a POH are entered with pressure altitude and outside air temperature. Take the pressure altitude from here and the temperature from the METAR or ATIS to the chart.</p>
+          </details>
+          <details>
+            <summary>Is pressure altitude the same as indicated altitude?</summary>
+            <p>Only when the altimeter is set to 29.92. With the local setting, the altimeter shows indicated altitude, which on the field is close to its elevation. The two differ by the correction in the table: 486 ft at 29.40.</p>
+          </details>
+          <details>
+            <summary>What is pressure height?</summary>
+            <p>Another name for the same quantity: the height in the standard atmosphere that matches the pressure around you. The term is common in ICAO and European material, while FAA material says pressure altitude.</p>
+          </details>
+          <details>
+            <summary>What is QNE?</summary>
+            <p>QNE is the Q code for the standard setting, 1013.25 hPa or 29.92 inHg, and for what the altimeter shows on the field with it set. That reading is the field’s pressure altitude.</p>
+          </details>
+          <details>
+            <summary>Why do flight levels use pressure altitude?</summary>
+            <p>Every aircraft at a flight level uses the same setting, so their altimeters err the same way and vertical separation holds without local settings. The cost shows on low pressure days: with a setting from 29.91 to 28.92, the lowest usable flight level in the US is FL190, because FL180 would sit below 18,000 ft MSL.</p>
           </details>
         </div>
       </div>

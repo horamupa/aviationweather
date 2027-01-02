@@ -53,14 +53,17 @@
 
 .prose { padding: 72px 0 24px; display: grid; gap: 56px; }
 .prose section { max-width: 44em; }
+.prose section[id] { scroll-margin-top: 90px; }
 .prose h2 { font-size: clamp(27px, 3vw, 36px); }
 .prose p, .prose li { margin-top: 14px; color: #c3d0de; }
 .prose a, .foot p a { color: var(--sign); }
-.prose ul { margin: 0; padding-left: 22px; }
+.prose ul, .prose ol { margin: 0; padding-left: 22px; }
 .prose code { font-family: var(--mono); font-size: 0.9em; color: var(--text); }
 .prose .codes { width: 100%; margin-top: 22px; border-collapse: collapse; font-size: 17px; }
 .codes th, .codes td { text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-top: 1px solid var(--line); }
 .codes code { white-space: nowrap; }
+.prose .codes li:first-child { margin-top: 0; }
+.codes small { display: block; margin-top: 4px; font-size: 15px; color: var(--muted); }
 .codes thead th { border: 0; font-size: 15px; font-weight: 400; color: var(--muted); }
 .in-app { display: grid; grid-template-columns: 1fr 240px; gap: 48px; align-items: center; max-width: none !important; }
 .in-app > div:first-child { max-width: 38em; }

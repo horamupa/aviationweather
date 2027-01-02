@@ -92,3 +92,5 @@
   .panel-reports { max-height: 60vh; padding: 0 14px; }
   .panel-head { padding-left: 14px; }
 }
+.notam { font-family: var(--mono); font-size: 16px; color: var(--text) !important; overflow-wrap: anywhere; }
+.codes tbody th { font-weight: 400; }
