@@ -42,7 +42,7 @@
     <div class="tool-head is-list">
       <div class="wrap">
         <h1>Aircraft crosswind limits by type</h1>
-        <p class="lede">Published crosswind figures in knots for 79 versions. A linked aircraft opens its own page, where you can check today's wind on your runway.</p>
+        <p class="lede">Published crosswind figures in knots for 79 versions. Check them all against the wind at your airport, or open an aircraft for flaps and runway condition.</p>
         <div class="xl-find">
           <label for="xl-search">Find an aircraft</label>
           <input id="xl-search" type="search" placeholder="172, A320, Learjet" autocomplete="off">
@@ -53,6 +53,22 @@
 
     <div class="wrap">
       <div class="prose">
+        <section class="tool xa" aria-labelledby="xa-title">
+          <h2 id="xa-title">Today's wind against every aircraft</h2>
+          <p>Pick an airport. The last METAR goes on its runways, and each aircraft in the tables shows the knots left to its published figure.</p>
+          <form class="xw-form" id="xa-form" autocomplete="off" onsubmit="return false">
+            <div class="xw-find"><label for="xa-airport">Airport</label><input id="xa-airport" type="text" placeholder="KDEN or Hamburg" autocapitalize="characters" spellcheck="false"><div class="matches" aria-live="polite"></div></div>
+            <div><label for="xa-wind">Wind</label><input id="xa-wind" type="text" maxlength="24" autocapitalize="characters" spellcheck="false" placeholder="310/18G25" aria-describedby="xa-problem"></div>
+            <fieldset class="xw-phase xw-wide" aria-label="Phase">
+              <label><input type="radio" name="xa-phase" value="takeoff">Takeoff</label>
+              <label><input type="radio" name="xa-phase" value="landing" checked>Landing</label>
+            </fieldset>
+            <p class="problem xw-wide" id="xa-problem" role="status"></p>
+            <div class="xw-field" id="xa-field" hidden><p id="xa-source" role="status"></p><div class="xw-ends" id="xa-ends" role="group" aria-label="Runways, most headwind first"></div></div>
+          </form>
+          <div id="xa-result" aria-live="polite" hidden><p class="xw-lines" id="xa-line"></p><p id="xa-count"></p></div>
+          <p class="xa-safe">Most figures are demonstrated on a dry runway, not limits. The manual, your operator and your own practice come first.</p>
+        </section>
         <p class="xl-count" id="xl-count" role="status">79 of 79 versions</p>
         <section class="xl-group" data-group="light" aria-labelledby="g-light">
           <h2 id="g-light">Light aircraft</h2>

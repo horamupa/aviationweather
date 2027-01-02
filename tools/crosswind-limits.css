@@ -86,6 +86,11 @@ path.xw-own { stroke: var(--vfr); stroke-width: 2; stroke-dasharray: 4 3; }
 .xl-count { color: var(--muted); font-size: 16px; }
 .prose .xl-count { margin: 0 0 -32px; }
 .xl-table { table-layout: fixed; }
+.tool.xa { margin-top: 0; max-width: none; }
+.prose .xa h2 { margin-top: 0; font-size: 24px; }
+.xa .xa-safe { margin-top: 16px; font-size: 15px; color: var(--muted); }
+.xa-margin { display: block; font-size: 15px; color: #59cf80; white-space: nowrap; }
+.is-over .xa-margin { color: var(--sign); }
 .xl-table th:nth-child(2), .xl-table th:nth-child(3) { width: 21%; }
 .xl-table th:last-child { width: 21%; }
 

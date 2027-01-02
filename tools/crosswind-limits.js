@@ -280,6 +280,105 @@ async function startCheck() {
 
 // MARK: Hub
 
+/// Knots left to the published figure of a version: negative when the wind is over it, `null` when the figure is only in the FCOM.
+/// Versions with flap settings count the lowest figure, and a published gust figure is compared with the gust.
+export function marginOf(record, phase, cross, gust) {
+  const kt = record.flaps ? Math.min(...Object.values(record.flaps[phase])) : record.kt ?? record[phase];
+  if (kt === undefined) return null;
+  const left = record.gust && gust !== null ? Math.min(kt - cross, record.gust - gust) : kt - (gust ?? cross);
+  return Math.round(left * 10) / 10;
+}
+
+/// The record of a table row from its search text, "Cessna 172N (1977) Light aircraft". The longest name wins: one can start another.
+const recordOf = text => RECORDS.filter(record => text.startsWith(`${fullName(record)} `)).sort((a, b) => fullName(b).length - fullName(a).length)[0];
+
+async function startAirport() {
+  const rows = [...document.querySelectorAll("[data-find]")].map(row => ({
+    row, cell: row.lastElementChild, status: row.lastElementChild.textContent,
+    record: recordOf(row.dataset.find),
+  }));
+  let field = null, report = null, isLive = false, ident = "", isChosen = false;
+
+  function wind() {
+    if (isLive) return report.wind;
+    const typed = parseWind($("xa-wind").value);
+    return typed && typed.from !== null ? { ...typed, from: typed.from + field.variation } : typed;
+  }
+
+  function render() {
+    const now = field && wind();
+    // Until a runway is chosen by hand the one with the most headwind counts.
+    if (now && !isChosen) ident = ranked(field.runways, now)[0]?.ident ?? "";
+    const end = field?.runways.find(end => end.ident === ident), phase = document.querySelector("[name=xa-phase]:checked").value;
+    const isReady = Boolean(now && end), isEmpty = !$("xa-wind").value.trim();
+    $("xa-wind").ariaInvalid = String(Boolean(field && !now && !isEmpty));
+    $("xa-problem").textContent = !field ? "" : !field.runways.length ? `No runways listed for ${field.codes[0]}.` : !now && !isEmpty ? "Type the wind as 310/18G25, 31018G25KT or VRB06KT." : "";
+    $("xa-field").hidden = !field;
+    $("xa-result").hidden = !isReady;
+    if (field) {
+      const age = report && Math.round((Date.now() - report.time) / 60000);
+      $("xa-source").textContent = isLive ? `${field.codes[0]} METAR of ${report.time.toISOString().slice(11, 16)}Z, ${age} min ago.${age > OLD_MINUTES ? " That is old: check the ATIS." : ""}`
+        : isEmpty ? `No live METAR for ${field.codes[0]} here. Type the wind.` : "Your wind, read as magnetic like the ATIS or tower.";
+      $("xa-source").className = isLive && age > OLD_MINUTES ? "warning" : "";
+      $("xa-ends").replaceChildren(...ranked(field.runways, now).map(({ ident: name, cross }) => {
+        const button = document.createElement("button"), small = document.createElement("small");
+        button.type = "button";
+        button.setAttribute("aria-pressed", name === ident);
+        small.textContent = now ? `${knots(crosswindShown(cross))} kt` : "";
+        button.append(name, small);
+        button.onclick = () => { [ident, isChosen] = [name, true]; render(); $("xa-ends").querySelector("[aria-pressed=true]")?.focus({ preventScroll: true }); };
+        return button;
+      }));
+    }
+    const steady = isReady && crosswindShown(components(end.heading, now, now.speed).cross);
+    const gust = isReady && now.gust !== null ? crosswindShown(components(end.heading, now, now.gust).cross) : null;
+    const over = [];
+    rows.forEach(({ row, cell, status, record }) => {
+      const margin = isReady && record ? marginOf(record, phase, steady, gust) : null;
+      cell.replaceChildren(status);
+      row.classList.toggle("is-over", margin !== null && margin < 0);
+      if (margin === null) return;
+      if (margin < 0) over.push(record);
+      const text = document.createElement("b");
+      text.className = "xa-margin";
+      text.textContent = margin === 0 ? "equal" : `${knots(Math.abs(margin))} kt ${margin < 0 ? "over" : "left"}`;
+      cell.append(text);
+    });
+    if (!isReady) return;
+    $("xa-line").textContent = `Runway ${ident}: crosswind ${knots(steady)}${gust === null ? "" : ` G ${knots(gust)}`} kt.`;
+    $("xa-count").textContent = over.length
+      ? `That is over the published ${phase} figure of ${over.length} of ${rows.length} versions, marked in the tables: ${over.slice(0, 4).map(fullName).join(", ")}${over.length > 4 ? " and others" : ""}.`
+      : `That is within the published ${phase} figure of every version listed with one. The tables show the knots left.`;
+  }
+
+  async function pick(airport) {
+    [field, report, isLive, ident, isChosen] = [airport, null, false, "", false];
+    $("xa-wind").value = "";
+    render();
+    if (airport.station) $("xa-source").textContent = "Loading the last METAR…";
+    const latest = airport.station && await import("./metar.js").then(({ lastMETAR }) => lastMETAR(airport.station)).catch(() => undefined);
+    if (field !== airport) return;
+    const now = latest && metarWind(latest.rawOb);
+    if (now && !$("xa-wind").value) {
+      report = { time: new Date(latest.obsTime * 1000), wind: now };
+      isLive = true;
+      $("xa-wind").value = `${now.from === null ? "VRB" : String(now.from).padStart(3, "0")}/${String(now.speed).padStart(2, "0")}${now.gust === null ? "" : `G${now.gust}`}`;
+    }
+    render();
+  }
+
+  $("xa-form").reset();
+  $("xa-wind").oninput = () => { isLive = false; render(); };
+  document.querySelectorAll("[name=xa-phase]").forEach(radio => { radio.onchange = render; });
+  setInterval(() => { if (isLive && !document.hidden) render(); }, 60000);
+  const { airportField } = await import("./airport-route.js");
+  airportField($("xa-airport"), {
+    onPick: pick,
+    onClear: () => { if (field) { [field, report, isLive] = [null, null, false]; $("xa-wind").value = ""; render(); } },
+    next: $("xa-wind"),
+  });
+}
+
 function startHub() {
   const search = $("xl-search"), rows = [...document.querySelectorAll("[data-find]")], groups = [...document.querySelectorAll(".xl-group")];
   let group = "";
@@ -304,5 +403,5 @@ function startHub() {
 
 if (typeof document !== "undefined") {
   if (document.getElementById("xw")) startCheck();
-  if (document.getElementById("xl-search")) startHub();
+  if (document.getElementById("xl-search")) { startHub(); startAirport(); }
 }
